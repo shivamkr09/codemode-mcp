@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1
+
+No code changes. The package metadata now points at the project's current home:
+
+- Repository and issue links go to `github.com/shivamkr09/codemode-mcp`.
+- The author field names `shivamkr09`.
+
 ## 0.3.0
 
 Measured for the first time against real models, 0.2.0 turned out not to work with small
