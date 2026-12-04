@@ -6,6 +6,8 @@ functions; the script runs in a locked-down WebAssembly sandbox and only the fin
 compact result goes back to the model. A built-in **savings dashboard** shows how many
 tokens that saved compared with classic MCP.
 
+**Documentation: <https://codemode-mcp.vercel.app/>**
+
 ```
              classic MCP                                 codemode-mcp
 LLM - tool schemas (every request, all tools)    LLM - 1-2 tiny tool definitions
@@ -53,7 +55,7 @@ codemode-mcp init --from claude --install   # also points Claude Desktop at code
 
 `init` copies your client's servers into `mcp.json` and prints, or with `--install`
 writes, the single entry the client needs. Restart the client, and all your tools now go
-through Code Mode. See [docs/clients.md](docs/clients.md) for manual configs for Claude
+through Code Mode. See [the client guide](https://codemode-mcp.vercel.app/guides/mcp-clients/) for manual configs for Claude
 Desktop, VS Code, Cursor, Windsurf and others.
 
 ## Configure
@@ -182,7 +184,7 @@ The dashboard shows:
 calling (every upstream tool exposed) and once with Code Mode. It reports the provider's
 actual token counts, turns and answers, and records the result for the dashboard. How the
 estimates are calculated, and their limits, is described in
-[docs/monitoring.md](docs/monitoring.md). Only counts and tool names are stored, never
+[the monitoring guide](https://codemode-mcp.vercel.app/monitoring/). Only counts and tool names are stored, never
 code, arguments or results.
 
 ## What the model sees
@@ -229,7 +231,7 @@ Deno, `fetch` and other JavaScript globals are removed before user code runs.
 - Credentials, including OAuth tokens (stored in `~/.codemode-mcp/oauth`), stay in the host.
 - Limits: wall-clock time, tool calls per run, output size and heap size.
 
-See [SECURITY.md](SECURITY.md) for the threat model, and the test suite for escape
+See [the security policy](https://codemode-mcp.vercel.app/security/) for the threat model, and the test suite for escape
 attempts: files, env, network, processes, NODEFS mounts and dynamic `import()`.
 
 ## Docker
@@ -248,4 +250,4 @@ uv run ruff check . && uv run ruff format --check .
 uv run python examples/benchmark.py
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Inspired by Cloudflare's [Code Mode](https://blog.cloudflare.com/code-mode-mcp/).
+See [the contributing guide](https://codemode-mcp.vercel.app/contributing/). Inspired by Cloudflare's [Code Mode](https://blog.cloudflare.com/code-mode-mcp/).

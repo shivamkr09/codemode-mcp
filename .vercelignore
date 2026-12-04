@@ -1,0 +1,10 @@
+.venv
+dist
+site
+build
+tests
+examples
+.pytest_cache
+.ruff_cache
+*.db
+uv.lock

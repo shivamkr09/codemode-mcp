@@ -1,0 +1,100 @@
+site_name: codemode-mcp
+site_description: Code Mode for MCP — give LLMs every tool of every MCP server for a fraction of the tokens.
+site_url: https://codemode-mcp.vercel.app/
+repo_name: codemode-mcp
+copyright: MIT licensed · Inspired by Cloudflare's Code Mode
+exclude_docs: |
+  requirements.txt
+
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  icon:
+    logo: material/code-braces-box
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - How it works: how-it-works.md
+  - Guides:
+      - Use with MCP clients: guides/mcp-clients.md
+      - Python library & LLMs: guides/library.md
+      - Configuration: guides/configuration.md
+      - Remote servers & OAuth: guides/oauth.md
+      - Approvals & safety: guides/approvals.md
+      - Hybrid tools, state & resources: guides/advanced.md
+      - Docker & deployment: guides/deployment.md
+  - Monitoring savings: monitoring.md
+  - Reference:
+      - CLI: reference/cli.md
+      - Python API: reference/api.md
+  - Security: security.md
+  - FAQ & troubleshooting: faq.md
+  - Changelog: changelog.md
+  - Contributing: contributing.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.snippets:
+      base_path: ["."]
+      check_paths: true
+  - pymdownx.blocks.caption
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_source: false
+            show_root_heading: true
+            heading_level: 3
+            members_order: source
+            docstring_style: google
+            show_signature_annotations: true
+            separate_signature: true
+            filters: ["!^_"]

@@ -35,8 +35,25 @@ uv run pytest
 - Keep the LLM-facing text (tool descriptions, stubs, errors) short: every token counts.
 - Update `CHANGELOG.md` for user-visible changes.
 
+## Docs
+
+The documentation site (MkDocs Material) lives in `docs/` and `mkdocs.yml`.
+
+```bash
+uv run --group docs mkdocs serve          # live preview at http://127.0.0.1:8000
+./scripts/deploy-docs.ps1                 # or ./scripts/deploy-docs.sh: build + deploy to Vercel
+```
+
+`vercel.json` also lets Vercel build the docs straight from a Git repository (pinned
+dependencies in `docs/requirements.txt`).
+
 ## Releasing
 
-Bump `version` in `pyproject.toml` and `__version__` in `src/codemode_mcp/__init__.py`,
-update the changelog, then publish a GitHub release. `publish.yml` uploads to PyPI with
-Trusted Publishing and pushes a Docker image to GHCR.
+1. Bump `version` in `pyproject.toml` and `__version__` in `src/codemode_mcp/__init__.py`,
+   and update `CHANGELOG.md`.
+2. Rehearse on TestPyPI with `./scripts/publish-pypi.ps1 -Target testpypi`, then publish with
+   `./scripts/publish-pypi.ps1 -Target pypi`. The script runs the tests, builds, runs
+   `twine check` and asks for the token without showing it.
+3. Alternatively, once the project is on GitHub, publish a GitHub release:
+   `publish.yml` uploads to PyPI with Trusted Publishing and pushes a Docker image to GHCR.
+4. Redeploy the docs with `./scripts/deploy-docs.ps1`.

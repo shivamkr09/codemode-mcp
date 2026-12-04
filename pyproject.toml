@@ -1,15 +1,36 @@
 [project]
 name = "codemode-mcp"
 version = "0.2.0"
-description = "Code Mode for MCP: expose any MCP servers to LLMs as a sandboxed Python API, using a fraction of the tokens."
+description = "Code Mode for MCP: give LLMs every tool of every MCP server as a sandboxed Python API, for a fraction of the tokens."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
-keywords = ["mcp", "llm", "agents", "code-mode", "tool-calling", "pyodide"]
+license-files = ["LICENSE"]
+authors = [{ name = "roy-shivam164" }]
+keywords = ["mcp", "model-context-protocol", "llm", "agents", "code-mode", "tool-calling", "pyodide", "tokens"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Framework :: AsyncIO",
+    "Typing :: Typed",
+]
 dependencies = [
     "deno>=2.4",
     "mcp>=2.3,<3",
 ]
+
+[project.urls]
+Documentation = "https://codemode-mcp.vercel.app/"
+Changelog = "https://codemode-mcp.vercel.app/changelog/"
+"Security policy" = "https://codemode-mcp.vercel.app/security/"
 
 [project.optional-dependencies]
 openai = ["openai>=1.40"]
@@ -24,11 +45,21 @@ codemode-mcp = "codemode_mcp.cli:main"
 requires = ["uv_build>=0.13.12,<0.14.0"]
 build-backend = "uv_build"
 
+[[tool.uv.index]]
+name = "testpypi"
+url = "https://test.pypi.org/simple/"
+publish-url = "https://test.pypi.org/legacy/"
+explicit = true
+
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
     "ruff>=0.8",
+]
+docs = [
+    "mkdocs-material>=9.5",
+    "mkdocstrings[python]>=0.26",
 ]
 
 [tool.ruff]
