@@ -1,0 +1,32 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command or code you ran and the full error output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: server
+    attributes:
+      label: Upstream MCP server(s)
+      description: e.g. "@modelcontextprotocol/server-github", or "custom"
+  - type: input
+    id: client
+    attributes:
+      label: MCP client / LLM
+      description: e.g. Claude Desktop, VS Code, codemode-mcp chat with gpt-4.1
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Output of `codemode-mcp --version`, `python --version`, and your OS.
+    validations:
+      required: true

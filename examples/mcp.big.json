@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "shop": {"command": "python", "args": ["examples/demo_server.py"]},
+    "cloud": {"command": "python", "args": ["examples/big_server.py", "300"]}
+  }
+}

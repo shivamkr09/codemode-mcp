@@ -1,0 +1,51 @@
+[project]
+name = "codemode-mcp"
+version = "0.2.0"
+description = "Code Mode for MCP: expose any MCP servers to LLMs as a sandboxed Python API, using a fraction of the tokens."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+keywords = ["mcp", "llm", "agents", "code-mode", "tool-calling", "pyodide"]
+dependencies = [
+    "deno>=2.4",
+    "mcp>=2.3,<3",
+]
+
+[project.optional-dependencies]
+openai = ["openai>=1.40"]
+anthropic = ["anthropic>=0.40"]
+tokens = ["tiktoken>=0.7"]
+all = ["openai>=1.40", "anthropic>=0.40", "tiktoken>=0.7"]
+
+[project.scripts]
+codemode-mcp = "codemode_mcp.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC"]
+ignore = ["B008", "ASYNC109", "ASYNC110", "ASYNC230", "ASYNC240", "ASYNC251"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B", "ASYNC"]
+"examples/*" = ["E402"]
+"src/codemode_mcp/dashboard.py" = ["E501"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "module"
+asyncio_default_test_loop_scope = "module"
+testpaths = ["tests"]

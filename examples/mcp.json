@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "shop": {
+      "command": "python",
+      "args": ["examples/demo_server.py"]
+    }
+  },
+  "codemode": {
+    "timeout": 30,
+    "max_output_chars": 20000
+  }
+}

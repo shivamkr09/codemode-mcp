@@ -1,0 +1,42 @@
+# Contributing
+
+Thanks for helping! Bug reports, MCP server compatibility reports (please include
+`codemode-mcp stats` output) and pull requests are all welcome.
+
+## Setup
+
+```bash
+git clone <repo> && cd codemode-mcp
+uv sync --all-extras          # Python 3.11+; Deno comes from the `deno` wheel
+uv run codemode-mcp setup     # downloads Pyodide once
+uv run pytest
+```
+
+## Layout
+
+| Path | What |
+|---|---|
+| `src/codemode_mcp/core.py` | `CodeMode` API: tool definitions, `run_code`, approvals, hybrid tools, accounting |
+| `src/codemode_mcp/sandbox.py`, `sandbox_runner.ts` | Deno + Pyodide sandbox host and worker (JSON-lines protocol) |
+| `src/codemode_mcp/catalog.py` | JSON Schema to Python stubs, tool search |
+| `src/codemode_mcp/upstream.py`, `oauth.py` | Connections to real MCP servers (stdio / HTTP / SSE, OAuth) |
+| `src/codemode_mcp/server.py` | MCP proxy server (tools, prompts, resources, elicitation) |
+| `src/codemode_mcp/usage.py`, `dashboard.py`, `benchmark.py` | Token accounting, dashboard, benchmarks |
+| `src/codemode_mcp/cli.py`, `clients.py` | CLI and client config import/install |
+| `examples/` | Demo servers (shop, 300-tool cloud, OAuth) and a benchmark |
+
+## Guidelines
+
+- Run `uv run ruff check . && uv run ruff format .` before pushing.
+- Add a focused test for every behaviour change. Integration tests start real MCP servers
+  from `examples/`.
+- Anything that touches the sandbox or permissions needs a matching escape test in
+  `tests/test_codemode.py::test_sandbox_blocks_host_access`, and a note in `SECURITY.md`.
+- Keep the LLM-facing text (tool descriptions, stubs, errors) short: every token counts.
+- Update `CHANGELOG.md` for user-visible changes.
+
+## Releasing
+
+Bump `version` in `pyproject.toml` and `__version__` in `src/codemode_mcp/__init__.py`,
+update the changelog, then publish a GitHub release. `publish.yml` uploads to PyPI with
+Trusted Publishing and pushes a Docker image to GHCR.

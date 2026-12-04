@@ -1,0 +1,19 @@
+name: Feature request / server compatibility
+description: Suggest an improvement or report an MCP server that doesn't work well with Code Mode
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+  - type: textarea
+    id: savings
+    attributes:
+      label: Token numbers (optional)
+      description: Output of `codemode-mcp stats` / `codemode-mcp benchmark` if relevant.

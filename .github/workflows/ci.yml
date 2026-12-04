@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --all-extras
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Cache Deno/Pyodide
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/deno
+            ~/Library/Caches/deno
+            ~\AppData\Local\deno
+          key: deno-${{ runner.os }}-${{ hashFiles('src/codemode_mcp/sandbox_runner.ts') }}
+      - run: uv sync --all-extras
+      - run: uv run codemode-mcp setup
+      - run: uv run pytest -q
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv build
+      - name: Smoke-test the wheel in a clean environment
+        run: |
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install dist/*.whl
+          /tmp/venv/bin/codemode-mcp --version
+          /tmp/venv/bin/codemode-mcp setup
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
