@@ -20,6 +20,31 @@ class AgentResult:
     input_tokens: int = 0
     output_tokens: int = 0
     tool_calls: list[dict[str, Any]] = field(default_factory=list)
+    cached_tokens: int = 0
+    """Input tokens the provider served from its prompt cache (a subset of ``input_tokens``)."""
+
+
+def cached_input_tokens(usage: Any) -> int:
+    """Prompt-cache hits reported by an OpenAI-style ``usage`` object (0 if not reported)."""
+    details = getattr(usage, "prompt_tokens_details", None)
+    if isinstance(details, dict):
+        return int(details.get("cached_tokens") or 0)
+    return int(getattr(details, "cached_tokens", 0) or 0)
+
+
+def first_message(response: Any) -> Any:
+    """The assistant message of a Chat Completions response, or None if the provider sent none."""
+    choices = getattr(response, "choices", None) or []
+    return choices[0].message if choices else None
+
+
+def output_tokens(usage: Any) -> int:
+    """Output tokens the provider bills for. Some providers (Gemini's OpenAI-compatible API, for
+    one) leave reasoning tokens out of ``completion_tokens`` and only include them in the total."""
+    prompt = int(getattr(usage, "prompt_tokens", 0) or 0)
+    completion = int(getattr(usage, "completion_tokens", 0) or 0)
+    total = int(getattr(usage, "total_tokens", 0) or 0)
+    return max(completion, total - prompt)
 
 
 async def run_openai(
@@ -34,9 +59,26 @@ async def run_openai(
     max_turns: int = 12,
     on_event: Callable[[str, Any], None] | None = None,
     record_usage: bool = True,
+    keep_state: bool = True,
 ) -> AgentResult:
     """Run a tool-calling loop against any OpenAI-compatible Chat Completions API
     (OpenAI, Azure, GitHub Models, OpenRouter, Ollama, vLLM, LM Studio, ...)."""
+    if keep_state and not cm.keeps_state:
+        # Variables live for this conversation, so a follow-up script can build on the last one.
+        async with cm.conversation():
+            return await run_openai(
+                cm,
+                prompt,
+                model=model,
+                client=client,
+                base_url=base_url,
+                api_key=api_key,
+                system=system,
+                max_turns=max_turns,
+                on_event=on_event,
+                record_usage=record_usage,
+                keep_state=False,
+            )
     if client is None:
         from openai import AsyncOpenAI
 
@@ -47,15 +89,24 @@ async def run_openai(
     ]
     tools = cm.tools("openai")
     result = AgentResult(text="", turns=0)
+    empty_replies = 0
     for _ in range(max_turns):
         result.turns += 1
         resp = await client.chat.completions.create(model=model, messages=messages, tools=tools)
         if resp.usage:
             result.input_tokens += resp.usage.prompt_tokens or 0
-            result.output_tokens += resp.usage.completion_tokens or 0
+            result.output_tokens += output_tokens(resp.usage)
+            result.cached_tokens += cached_input_tokens(resp.usage)
             if record_usage:
-                cm.record_llm_usage(model, resp.usage.prompt_tokens or 0, resp.usage.completion_tokens or 0)
-        msg = resp.choices[0].message
+                cm.record_llm_usage(model, resp.usage.prompt_tokens or 0, output_tokens(resp.usage))
+        msg = first_message(resp)
+        if msg is None:
+            # Some providers now and then answer with no message at all. Ask again, twice at most.
+            empty_replies += 1
+            if empty_replies > 2:
+                result.text = "(stopped: the model returned empty replies)"
+                return result
+            continue
         if not msg.tool_calls:
             result.text = msg.content or ""
             return result
@@ -86,8 +137,25 @@ async def run_anthropic(
     max_tokens: int = 4096,
     on_event: Callable[[str, Any], None] | None = None,
     record_usage: bool = True,
+    keep_state: bool = True,
 ) -> AgentResult:
     """Run a tool-calling loop against the Anthropic Messages API."""
+    if keep_state and not cm.keeps_state:
+        # Variables live for this conversation, so a follow-up script can build on the last one.
+        async with cm.conversation():
+            return await run_anthropic(
+                cm,
+                prompt,
+                model=model,
+                client=client,
+                api_key=api_key,
+                system=system,
+                max_turns=max_turns,
+                max_tokens=max_tokens,
+                on_event=on_event,
+                record_usage=record_usage,
+                keep_state=False,
+            )
     if client is None:
         from anthropic import AsyncAnthropic
 

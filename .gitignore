@@ -19,3 +19,8 @@ audit*.jsonl
 site/
 build/
 .vercel/
+
+# Secrets and local tooling
+.env
+.env.*
+.claude/

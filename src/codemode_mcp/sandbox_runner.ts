@@ -26,6 +26,23 @@ let nextCallId = 1;
 let currentExec: string | null = null;
 let outBuf: string[] = [];
 
+// Memory cap. Python's heap is WebAssembly memory, which V8's heap flags do not limit, so refuse
+// to grow it past the limit the host passed as the first argument. Emscripten treats a failed
+// grow as "out of memory" and Python raises MemoryError. The host also watches the process size.
+const limitMb = Number(D.args?.[0] ?? 0);
+if (limitMb > 0) {
+  const limit = limitMb * 1024 * 1024;
+  const grow = WebAssembly.Memory.prototype.grow;
+  Object.defineProperty(WebAssembly.Memory.prototype, "grow", {
+    value: function (this: WebAssembly.Memory, delta: number) {
+      if (this.buffer.byteLength + delta * 65536 > limit) throw new RangeError("sandbox memory limit reached");
+      return grow.call(this, delta);
+    },
+    writable: false,
+    configurable: false,
+  });
+}
+
 const pyodide = await loadPyodide({
   stdout: (s: string) => outBuf.push(s),
   stderr: (s: string) => outBuf.push(s),

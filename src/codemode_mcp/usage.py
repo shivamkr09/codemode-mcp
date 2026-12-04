@@ -7,10 +7,13 @@ Estimation model (deliberately conservative towards classic MCP):
 
 * **Code Mode tokens** for one call = Code Mode tool definitions (one LLM turn)
   + the code / query the model wrote + the output returned to the model.
-* **Classic MCP tokens** for the same work = for every upstream tool call: one LLM turn
-  carrying all classic tool definitions + the call arguments + the full raw result.
-  Re-sending of conversation history on later turns is *not* counted, so real classic
-  usage is usually higher than this estimate.
+* **Classic MCP tokens** for the same work = one LLM turn carrying all classic tool
+  definitions (charged once per ``run_code``, as if every upstream call of the run were
+  issued as parallel tool calls in that turn) + each call's arguments + its full raw
+  result. Extra turns for calls that depend on earlier results, and conversation history
+  re-sent on later turns, are *not* counted, so real classic usage is usually higher.
+  Provider-side discounts (prompt caching) and clients that defer tool definitions are
+  not modelled; the estimate is in raw tokens.
 
 Measured numbers from real LLM runs (``codemode-mcp benchmark`` and the built-in agent
 loops) are stored alongside, tagged ``measured``.
@@ -258,9 +261,24 @@ class UsageTracker:
         self.classic_defs_tokens = self.tokenizer.count_json(classic_defs)
         self.codemode_defs_tokens = self.tokenizer.count_json(codemode_defs)
 
+    def classic_payload_cost(self, args: Any, result: Any) -> int:
+        """Tokens one upstream call's arguments and raw result add to a classic agent's context."""
+        return self.tokenizer.count_json(args) + self.tokenizer.count_json(result) + 12
+
+    def classic_run_cost(self, payload_tokens: int, upstream_calls: int) -> int:
+        """Lower-bound classic cost of the work one ``run_code`` did.
+
+        Tool definitions are charged once, as if a classic agent had issued every upstream
+        call of the run as parallel tool calls in a single LLM turn. Charging them per call
+        would assume one turn per call, which overstates classic usage for loops.
+        """
+        if upstream_calls <= 0:
+            return 0
+        return self.classic_defs_tokens + payload_tokens
+
     def classic_call_cost(self, args: Any, result: Any) -> int:
-        """Tokens one upstream tool call would cost in a classic MCP agent loop."""
-        return self.classic_defs_tokens + self.tokenizer.count_json(args) + self.tokenizer.count_json(result) + 12
+        """Tokens a single upstream tool call costs when it is a classic LLM turn of its own."""
+        return self.classic_defs_tokens + self.classic_payload_cost(args, result)
 
     def record(self, event: UsageEvent) -> UsageEvent:
         event.session = event.session or self.session

@@ -116,8 +116,8 @@ cm.search_tools("create issue")   # the same text the LLM would get
 
 ```python
 cm.usage()   # this instance, since start
-# {'codemode_tokens': 1302, 'classic_tokens': 8463, 'calls': 1, 'upstream_calls': 14,
-#  'saved_tokens': 7161, 'saved_pct': 84.6, 'tokenizer': 'tiktoken:o200k_base'}
+# {'codemode_tokens': 1634, 'classic_tokens': 8463, 'calls': 1, 'upstream_calls': 14,
+#  'saved_tokens': 6829, 'saved_pct': 80.7, 'tokenizer': 'tiktoken:o200k_base'}
 cm.stats()   # definition cost per request: classic vs Code Mode
 cm.record_llm_usage("gpt-4.1", input_tokens=1200, output_tokens=80)  # log your own LLM calls
 ```

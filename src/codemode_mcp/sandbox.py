@@ -10,6 +10,7 @@ import logging
 import os
 import shutil
 import subprocess
+import sys
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from importlib import resources
@@ -22,6 +23,10 @@ ToolHandler = Callable[[str, str, dict[str, Any]], Awaitable[Any]]
 
 
 class SandboxError(RuntimeError):
+    pass
+
+
+class _OverMemory(Exception):
     pass
 
 
@@ -69,6 +74,51 @@ def _npm_cache_dir(deno: str) -> str:
     return path
 
 
+def process_memory_mb(pid: int) -> float | None:
+    """Resident memory of a process in MB, or None where it cannot be read."""
+    try:
+        if sys.platform.startswith("linux"):
+            with open(f"/proc/{pid}/statm") as f:
+                return int(f.read().split()[1]) * os.sysconf("SC_PAGE_SIZE") / 1048576
+        if sys.platform == "win32":
+            import ctypes
+            from ctypes import wintypes
+
+            class Counters(ctypes.Structure):
+                _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD)] + [
+                    (name, ctypes.c_size_t)
+                    for name in (
+                        "PeakWorkingSetSize",
+                        "WorkingSetSize",
+                        "QuotaPeakPagedPoolUsage",
+                        "QuotaPagedPoolUsage",
+                        "QuotaPeakNonPagedPoolUsage",
+                        "QuotaNonPagedPoolUsage",
+                        "PagefileUsage",
+                        "PeakPagefileUsage",
+                    )
+                ]
+
+            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)  # type: ignore[attr-defined]
+            kernel32.OpenProcess.restype = wintypes.HANDLE
+            handle = kernel32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+            if not handle:
+                return None
+            try:
+                counters = Counters()
+                counters.cb = ctypes.sizeof(counters)
+                kernel32.K32GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD]
+                if not kernel32.K32GetProcessMemoryInfo(handle, ctypes.byref(counters), counters.cb):
+                    return None
+                return counters.WorkingSetSize / 1048576
+            finally:
+                kernel32.CloseHandle(handle)
+        out = subprocess.run(["ps", "-o", "rss=", "-p", str(pid)], capture_output=True, text=True, timeout=5)
+        return int(out.stdout.strip()) / 1024
+    except Exception:  # noqa: BLE001 - never let the check itself break a run
+        return None
+
+
 def _runner_path() -> Path:
     return Path(str(resources.files("codemode_mcp").joinpath("sandbox_runner.ts")))
 
@@ -76,9 +126,17 @@ def _runner_path() -> Path:
 class DenoSandbox:
     """A warm Pyodide interpreter in a locked-down Deno process.
 
-    Each ``execute`` gets a fresh Python namespace. If an execution exceeds its timeout the
-    process is killed and transparently restarted on the next call.
+    Each ``execute`` gets a fresh Python namespace. If an execution exceeds its timeout or its
+    memory limit the process is killed and transparently restarted on the next call.
+
+    ``memory_mb`` is enforced twice. Inside the sandbox, Python's heap cannot grow past it (the
+    script gets a ``MemoryError``). From outside, the whole process is killed if it grows more than
+    ``RUNTIME_OVERHEAD_MB`` beyond it, which also covers memory taken outside Python's heap.
     """
+
+    RUNTIME_OVERHEAD_MB = 384
+    """What Deno and Pyodide themselves may use on top of ``memory_mb`` (about 180 MB at rest)."""
+    MEMORY_CHECK_SECONDS = 0.5
 
     def __init__(self, *, deno_path: str | None = None, memory_mb: int = 512, startup_timeout: float = 120.0):
         self.deno = find_deno(deno_path)
@@ -122,6 +180,7 @@ class DenoSandbox:
             "--deny-sys",
             f"--v8-flags=--max-old-space-size={self.memory_mb}",
             str(_runner_path()),
+            str(self.memory_mb),
         ]
 
     async def start(self, specs: list[dict[str, Any]] | None = None) -> None:
@@ -246,10 +305,22 @@ class DenoSandbox:
                     remaining = deadline + self._paused_total - loop.time()
                     if remaining <= 0 and not self._pausing:
                         raise TimeoutError
-                    done, _ = await asyncio.wait({fut}, timeout=1.0 if self._pausing else remaining)
+                    tick = self.MEMORY_CHECK_SECONDS
+                    done, _ = await asyncio.wait({fut}, timeout=tick if self._pausing else min(remaining, tick))
                     if done:
                         msg = fut.result()
                         break
+                    if await self._over_memory():
+                        raise _OverMemory
+            except _OverMemory:
+                await self._kill()
+                note = " Persistent state was lost." if persist else ""
+                return ExecResult(
+                    ok=False,
+                    error=f"The script used more than {self.memory_mb} MB of memory (sandbox was reset).{note} "
+                    "Process data in smaller pieces, or raise memory_mb.",
+                    calls=self._records,
+                )
             except TimeoutError:
                 await self._kill()
                 note = " Persistent state was lost." if persist else ""
@@ -263,8 +334,13 @@ class DenoSandbox:
                 return ExecResult(ok=False, error=str(e), calls=self._records)
             finally:
                 self._done.pop(exec_id, None)
+                if fut.done() and not fut.cancelled():
+                    fut.exception()  # a killed sandbox fails the future; mark that as seen
                 self._current_exec = None
                 self._handler = None
+            if await self._over_memory():
+                # WebAssembly memory never shrinks, so give it back by starting a new process.
+                await self._kill()
             raw = msg.get("result")
             return ExecResult(
                 ok=bool(msg.get("ok")),
@@ -274,6 +350,13 @@ class DenoSandbox:
                 error=msg.get("error"),
                 calls=self._records,
             )
+
+    async def _over_memory(self) -> bool:
+        proc = self._proc
+        if proc is None or proc.returncode is not None or self.memory_mb <= 0:
+            return False
+        used = await asyncio.to_thread(process_memory_mb, proc.pid)
+        return used is not None and used > self.memory_mb + self.RUNTIME_OVERHEAD_MB
 
     @contextlib.asynccontextmanager
     async def paused(self) -> Any:

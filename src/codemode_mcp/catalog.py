@@ -94,6 +94,16 @@ def _dedupe(items: Any) -> list[str]:
     return out
 
 
+def _compact(signature: str, max_return_chars: int = 90) -> str:
+    """A signature as one short line: no ``async def``, and no return type unless it is brief."""
+    head, arrow, returns = signature.removeprefix("async def ").rpartition(" -> ")
+    if not arrow or returns == "Any":
+        return head or returns
+    if len(returns) > max_return_chars:
+        returns = "list" if returns.startswith("list") else "dict" if returns.startswith("{") else "Any"
+    return head if returns == "Any" else f"{head} -> {returns}"
+
+
 def _shorten(text: str, limit: int) -> str:
     text = " ".join(text.split())
     return text if len(text) <= limit else text[: limit - 1].rstrip() + "…"
@@ -286,6 +296,10 @@ class Catalog:
         exact = self.get(query.strip())
         if exact:
             return [exact]
+        names = [n for n in re.split(r"[\s,]+", query.strip()) if n]
+        named = [t for n in names for t in self.tools if n in (t.qualified_name, f"{t.py_server}.{t.py_name}")]
+        if names and len(named) >= len(names):
+            return _dedupe(named)
         q_terms = _terms(query)
         if not q_terms:
             return self.tools[:limit]
@@ -316,6 +330,17 @@ class Catalog:
             members = [t.render(self.max_description_chars) for t in tools if t.py_server == server]
             blocks.append(f"class {server}:\n" + "\n\n".join(members))
         return "\n\n".join(blocks)
+
+    def render_signatures(self, tools: list[ToolSpec] | None = None) -> str:
+        """One line per tool, grouped by server: parameters and types, no documentation."""
+        tools = self.tools if tools is None else tools
+        lines = []
+        for server in _dedupe(t.py_server for t in tools):
+            lines.append(f"{server}:")
+            for t in tools:
+                if t.py_server == server:
+                    lines.append("  " + _compact(t.signature()))
+        return "\n".join(lines)
 
     def render_names(self) -> str:
         lines = []

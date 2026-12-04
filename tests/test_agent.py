@@ -6,7 +6,7 @@ from types import SimpleNamespace as NS
 import pytest
 
 from codemode_mcp import CodeMode
-from codemode_mcp.agent import run_anthropic, run_openai
+from codemode_mcp.agent import cached_input_tokens, run_anthropic, run_openai
 
 DEMO = str(Path(__file__).resolve().parents[1] / "examples" / "demo_server.py")
 SERVERS = {"shop": {"command": sys.executable, "args": [DEMO]}}
@@ -85,6 +85,28 @@ async def test_run_openai_loop(cm):
     assert tool_msg["role"] == "tool" and tool_msg["tool_call_id"] == "call_1"
 
 
+async def test_run_openai_asks_again_after_an_empty_reply(cm):
+    # Seen with a real provider: a reply whose only choice carries no message.
+    client = FakeOpenAI()
+    scripted = client.chat.completions.create
+    replies = iter([NS(usage=None, choices=[NS(message=None)]), NS(usage=None, choices=[])])
+
+    async def create(**kwargs):
+        empty = next(replies, None)
+        return empty if empty is not None else await scripted(**kwargs)
+
+    client.chat.completions.create = create
+    res = await run_openai(cm, "How many enterprise customers?", model="fake", client=client)
+    assert res.turns == 4 and res.text.endswith("enterprise customers.")
+
+    async def always_empty(**kwargs):
+        return NS(usage=None, choices=[])
+
+    client.chat.completions.create = always_empty
+    res = await run_openai(cm, "How many enterprise customers?", model="fake", client=client)
+    assert res.turns == 3 and "empty replies" in res.text
+
+
 async def test_run_anthropic_loop(cm):
     client = FakeAnthropic()
     res = await run_anthropic(cm, "How many enterprise customers?", model="fake", client=client)
@@ -92,3 +114,10 @@ async def test_run_anthropic_loop(cm):
     assert res.text == f"Answer: {res.tool_calls[0]['output']}"
     assert client.requests[0]["tools"][0]["name"] == "run_code"
     assert "run_code" in client.requests[0]["system"]
+
+
+def test_cached_input_tokens_reads_openai_usage_details():
+    assert cached_input_tokens(NS(prompt_tokens=100)) == 0
+    assert cached_input_tokens(NS(prompt_tokens_details=None)) == 0
+    assert cached_input_tokens(NS(prompt_tokens_details=NS(cached_tokens=40))) == 40
+    assert cached_input_tokens(NS(prompt_tokens_details={"cached_tokens": 7})) == 7

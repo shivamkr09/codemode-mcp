@@ -1,0 +1,1161 @@
+{
+  "model": "google/gemini-3.8-flash",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-05",
+  "codemode_mcp_version": "0.2.0",
+  "commit": "96a4827+local changes",
+  "repetitions": 2,
+  "pricing_per_token": {
+    "input": 7.5e-07,
+    "output": 3.75e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "unseen",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 5975,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 87.5,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 24,
+  "completed_runs": 24,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "time-convert",
+      "title": "Convert a time between two cities",
+      "shape": "1 tool call, tiny result",
+      "expectation": "none",
+      "classic": {
+        "runs": 2,
+        "failed": 0,
+        "correct": 2,
+        "turns": 3.0,
+        "tool_calls": 2.0,
+        "input_tokens": 11518.5,
+        "cached_tokens": 2592.0,
+        "output_tokens": 386.5,
+        "total_tokens": 11905.0,
+        "cost_usd": 0.008338650000000001,
+        "seconds": 23.134999999999998
+      },
+      "codemode": {
+        "runs": 2,
+        "failed": 0,
+        "correct": 2,
+        "turns": 3.5,
+        "tool_calls": 2.5,
+        "input_tokens": 4583.5,
+        "cached_tokens": 0.0,
+        "output_tokens": 450.0,
+        "total_tokens": 5033.5,
+        "cost_usd": 0.005125125,
+        "seconds": 38.315000000000005
+      },
+      "proxy": {
+        "runs": 2,
+        "failed": 0,
+        "correct": 2,
+        "turns": 4.0,
+        "tool_calls": 3.0,
+        "input_tokens": 4987.5,
+        "cached_tokens": 0.0,
+        "output_tokens": 482.0,
+        "total_tokens": 5469.5,
+        "cost_usd": 0.005548125,
+        "seconds": 8.615
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    },
+    {
+      "scenario": "category-revenue",
+      "title": "Best-selling product category",
+      "shape": "a few calls; the database does the aggregation",
+      "expectation": "none",
+      "classic": {
+        "runs": 2,
+        "failed": 0,
+        "correct": 2,
+        "turns": 6.5,
+        "tool_calls": 7.5,
+        "input_tokens": 29477.0,
+        "cached_tokens": 3264.0,
+        "output_tokens": 952.5,
+        "total_tokens": 30429.5,
+        "cost_usd": 0.023476425000000002,
+        "seconds": 29.15
+      },
+      "codemode": {
+        "runs": 2,
+        "failed": 0,
+        "correct": 2,
+        "turns": 5.0,
+        "tool_calls": 4.0,
+        "input_tokens": 9529.0,
+        "cached_tokens": 0.0,
+        "output_tokens": 1058.5,
+        "total_tokens": 10587.5,
+        "cost_usd": 0.011116125000000001,
+        "seconds": 21.689999999999998
+      },
+      "proxy": {
+        "runs": 2,
+        "failed": 0,
+        "correct": 2,
+        "turns": 6.5,
+        "tool_calls": 5.5,
+        "input_tokens": 11990.5,
+        "cached_tokens": 0.0,
+        "output_tokens": 1188.5,
+        "total_tokens": 13179.0,
+        "cost_usd": 0.01344975,
+        "seconds": 42.83
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    },
+    {
+      "scenario": "biggest-file",
+      "title": "Find the largest file in a folder",
+      "shape": "1 call if the right tool is found, otherwise 1 per file",
+      "expectation": "none",
+      "classic": {
+        "runs": 2,
+        "failed": 0,
+        "correct": 2,
+        "turns": 3.0,
+        "tool_calls": 2.0,
+        "input_tokens": 11498.0,
+        "cached_tokens": 1166.5,
+        "output_tokens": 209.5,
+        "total_tokens": 11707.5,
+        "cost_usd": 0.0086217375,
+        "seconds": 8.925
+      },
+      "codemode": {
+        "runs": 2,
+        "failed": 0,
+        "correct": 2,
+        "turns": 3.5,
+        "tool_calls": 2.5,
+        "input_tokens": 4386.5,
+        "cached_tokens": 0.0,
+        "output_tokens": 340.0,
+        "total_tokens": 4726.5,
+        "cost_usd": 0.0045648749999999995,
+        "seconds": 8.345
+      },
+      "proxy": {
+        "runs": 2,
+        "failed": 0,
+        "correct": 2,
+        "turns": 3.0,
+        "tool_calls": 2.0,
+        "input_tokens": 3240.0,
+        "cached_tokens": 0.0,
+        "output_tokens": 232.5,
+        "total_tokens": 3472.5,
+        "cost_usd": 0.003301875,
+        "seconds": 7.755
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    },
+    {
+      "scenario": "count-functions",
+      "title": "Count function definitions per file",
+      "shape": "read 4 files (about 440 lines) and count matching lines",
+      "expectation": "large",
+      "classic": {
+        "runs": 2,
+        "failed": 0,
+        "correct": 2,
+        "turns": 6.0,
+        "tool_calls": 5.0,
+        "input_tokens": 36023.5,
+        "cached_tokens": 11515.0,
+        "output_tokens": 3010.0,
+        "total_tokens": 39033.5,
+        "cost_usd": 0.0305325,
+        "seconds": 57.865
+      },
+      "codemode": {
+        "runs": 2,
+        "failed": 0,
+        "correct": 2,
+        "turns": 6.5,
+        "tool_calls": 5.5,
+        "input_tokens": 11912.0,
+        "cached_tokens": 0.0,
+        "output_tokens": 1351.0,
+        "total_tokens": 13263.0,
+        "cost_usd": 0.014000249999999999,
+        "seconds": 41.11
+      },
+      "proxy": {
+        "runs": 2,
+        "failed": 0,
+        "correct": 2,
+        "turns": 6.0,
+        "tool_calls": 5.0,
+        "input_tokens": 10432.5,
+        "cached_tokens": 0.0,
+        "output_tokens": 1333.0,
+        "total_tokens": 11765.5,
+        "cost_usd": 0.012823125,
+        "seconds": 20.32
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "time-convert",
+      "mode": "classic",
+      "answer": "When it is 09:30 in New York today, it is **20:00** in Kolkata, India.",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 11561,
+      "output_tokens": 367,
+      "seconds": 16.16,
+      "cached_tokens": 2556,
+      "total_tokens": 11928,
+      "cost_usd": 0.008321700000000001,
+      "correct": true,
+      "truth": "20:00",
+      "error": null,
+      "rep": 1
+    },
+    {
+      "scenario": "time-convert",
+      "mode": "codemode",
+      "answer": "When it is 09:30 in New York today, it is **20:00** in Kolkata, India.",
+      "turns": 4,
+      "tool_calls": 3,
+      "input_tokens": 5519,
+      "output_tokens": 456,
+      "seconds": 68.54,
+      "cached_tokens": 0,
+      "total_tokens": 5975,
+      "cost_usd": 0.00584925,
+      "correct": true,
+      "truth": "20:00",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "time.convert_time time.get_current_time"
+          },
+          "output": "```python\nclass time:\n    async def convert_time(time: str, *, source_timezone: str = 'Asia/Kolkata', target_timezone: str = 'Asia/Kolkata') -> {source: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, target: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, time_difference: str, later_occurrence?: dict | None}:\n        \"\"\"Convert time between timezones\n        Args:\n          time: Time to convert in 24-hour format (HH:MM)\n          source_timezone: Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n          target_timezone: Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n\n    async def get_current_time(*, timezone: str = 'Asia/Kolkata') -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}:\n        \"\"\"Get current time in a specific timezone\n        Args:\n          timezone: IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await time.convert_time(time=\"09:30\", source_timezone=\"America/New_York\", target_timezone=\"Asia/Kolkata\")\nprint(res)\n"
+          },
+          "output": "{'source': {'timezone': 'America/New_York', 'datetime': '2026-12-04T09:30:00-05:00', 'day_of_week': 'Friday', 'is_dst': False}, 'target': {'timezone': 'Asia/Kolkata', 'datetime': '2026-12-04T20:00:00+05:30', 'day_of_week': 'Friday', 'is_dst': False}, 'time_difference': '+10.5h', 'later_occurrence': None}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "now_ny = await time.get_current_time(timezone=\"America/New_York\")\nprint(now_ny)\n"
+          },
+          "output": "{'timezone': 'America/New_York', 'datetime': '2026-12-04T14:10:10-05:00', 'day_of_week': 'Friday', 'is_dst': False}"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "time-convert",
+      "mode": "proxy",
+      "answer": "When it is 09:30 in New York today, it is **20:00** in Kolkata, India.",
+      "turns": 4,
+      "tool_calls": 3,
+      "input_tokens": 5028,
+      "output_tokens": 514,
+      "seconds": 8.52,
+      "cached_tokens": 0,
+      "total_tokens": 5542,
+      "cost_usd": 0.0056985000000000004,
+      "correct": true,
+      "truth": "20:00",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "time.get_current_time time.convert_time"
+          },
+          "output": "```python\nclass time:\n    async def get_current_time(*, timezone: str = 'Asia/Kolkata') -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}:\n        \"\"\"Get current time in a specific timezone\n        Args:\n          timezone: IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n\n    async def convert_time(time: str, *, source_timezone: str = 'Asia/Kolkata', target_timezone: str = 'Asia/Kolkata') -> {source: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, target: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, time_difference: str, later_occurrence?: dict | None}:\n        \"\"\"Convert time between timezones\n        Args:\n          time: Time to convert in 24-hour format (HH:MM)\n          source_timezone: Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n          target_timezone: Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "result = await time.convert_time(\n    time=\"09:30\",\n    source_timezone=\"America/New_York\",\n    target_timezone=\"Asia/Kolkata\"\n)\nprint(result)\n"
+          },
+          "output": "{'source': {'timezone': 'America/New_York', 'datetime': '2026-12-04T09:30:00-05:00', 'day_of_week': 'Friday', 'is_dst': False}, 'target': {'timezone': 'Asia/Kolkata', 'datetime': '2026-12-04T20:00:00+05:30', 'day_of_week': 'Friday', 'is_dst': False}, 'time_difference': '+10.5h', 'later_occurrence': None}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "ny = await time.get_current_time(timezone=\"America/New_York\")\nkolkata = await time.get_current_time(timezone=\"Asia/Kolkata\")\nprint(\"NY:\", ny)\nprint(\"Kolkata:\", kolkata)\n"
+          },
+          "output": "NY: {'timezone': 'America/New_York', 'datetime': '2026-12-04T14:11:03-05:00', 'day_of_week': 'Friday', 'is_dst': False}\nKolkata: {'timezone': 'Asia/Kolkata', 'datetime': '2026-12-05T00:41:03+05:30', 'day_of_week': 'Saturday', 'is_dst': False}"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "category-revenue",
+      "mode": "classic",
+      "answer": "The product category that brought in the most revenue from paid orders is **Chairs**.\n\n* **Category:** Chairs\n* **Total Revenue:** **$1,178,848.28**",
+      "turns": 7,
+      "tool_calls": 8,
+      "input_tokens": 31778,
+      "output_tokens": 768,
+      "seconds": 31.17,
+      "cached_tokens": 3578,
+      "total_tokens": 32546,
+      "cost_usd": 0.024298350000000003,
+      "correct": true,
+      "truth": [
+        "Chairs",
+        1178848.28
+      ],
+      "error": null,
+      "rep": 1
+    },
+    {
+      "scenario": "category-revenue",
+      "mode": "codemode",
+      "answer": "The product category that brought in the most revenue from paid orders is **Chairs**, with a total revenue of **$1,178,848.28** (1,178,848.28).\n\n### Breakdown across all categories:\n1. **Chairs**: $1,178,848.28\n2. **Monitors**: $1,003,988.91\n3. **Desks**: $896,478.02\n4. **Audio**: $451,135.77\n5. **Storage**: $307,071.58\n6. **Keyboards**: $198,083.88\n7. **Lighting**: $148,271.46\n8. **Cables**: $39,323.16",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 9775,
+      "output_tokens": 1037,
+      "seconds": 24.65,
+      "cached_tokens": 0,
+      "total_tokens": 10812,
+      "cost_usd": 0.01122,
+      "correct": true,
+      "truth": [
+        "Chairs",
+        1178848.28
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "sqlite.read_query sqlite.list_tables sqlite.describe_table"
+          },
+          "output": "```python\nclass sqlite:\n    async def read_query(query: str) -> Any:\n        \"\"\"Execute a SELECT query on the SQLite database\n        Args:\n          query: SELECT SQL query to execute\n        \"\"\"\n\n    async def list_tables() -> Any:\n        \"\"\"List all tables in the SQLite database\"\"\"\n\n    async def describe_table(table_name: str) -> Any:\n        \"\"\"Get the schema information for a specific table\n        Args:\n          table_name: Name of the table to describe\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nprint(\"Tables:\", tables)\n\n# Let's inspect schemas of relevant tables\nschemas = {}\nif isinstance(tables, list):\n    for t in tables:\n        t_name = t if isinstance(t, str) else t.get('name') if isinstance(t, dict) else str(t)\n        schemas[t_name] = await sqlite.describe_table(table_name=t_name)\nelif isinstance(tables, dict):\n    # could be dict or something else\n    print(\"Tables dict:\", tables)\n\nprint(\"Schemas:\", schemas)\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}]\nSchemas: {'customers': [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}], 'products': [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'category', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}], 'orders': [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}], 'order_items': [{'cid': 0, 'name': 'order_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': No"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "query = \"\"\"\nSELECT \n    p.category,\n    SUM(oi.quantity * oi.unit_price) AS total_revenue\nFROM orders o\nJOIN order_items oi ON o.id = oi.order_id\nJOIN products p ON oi.product_id = p.id\nWHERE o.status = 'paid'\nGROUP BY p.category\nORDER BY total_revenue DESC;\n\"\"\"\n\nresult = await sqlite.read_query(query=query)\nprint(\"Revenue by category:\", result)\n"
+          },
+          "output": "Revenue by category: [{'category': 'Chairs', 'total_revenue': 1178848.28}, {'category': 'Monitors', 'total_revenue': 1003988.91}, {'category': 'Desks', 'total_revenue': 896478.02}, {'category': 'Audio', 'total_revenue': 451135.77}, {'category': 'Storage', 'total_revenue': 307071.58}, {'category': 'Keyboards', 'total_revenue': 198083.88}, {'category': 'Lighting', 'total_revenue': 148271.46}, {'category': 'Cables', 'total_revenue': 39323.159999999996}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "statuses = await sqlite.read_query(query=\"SELECT DISTINCT status FROM orders\")\nprint(\"Distinct statuses:\", statuses)\n\n# Also check precision/formatting of the top category\ntop_query = \"\"\"\nSELECT \n    p.category,\n    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS rounded_revenue,\n    SUM(oi.quantity * oi.unit_price) AS exact_revenue\nFROM orders o\nJOIN order_items oi ON o.id = oi.order_id\nJOIN products p ON oi.product_id = p.id\nWHERE lower(o.status) = 'paid'\nGROUP BY p.category\nORDER BY exact_revenue DESC;\n\"\"\"\ntop_result = await sqlite.read_query(query=top_query)\nprint(\"Top result (case-insensitive check):\", top_result)\n"
+          },
+          "output": "Distinct statuses: [{'status': 'paid'}, {'status': 'cancelled'}, {'status': 'pending'}, {'status': 'refunded'}]\nTop result (case-insensitive check): [{'category': 'Chairs', 'rounded_revenue': 1178848.28, 'exact_revenue': 1178848.28}, {'category': 'Monitors', 'rounded_revenue': 1003988.91, 'exact_revenue': 1003988.91}, {'category': 'Desks', 'rounded_revenue': 896478.02, 'exact_revenue': 896478.02}, {'category': 'Audio', 'rounded_revenue': 451135.77, 'exact_revenue': 451135.77}, {'category': 'Storage', 'rounded_revenue': 307071.58, 'exact_revenue': 307071.58}, {'category': 'Keyboards', 'rounded_revenue': 198083.88, 'exact_revenue': 198083.88}, {'category': 'Lighting', 'rounded_revenue': 148271.46, 'exact_revenue': 148271.46}, {'category': 'Cables', 'rounded_revenue': 39323.16, 'exact_revenue': 39323.159999999996}]"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "category-revenue",
+      "mode": "proxy",
+      "answer": "The product category that brought in the most revenue from paid orders is **Chairs**.\n\n* **Category:** Chairs\n* **Total Revenue:** **$1,178,848.28**\n\n---\n\n### Breakdown by Category (Paid Orders)\n\n| Product Category | Revenue |\n| :--- | :--- |\n| **Chairs** | **$1,178,848.28** |\n| Monitors | $1,003,988.91 |\n| Desks | $896,478.02 |\n| Audio | $451,135.77 |\n| Storage | $307,071.58 |\n| Keyboards | $198,083.88 |\n| Lighting | $148,271.46 |\n| Cables | $39,323.16 |",
+      "turns": 6,
+      "tool_calls": 5,
+      "input_tokens": 12739,
+      "output_tokens": 1274,
+      "seconds": 63.85,
+      "cached_tokens": 0,
+      "total_tokens": 14013,
+      "cost_usd": 0.01433175,
+      "correct": true,
+      "truth": [
+        "Chairs",
+        1178848.28
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "sqlite"
+          },
+          "output": "```python\nsqlite:\n  read_query(query: str)\n  write_query(query: str)\n  create_table(query: str)\n  list_tables()\n  describe_table(table_name: str)\n  append_insight(insight: str)\n```\nSearch for an exact name (e.g. `sqlite.read_query`) to read a tool's documentation."
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nprint(\"Tables:\", tables)\n\nschema_info = {}\n# If tables is a list or dict, let's inspect\nif isinstance(tables, list):\n    for t in tables:\n        # t might be a string or dict\n        t_name = t if isinstance(t, str) else t.get('name', str(t))\n        desc = await sqlite.describe_table(table_name=t_name)\n        schema_info[t_name] = desc\nelif isinstance(tables, dict):\n    for t_name in tables:\n        desc = await sqlite.describe_table(table_name=t_name)\n        schema_info[t_name] = desc\nelse:\n    print(\"tables type:\", type(tables))\n\nprint(\"Schema info:\", schema_info)\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}]\nSchema info: {'customers': [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}], 'products': [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'category', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}], 'orders': [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}], 'order_items': [{'cid': 0, 'name': 'order_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value'"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "query = \"\"\"\nSELECT \n    p.category,\n    SUM(oi.quantity * oi.unit_price) AS total_revenue\nFROM orders o\nJOIN order_items oi ON o.id = oi.order_id\nJOIN products p ON oi.product_id = p.id\nWHERE o.status = 'paid'\nGROUP BY p.category\nORDER BY total_revenue DESC;\n\"\"\"\n\nresult = await sqlite.read_query(query=query)\nprint(\"Results:\", result)\n\n# Also let's check distinct order statuses just in case of casing or whitespace\nstatus_check = await sqlite.read_query(query=\"SELECT DISTINCT status FROM orders\")\nprint(\"Statuses:\", status_check)\n"
+          },
+          "output": "Results: [{'category': 'Chairs', 'total_revenue': 1178848.28}, {'category': 'Monitors', 'total_revenue': 1003988.91}, {'category': 'Desks', 'total_revenue': 896478.02}, {'category': 'Audio', 'total_revenue': 451135.77}, {'category': 'Storage', 'total_revenue': 307071.58}, {'category': 'Keyboards', 'total_revenue': 198083.88}, {'category': 'Lighting', 'total_revenue': 148271.46}, {'category': 'Cables', 'total_revenue': 39323.159999999996}]\nStatuses: [{'status': 'paid'}, {'status': 'cancelled'}, {'status': 'pending'}, {'status': 'refunded'}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "query2 = \"\"\"\nSELECT \n    p.category,\n    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_revenue_round,\n    SUM(oi.quantity * oi.unit_price) AS total_revenue_exact\nFROM orders o\nJOIN order_items oi ON o.id = oi.order_id\nJOIN products p ON oi.product_id = p.id\nWHERE LOWER(o.status) = 'paid'\nGROUP BY p.category\nORDER BY total_revenue_exact DESC;\n\"\"\"\nres2 = await sqlite.read_query(query=query2)\nprint(\"Query 2:\", res2)\n"
+          },
+          "output": "Query 2: [{'category': 'Chairs', 'total_revenue_round': 1178848.28, 'total_revenue_exact': 1178848.28}, {'category': 'Monitors', 'total_revenue_round': 1003988.91, 'total_revenue_exact': 1003988.91}, {'category': 'Desks', 'total_revenue_round': 896478.02, 'total_revenue_exact': 896478.02}, {'category': 'Audio', 'total_revenue_round': 451135.77, 'total_revenue_exact': 451135.77}, {'category': 'Storage', 'total_revenue_round': 307071.58, 'total_revenue_exact': 307071.58}, {'category': 'Keyboards', 'total_revenue_round': 198083.88, 'total_revenue_exact': 198083.88}, {'category': 'Lighting', 'total_revenue_round': 148271.46, 'total_revenue_exact': 148271.46}, {'category': 'Cables', 'total_revenue_round': 39323.16, 'total_revenue_exact': 39323.159999999996}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "check_nulls = await sqlite.read_query(query=\"\"\"\nSELECT \n    COUNT(*) as total_paid_items,\n    COUNT(p.id) as matched_products\nFROM orders o\nJOIN order_items oi ON o.id = oi.order_id\nLEFT JOIN products p ON oi.product_id = p.id\nWHERE o.status = 'paid'\n\"\"\")\nprint(check_nulls)\n"
+          },
+          "output": "[{'total_paid_items': 7401, 'matched_products': 7401}]"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "biggest-file",
+      "mode": "classic",
+      "answer": "core.py",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 11489,
+      "output_tokens": 205,
+      "seconds": 11.53,
+      "cached_tokens": 0,
+      "total_tokens": 11694,
+      "cost_usd": 0.0093855,
+      "correct": true,
+      "truth": "core.py",
+      "error": null,
+      "rep": 1
+    },
+    {
+      "scenario": "biggest-file",
+      "mode": "codemode",
+      "answer": "core.py",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3712,
+      "output_tokens": 336,
+      "seconds": 8.81,
+      "cached_tokens": 0,
+      "total_tokens": 4048,
+      "cost_usd": 0.004044,
+      "correct": true,
+      "truth": "core.py",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory_with_sizes filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory_with_sizes(path: str, *, sortBy: Literal['name', 'size'] = 'name') -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path, including sizes. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is useful for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\n        Args:\n          sortBy: Sort entries by name or size\n        \"\"\"\n\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "allowed = await filesystem.list_allowed_directories()\nprint(\"Allowed:\", allowed)\ntry:\n    res = await filesystem.list_directory_with_sizes(path=\"src/codemode_mcp\", sortBy=\"size\")\n    print(res)\nexcept Exception as e:\n    print(\"Error:\", e)\n"
+          },
+          "output": "Allowed: {'content': 'Allowed directories:\\n<repo>'}\n{'content': '[FILE] core.py                          31.27 KB\\n[FILE] cli.py                           16.37 KB\\n[FILE] sandbox.py                       15.97 KB\\n[FILE] upstream.py                      14.09 KB\\n[FILE] server.py                        13.61 KB\\n[FILE] catalog.py                       13.15 KB\\n[FILE] usage.py                         12.18 KB\\n[FILE] sandbox_runner.ts                 9.48 KB\\n[FILE] benchmark.py                      9.13 KB\\n[FILE] dashboard.py                      8.96 KB\\n[FILE] config.py                         8.44 KB\\n[FILE] oauth.py                          8.17 KB\\n[FILE] agent.py                          7.39 KB\\n[FILE] clients.py                        4.46 KB\\n[FILE] httpauth.py                       3.52 KB\\n[FILE] __init__.py                         453 B\\n[DIR] __pycache__                    \\n[FILE] __main__.py                          30 B\\n[FILE] py.typed                              0 B\\n\\nTotal: 18 files, 1 directories\\nCombined size: 176.66 KB'}"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "biggest-file",
+      "mode": "proxy",
+      "answer": "core.py",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3250,
+      "output_tokens": 247,
+      "seconds": 9.03,
+      "cached_tokens": 0,
+      "total_tokens": 3497,
+      "cost_usd": 0.00336375,
+      "correct": true,
+      "truth": "core.py",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory_with_sizes filesystem.list_directory"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory_with_sizes(path: str, *, sortBy: Literal['name', 'size'] = 'name') -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path, including sizes. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is useful for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\n        Args:\n          sortBy: Sort entries by name or size\n        \"\"\"\n\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await filesystem.list_directory_with_sizes(path=\"src/codemode_mcp\", sortBy=\"size\")\nprint(res)\n"
+          },
+          "output": "{'content': '[FILE] core.py                          31.27 KB\\n[FILE] cli.py                           16.37 KB\\n[FILE] sandbox.py                       15.97 KB\\n[FILE] upstream.py                      14.09 KB\\n[FILE] server.py                        13.61 KB\\n[FILE] catalog.py                       13.15 KB\\n[FILE] usage.py                         12.18 KB\\n[FILE] sandbox_runner.ts                 9.48 KB\\n[FILE] benchmark.py                      9.13 KB\\n[FILE] dashboard.py                      8.96 KB\\n[FILE] config.py                         8.44 KB\\n[FILE] oauth.py                          8.17 KB\\n[FILE] agent.py                          7.39 KB\\n[FILE] clients.py                        4.46 KB\\n[FILE] httpauth.py                       3.52 KB\\n[FILE] __init__.py                         453 B\\n[DIR] __pycache__                    \\n[FILE] __main__.py                          30 B\\n[FILE] py.typed                              0 B\\n\\nTotal: 18 files, 1 directories\\nCombined size: 176.66 KB'}"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "count-functions",
+      "mode": "classic",
+      "answer": "Among the Python files directly inside the `examples/` directory, **`oauth_server.py`** contains the most function definitions, with **14** function definitions.\n\n### Breakdown across all files:\n- **`oauth_server.py`**: **14**\n  - `__init__`\n  - `get_client`\n  - `register_client`\n  - `authorize`\n  - `load_authorization_code`\n  - `_issue`\n  - `exchange_authorization_code`\n  - `load_refresh_token`\n  - `exchange_refresh_token`\n  - `load_access_token`\n  - `revoke_token`\n  - `exchange_identity_assertion`\n  - `build`\n  - `secret_note`\n- **`demo_server.py`**: **8**\n- **`big_server.py`**: **3**\n- **`benchmark.py`**: **2**",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 24854,
+      "output_tokens": 2521,
+      "seconds": 66.01,
+      "cached_tokens": 6629,
+      "total_tokens": 27375,
+      "cost_usd": 0.023619675,
+      "correct": true,
+      "truth": [
+        "oauth_server.py",
+        14
+      ],
+      "error": null,
+      "rep": 1
+    },
+    {
+      "scenario": "count-functions",
+      "mode": "codemode",
+      "answer": "Among the Python files directly inside the `examples` directory, **`oauth_server.py`** contains the most function definitions, with **14** definitions.\n\n### Breakdown of all Python files in `examples/`:\n- **`oauth_server.py`**: 14\n- **`demo_server.py`**: 8\n- **`big_server.py`**: 3\n- **`benchmark.py`**: 2",
+      "turns": 8,
+      "tool_calls": 7,
+      "input_tokens": 16273,
+      "output_tokens": 1442,
+      "seconds": 66.76,
+      "cached_tokens": 0,
+      "total_tokens": 17715,
+      "cost_usd": 0.01761225,
+      "correct": true,
+      "truth": [
+        "oauth_server.py",
+        14
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory filesystem.read_file"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n\n    async def read_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n```"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_allowed_directories filesystem.read_text_file filesystem.search_files"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n\n    async def search_files(path: str, pattern: str, *, excludePatterns: list[str] = []) -> {content: str}:\n        \"\"\"Recursively search for files and directories matching a pattern. The patterns should be glob-style patterns that match paths relative to the working directory. Use pattern like '*.ext' to match files in current directory, and '**/*.ext' to match files in all subdirectories. "
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(dirs)\n"
+          },
+          "output": "{'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import re\n\nbase_path = '<repo>'\nlisting = await filesystem.list_directory(base_path)\nprint(listing)\n"
+          },
+          "output": "{'content': '[DIR] .claude\\n[FILE] .dockerignore\\n[FILE] .env.local\\n[DIR] .git\\n[FILE] .gitattributes\\n[DIR] .github\\n[FILE] .gitignore\\n[DIR] .pytest_cache\\n[FILE] .python-version\\n[DIR] .ruff_cache\\n[DIR] .venv\\n[FILE] .vercelignore\\n[FILE] CHANGELOG.md\\n[FILE] CONTRIBUTING.md\\n[FILE] Dockerfile\\n[FILE] LICENSE\\n[FILE] README.md\\n[FILE] SECURITY.md\\n[DIR] benchmarks\\n[DIR] docs\\n[DIR] examples\\n[FILE] mkdocs.yml\\n[DIR] overrides\\n[FILE] pyproject.toml\\n[DIR] scripts\\n[DIR] src\\n[DIR] tests\\n[FILE] uv.lock\\n[FILE] vercel.json'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "examples_path = '<repo>/examples'\nlisting = await filesystem.list_directory(examples_path)\nprint(listing)\n"
+          },
+          "output": "{'content': '[FILE] benchmark.py\\n[FILE] big_server.py\\n[FILE] demo_server.py\\n[FILE] mcp.big.json\\n[FILE] mcp.json\\n[FILE] oauth_server.py'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "examples_path = '<repo>/examples'\nfiles = ['benchmark.py', 'big_server.py', 'demo_server.py', 'oauth_server.py']\n\nresults = {}\nfor fname in files:\n    content_obj = await filesystem.read_text_file(f\"{examples_path}/{fname}\")\n    text = content_obj['content']\n    lines = text.splitlines()\n    matching_lines = [\n        line for line in lines\n        if line.lstrip().startswith('def ') or line.lstrip().startswith('async def ')\n    ]\n    results[fname] = len(matching_lines)\n    print(f\"{fname}: {len(matching_lines)}\")\n    for line in matching_lines:\n        print(f\"  {line.strip()}\")\n\nprint(\"\\nSummary:\", results)\n"
+          },
+          "output": "benchmark.py: 2\n  async def replay(cm: CodeMode) -> None:\n  async def main() -> None:\nbig_server.py: 3\n  def make_tool(action: str, resource: str):\n  def tool(\n  def build(n: int) -> MCPServer:\ndemo_server.py: 8\n  def list_customers(country: str | None = None, tier: Literal[\"free\", \"pro\", \"enterprise\"] | None = None) -> list[dict]:\n  def get_orders(customer_id: int) -> list[dict]:\n  def get_product(product_id: int) -> str:\n  def send_email(to: str, subject: str, body: str) -> str:\n  def sent_email_count() -> int:\n  def delete_customer(customer_id: int) -> str:\n  def refund_policy() -> str:\n  def customer_report(country: str) -> str:\noauth_server.py: 14\n  def __init__(self) -> None:\n  async def get_client(self, client_id: str) -> OAuthClientInformationFull | None:\n  async def register_client(self, client_info: OAuthClientInformationFull) -> None:\n  async def authorize(self, client: OAuthClientInformationFull, params: AuthorizationParams) -> str:\n  async def load_authorization_code(self, client: OAuthClientInformationFull, authorization_code: str):\n  def _issue(self, client_id: str, scopes: list[str], resource: str | None) -> OAuthToken:\n  async def exchange_authorization_code(\n  async def load_refresh_token(self, client: OAuthClientInformationFull, refresh_token: str):\n  async def exchange_refresh_token(\n  async def load_access_token(self, token: str):\n  async def revoke_token(self, token) -> None:\n  async def exchange_identity_assertion(self, client, params):  # pragma: no co"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "for fname in files:\n    content_obj = await filesystem.read_text_file(f\"{examples_path}/{fname}\")\n    text = content_obj['content']\n    lines = text.splitlines()\n    matching_lstrip_space = [\n        line for line in lines\n        if line.lstrip(' ').startswith('def ') or line.lstrip(' ').startswith('async def ')\n    ]\n    matching_lstrip = [\n        line for line in lines\n        if line.lstrip().startswith('def ') or line.lstrip().startswith('async def ')\n    ]\n    assert len(matching_lstrip_space) == len(matching_lstrip), f\"Mismatch in {fname}\"\nprint(\"All matched identically!\")\n"
+          },
+          "output": "All matched identically!"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "count-functions",
+      "mode": "proxy",
+      "answer": "Among the Python files directly inside the `examples` directory, **`oauth_server.py`** contains the most function definitions, with **14** definitions.\n\n### Breakdown of all Python files in `examples/`:\n1. **`oauth_server.py`**: **14** definitions\n   - `def __init__(self) -> None:`\n   - `async def get_client(self, client_id: str) -> OAuthClientInformationFull | None:`\n   - `async def register_client(self, client_info: OAuthClientInformationFull) -> None:`\n   - `async def authorize(self, client: OAuthClientInformationFull, params: AuthorizationParams) -> str:`\n   - `async def load_authorization_code(self, client: OAuthClientInformationFull, authorization_code: str)`\n   - `def _issue(self, client_id: str, scopes: list[str], resource: str | None) -> OAuthToken:`\n   - `async def exchange_authorization_code(...)`\n   - `async def load_refresh_token(self, client: OAuthClientInformationFull, refresh_token: str):`\n   - `async def exchange_refresh_token(...)`\n   - `async def load_access_token(self, token: str):`\n   - `async def revoke_token(self, token) -> None:`\n   - `async def exchange_identity_assertion(self, client, params):`\n   - `def build(port: int) -> tuple[MCPServer, DemoAuthProvider]:`\n   - `def secret_note() -> str:`\n2. **`demo_server.py`**: **8** definitions\n3. **`big_server.py`**: **3** definitions\n4. **`benchmark.py`**: **2** definitions",
+      "turns": 7,
+      "tool_calls": 6,
+      "input_tokens": 12390,
+      "output_tokens": 1485,
+      "seconds": 23.92,
+      "cached_tokens": 0,
+      "total_tokens": 13875,
+      "cost_usd": 0.01486125,
+      "correct": true,
+      "truth": [
+        "oauth_server.py",
+        14
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory filesystem.read_text_file filesystem.read_file"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n\n    async def read_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns onl"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "allowed = await filesystem.list_allowed_directories()\nprint(\"Allowed:\", allowed)\n"
+          },
+          "output": "Allowed: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "root_list = await filesystem.list_directory(\"<repo>\")\nprint(root_list)\n"
+          },
+          "output": "{'content': '[DIR] .claude\\n[FILE] .dockerignore\\n[FILE] .env.local\\n[DIR] .git\\n[FILE] .gitattributes\\n[DIR] .github\\n[FILE] .gitignore\\n[DIR] .pytest_cache\\n[FILE] .python-version\\n[DIR] .ruff_cache\\n[DIR] .venv\\n[FILE] .vercelignore\\n[FILE] CHANGELOG.md\\n[FILE] CONTRIBUTING.md\\n[FILE] Dockerfile\\n[FILE] LICENSE\\n[FILE] README.md\\n[FILE] SECURITY.md\\n[DIR] benchmarks\\n[DIR] docs\\n[DIR] examples\\n[FILE] mkdocs.yml\\n[DIR] overrides\\n[FILE] pyproject.toml\\n[DIR] scripts\\n[DIR] src\\n[DIR] tests\\n[FILE] uv.lock\\n[FILE] vercel.json'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import os\n\nexamples_path = \"<repo>/examples\"\nres = await filesystem.list_directory(examples_path)\nlines = res['content'].splitlines()\n\npy_files = []\nfor line in lines:\n    if line.startswith(\"[FILE]\"):\n        fname = line[len(\"[FILE] \"):].strip()\n        if fname.endswith(\".py\"):\n            py_files.append(fname)\n\nprint(\"Python files:\", py_files)\n\ncounts = {}\nfor fname in py_files:\n    fpath = os.path.join(examples_path, fname)\n    content_res = await filesystem.read_text_file(fpath)\n    content = content_res['content']\n    cnt = 0\n    matched_lines = []\n    for l in content.splitlines():\n        stripped = l.lstrip()\n        if stripped.startswith(\"def \") or stripped.startswith(\"async def \"):\n            cnt += 1\n            matched_lines.append(stripped)\n    counts[fname] = (cnt, matched_lines)\n\nfor fname, (cnt, matched) in sorted(counts.items(), key=lambda x: x[1][0], reverse=True):\n    print(f\"{fname}: {cnt}\")\n"
+          },
+          "output": "Python files: ['benchmark.py', 'big_server.py', 'demo_server.py', 'oauth_server.py']\noauth_server.py: 14\ndemo_server.py: 8\nbig_server.py: 3\nbenchmark.py: 2"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "for fname, (cnt, matched) in sorted(counts.items(), key=lambda x: x[1][0], reverse=True):\n    print(f\"=== {fname} ({cnt}) ===\")\n    for m in matched:\n        print(\"  \", m[:80])\n"
+          },
+          "output": "Error: Traceback (most recent call last):\n  File \"<code>\", line 1, in <module>\nNameError: name 'counts' is not defined\nHint: every run_code call starts from scratch, so variables, imports and functions from earlier scripts no longer exist. Tools are async functions on these objects: filesystem, git, sqlite, memory, time."
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import os\n\nexamples_path = \"<repo>/examples\"\nres = await filesystem.list_directory(examples_path)\nlines = res['content'].splitlines()\n\npy_files = [l[len(\"[FILE] \"):].strip() for l in lines if l.startswith(\"[FILE]\") and l.strip().endswith(\".py\")]\n\nfor fname in sorted(py_files):\n    fpath = os.path.join(examples_path, fname)\n    content_res = await filesystem.read_text_file(fpath)\n    content = content_res['content']\n    matched = [l.lstrip() for l in content.splitlines() if l.lstrip().startswith(\"def \") or l.lstrip().startswith(\"async def \")]\n    print(f\"=== {fname} ({len(matched)}) ===\")\n    for m in matched:\n        print(\"  \", m[:100])\n"
+          },
+          "output": "=== benchmark.py (2) ===\n   async def replay(cm: CodeMode) -> None:\n   async def main() -> None:\n=== big_server.py (3) ===\n   def make_tool(action: str, resource: str):\n   def tool(\n   def build(n: int) -> MCPServer:\n=== demo_server.py (8) ===\n   def list_customers(country: str | None = None, tier: Literal[\"free\", \"pro\", \"enterprise\"] | None = N\n   def get_orders(customer_id: int) -> list[dict]:\n   def get_product(product_id: int) -> str:\n   def send_email(to: str, subject: str, body: str) -> str:\n   def sent_email_count() -> int:\n   def delete_customer(customer_id: int) -> str:\n   def refund_policy() -> str:\n   def customer_report(country: str) -> str:\n=== oauth_server.py (14) ===\n   def __init__(self) -> None:\n   async def get_client(self, client_id: str) -> OAuthClientInformationFull | None:\n   async def register_client(self, client_info: OAuthClientInformationFull) -> None:\n   async def authorize(self, client: OAuthClientInformationFull, params: AuthorizationParams) -> str:\n   async def load_authorization_code(self, client: OAuthClientInformationFull, authorization_code: str)\n   def _issue(self, client_id: str, scopes: list[str], resource: str | None) -> OAuthToken:\n   async def exchange_authorization_code(\n   async def load_refresh_token(self, client: OAuthClientInformationFull, refresh_token: str):\n   async def exchange_refresh_token(\n   async def load_access_token(self, token: str):\n   async def revoke_token(self, token) -> None:\n   async def exchange_identity_assertio"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "time-convert",
+      "mode": "proxy",
+      "answer": "When it is 09:30 in New York, it is **20:00** in Kolkata, India.",
+      "turns": 4,
+      "tool_calls": 3,
+      "input_tokens": 4947,
+      "output_tokens": 450,
+      "seconds": 8.71,
+      "cached_tokens": 0,
+      "total_tokens": 5397,
+      "cost_usd": 0.00539775,
+      "correct": true,
+      "truth": "20:00",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "time.convert_time time.get_current_time"
+          },
+          "output": "```python\nclass time:\n    async def convert_time(time: str, *, source_timezone: str = 'Asia/Kolkata', target_timezone: str = 'Asia/Kolkata') -> {source: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, target: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, time_difference: str, later_occurrence?: dict | None}:\n        \"\"\"Convert time between timezones\n        Args:\n          time: Time to convert in 24-hour format (HH:MM)\n          source_timezone: Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n          target_timezone: Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n\n    async def get_current_time(*, timezone: str = 'Asia/Kolkata') -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}:\n        \"\"\"Get current time in a specific timezone\n        Args:\n          timezone: IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await time.convert_time(\n    time=\"09:30\",\n    source_timezone=\"America/New_York\",\n    target_timezone=\"Asia/Kolkata\"\n)\nprint(res)\n"
+          },
+          "output": "{'source': {'timezone': 'America/New_York', 'datetime': '2026-12-04T09:30:00-05:00', 'day_of_week': 'Friday', 'is_dst': False}, 'target': {'timezone': 'Asia/Kolkata', 'datetime': '2026-12-04T20:00:00+05:30', 'day_of_week': 'Friday', 'is_dst': False}, 'time_difference': '+10.5h', 'later_occurrence': None}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "curr = await time.get_current_time(timezone=\"America/New_York\")\nprint(curr)\n"
+          },
+          "output": "{'timezone': 'America/New_York', 'datetime': '2026-12-04T14:16:33-05:00', 'day_of_week': 'Friday', 'is_dst': False}"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "time-convert",
+      "mode": "codemode",
+      "answer": "When it is 09:30 in New York today, it is **20:00** in Kolkata, India.",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3648,
+      "output_tokens": 444,
+      "seconds": 8.09,
+      "cached_tokens": 0,
+      "total_tokens": 4092,
+      "cost_usd": 0.004401,
+      "correct": true,
+      "truth": "20:00",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "time"
+          },
+          "output": "```python\ntime:\n  get_current_time(*, timezone: str = 'Asia/Kolkata') -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}\n  convert_time(time: str, *, source_timezone: str = 'Asia/Kolkata', target_timezone: str = 'Asia/Kolkata') -> dict\n  get_time_ago(*, timezone: str = 'Asia/Kolkata', days_ago: int = 0, hours_ago: int = 0, minutes_ago: int = 0, seconds_ago: int = 0) -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}\n```\nSearch for an exact name (e.g. `time.get_current_time`) to read a tool's documentation."
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "curr = await time.get_current_time(timezone=\"America/New_York\")\nprint(\"Current in NY:\", curr)\n\n# Also let's check convert_time docs/signature\nres = await time.convert_time(time=\"09:30\", source_timezone=\"America/New_York\", target_timezone=\"Asia/Kolkata\")\nprint(\"Convert result:\", res)\n"
+          },
+          "output": "Current in NY: {'timezone': 'America/New_York', 'datetime': '2026-12-04T14:16:41-05:00', 'day_of_week': 'Friday', 'is_dst': False}\nConvert result: {'source': {'timezone': 'America/New_York', 'datetime': '2026-12-04T09:30:00-05:00', 'day_of_week': 'Friday', 'is_dst': False}, 'target': {'timezone': 'Asia/Kolkata', 'datetime': '2026-12-04T20:00:00+05:30', 'day_of_week': 'Friday', 'is_dst': False}, 'time_difference': '+10.5h', 'later_occurrence': None}"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "time-convert",
+      "mode": "classic",
+      "answer": "20:00",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 11476,
+      "output_tokens": 406,
+      "seconds": 30.11,
+      "cached_tokens": 2628,
+      "total_tokens": 11882,
+      "cost_usd": 0.008355600000000001,
+      "correct": true,
+      "truth": "20:00",
+      "error": null,
+      "rep": 2
+    },
+    {
+      "scenario": "category-revenue",
+      "mode": "proxy",
+      "answer": "The product category that brought in the most revenue from paid orders is **Chairs**.\n\n* **Category:** Chairs\n* **Total Revenue:** **$1,178,848.28** (1,178,848.28)\n\n---\n\n### Revenue breakdown across all categories for paid orders:\n1. **Chairs:** $1,178,848.28\n2. **Monitors:** $1,003,988.91\n3. **Desks:** $896,478.02\n4. **Audio:** $451,135.77\n5. **Storage:** $307,071.58\n6. **Keyboards:** $198,083.88\n7. **Lighting:** $148,271.46\n8. **Cables:** $39,323.16",
+      "turns": 7,
+      "tool_calls": 6,
+      "input_tokens": 11242,
+      "output_tokens": 1103,
+      "seconds": 21.81,
+      "cached_tokens": 0,
+      "total_tokens": 12345,
+      "cost_usd": 0.012567749999999999,
+      "correct": true,
+      "truth": [
+        "Chairs",
+        1178848.28
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "sqlite"
+          },
+          "output": "```python\nsqlite:\n  read_query(query: str)\n  write_query(query: str)\n  create_table(query: str)\n  list_tables()\n  describe_table(table_name: str)\n  append_insight(insight: str)\n```\nSearch for an exact name (e.g. `sqlite.read_query`) to read a tool's documentation."
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nprint(\"Tables:\", tables)\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'temp_vip'}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "for t in ['products', 'orders', 'order_items']:\n    desc = await sqlite.describe_table(table_name=t)\n    print(t, desc)\n"
+          },
+          "output": "products [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'category', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\norders [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\norder_items [{'cid': 0, 'name': 'order_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 1, 'name': 'product_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'quantity', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'unit_price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "query = \"\"\"\nSELECT \n    p.category, \n    SUM(oi.quantity * oi.unit_price) AS total_revenue\nFROM orders o\nJOIN order_items oi ON o.id = oi.order_id\nJOIN products p ON oi.product_id = p.id\nWHERE o.status = 'paid'\nGROUP BY p.category\nORDER BY total_revenue DESC;\n\"\"\"\nresult = await sqlite.read_query(query=query)\nprint(result)\n"
+          },
+          "output": "[{'category': 'Chairs', 'total_revenue': 1178848.28}, {'category': 'Monitors', 'total_revenue': 1003988.91}, {'category': 'Desks', 'total_revenue': 896478.02}, {'category': 'Audio', 'total_revenue': 451135.77}, {'category': 'Storage', 'total_revenue': 307071.58}, {'category': 'Keyboards', 'total_revenue': 198083.88}, {'category': 'Lighting', 'total_revenue': 148271.46}, {'category': 'Cables', 'total_revenue': 39323.159999999996}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "q_status = \"SELECT DISTINCT status FROM orders;\"\nprint(await sqlite.read_query(query=q_status))\n\nq_check_nulls = \"\"\"\nSELECT \n    COUNT(*) as total_items,\n    SUM(CASE WHEN p.id IS NULL THEN 1 ELSE 0 END) as missing_product,\n    SUM(CASE WHEN oi.quantity IS NULL THEN 1 ELSE 0 END) as null_qty,\n    SUM(CASE WHEN oi.unit_price IS NULL THEN 1 ELSE 0 END) as null_price\nFROM orders o\nJOIN order_items oi ON o.id = oi.order_id\nLEFT JOIN products p ON oi.product_id = p.id\nWHERE lower(o.status) = 'paid';\n\"\"\"\nprint(await sqlite.read_query(query=q_check_nulls))\n"
+          },
+          "output": "[{'status': 'paid'}, {'status': 'cancelled'}, {'status': 'pending'}, {'status': 'refunded'}]\n[{'total_items': 7401, 'missing_product': 0, 'null_qty': 0, 'null_price': 0}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "q = \"\"\"\nSELECT \n    p.category, \n    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_revenue_rounded,\n    SUM(oi.quantity * oi.unit_price) AS total_revenue_raw\nFROM orders o\nJOIN order_items oi ON o.id = oi.order_id\nJOIN products p ON oi.product_id = p.id\nWHERE o.status = 'paid'\nGROUP BY p.category\nORDER BY total_revenue_raw DESC;\n\"\"\"\nprint(await sqlite.read_query(query=q))\n"
+          },
+          "output": "[{'category': 'Chairs', 'total_revenue_rounded': 1178848.28, 'total_revenue_raw': 1178848.28}, {'category': 'Monitors', 'total_revenue_rounded': 1003988.91, 'total_revenue_raw': 1003988.91}, {'category': 'Desks', 'total_revenue_rounded': 896478.02, 'total_revenue_raw': 896478.02}, {'category': 'Audio', 'total_revenue_rounded': 451135.77, 'total_revenue_raw': 451135.77}, {'category': 'Storage', 'total_revenue_rounded': 307071.58, 'total_revenue_raw': 307071.58}, {'category': 'Keyboards', 'total_revenue_rounded': 198083.88, 'total_revenue_raw': 198083.88}, {'category': 'Lighting', 'total_revenue_rounded': 148271.46, 'total_revenue_raw': 148271.46}, {'category': 'Cables', 'total_revenue_rounded': 39323.16, 'total_revenue_raw': 39323.159999999996}]"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "category-revenue",
+      "mode": "codemode",
+      "answer": "The product category that brought in the most revenue from paid orders is **Chairs**, with a total revenue of **$1,178,848.28**.\n\n### Revenue by Category (Paid Orders)\n1. **Chairs**: $1,178,848.28\n2. **Monitors**: $1,003,988.91\n3. **Desks**: $896,478.02\n4. **Audio**: $451,135.77\n5. **Storage**: $307,071.58\n6. **Keyboards**: $198,083.88\n7. **Lighting**: $148,271.46\n8. **Cables**: $39,323.16",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 9283,
+      "output_tokens": 1080,
+      "seconds": 18.73,
+      "cached_tokens": 0,
+      "total_tokens": 10363,
+      "cost_usd": 0.011012250000000001,
+      "correct": true,
+      "truth": [
+        "Chairs",
+        1178848.28
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "sqlite"
+          },
+          "output": "```python\nsqlite:\n  read_query(query: str)\n  write_query(query: str)\n  create_table(query: str)\n  list_tables()\n  describe_table(table_name: str)\n  append_insight(insight: str)\n```\nSearch for an exact name (e.g. `sqlite.read_query`) to read a tool's documentation."
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nprint(\"Tables:\", tables)\n\n# Let's inspect schema of tables\nfor t in tables:\n    desc = await sqlite.describe_table(table_name=t['name'] if isinstance(t, dict) else t)\n    print(t, desc)\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'temp_vip'}]\n{'name': 'customers'} [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\n{'name': 'products'} [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'category', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\n{'name': 'orders'} [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\n{'name': 'order_items'} [{'cid': 0, 'name': 'order_id', 'typ"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "query = \"\"\"\nSELECT \n    p.category,\n    SUM(oi.quantity * oi.unit_price) AS total_revenue\nFROM orders o\nJOIN order_items oi ON o.id = oi.order_id\nJOIN products p ON oi.product_id = p.id\nWHERE o.status = 'paid'\nGROUP BY p.category\nORDER BY total_revenue DESC;\n\"\"\"\n\nresult = await sqlite.read_query(query=query)\nprint(result)\n"
+          },
+          "output": "[{'category': 'Chairs', 'total_revenue': 1178848.28}, {'category': 'Monitors', 'total_revenue': 1003988.91}, {'category': 'Desks', 'total_revenue': 896478.02}, {'category': 'Audio', 'total_revenue': 451135.77}, {'category': 'Storage', 'total_revenue': 307071.58}, {'category': 'Keyboards', 'total_revenue': 198083.88}, {'category': 'Lighting', 'total_revenue': 148271.46}, {'category': 'Cables', 'total_revenue': 39323.159999999996}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "statuses = await sqlite.read_query(query=\"SELECT DISTINCT status FROM orders;\")\nprint(\"Statuses:\", statuses)\n\n# Check if there are any products without category, or nulls\nnull_check = await sqlite.read_query(query=\"SELECT COUNT(*) FROM products WHERE category IS NULL;\")\nprint(\"Null categories:\", null_check)\n\n# Check precision / round values\nchairs = await sqlite.read_query(query=\"\"\"\nSELECT \n    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS rounded_revenue,\n    SUM(oi.quantity * oi.unit_price) AS raw_revenue\nFROM orders o\nJOIN order_items oi ON o.id = oi.order_id\nJOIN products p ON oi.product_id = p.id\nWHERE o.status = 'paid' AND p.category = 'Chairs';\n\"\"\")\nprint(\"Chairs revenue:\", chairs)\n"
+          },
+          "output": "Statuses: [{'status': 'paid'}, {'status': 'cancelled'}, {'status': 'pending'}, {'status': 'refunded'}]\nNull categories: [{'COUNT(*)': 0}]\nChairs revenue: [{'rounded_revenue': 1178848.28, 'raw_revenue': 1178848.28}]"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "category-revenue",
+      "mode": "classic",
+      "answer": "The product category that brought in the most revenue from paid orders is **Chairs**.\n\n* **Category:** Chairs\n* **Total Revenue:** **$1,178,848.28**\n\n---\n\n### Breakdown across all categories for reference:\n\n| Category | Total Revenue | Units Sold | Paid Orders |\n| :--- | :--- | :--- | :--- |\n| **Chairs** | **$1,178,848.28** | 1,772 | 811 |\n| **Monitors** | $1,003,988.91 | 1,809 | 807 |\n| **Desks** | $896,478.02 | 1,898 | 863 |\n| **Audio** | $451,135.77 | 1,923 | 835 |\n| **Storage** | $307,071.58 | 1,842 | 812 |\n| **Keyboards** | $198,083.88 | 1,812 | 823 |\n| **Lighting** | $148,271.46 | 1,854 | 829 |\n| **Cables** | $39,323.16 | 1,884 | 823 |",
+      "turns": 6,
+      "tool_calls": 7,
+      "input_tokens": 27176,
+      "output_tokens": 1137,
+      "seconds": 27.13,
+      "cached_tokens": 2950,
+      "total_tokens": 28313,
+      "cost_usd": 0.0226545,
+      "correct": true,
+      "truth": [
+        "Chairs",
+        1178848.28
+      ],
+      "error": null,
+      "rep": 2
+    },
+    {
+      "scenario": "biggest-file",
+      "mode": "proxy",
+      "answer": "core.py",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3230,
+      "output_tokens": 218,
+      "seconds": 6.48,
+      "cached_tokens": 0,
+      "total_tokens": 3448,
+      "cost_usd": 0.0032400000000000003,
+      "correct": true,
+      "truth": "core.py",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory_with_sizes filesystem.list_directory"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory_with_sizes(path: str, *, sortBy: Literal['name', 'size'] = 'name') -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path, including sizes. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is useful for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\n        Args:\n          sortBy: Sort entries by name or size\n        \"\"\"\n\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await filesystem.list_directory_with_sizes(path=\"src/codemode_mcp\", sortBy=\"size\")\nprint(res)\n"
+          },
+          "output": "{'content': '[FILE] core.py                          31.27 KB\\n[FILE] cli.py                           16.37 KB\\n[FILE] sandbox.py                       15.97 KB\\n[FILE] upstream.py                      14.09 KB\\n[FILE] server.py                        13.61 KB\\n[FILE] catalog.py                       13.15 KB\\n[FILE] usage.py                         12.18 KB\\n[FILE] sandbox_runner.ts                 9.48 KB\\n[FILE] benchmark.py                      9.13 KB\\n[FILE] dashboard.py                      8.96 KB\\n[FILE] config.py                         8.44 KB\\n[FILE] oauth.py                          8.17 KB\\n[FILE] agent.py                          7.39 KB\\n[FILE] clients.py                        4.46 KB\\n[FILE] httpauth.py                       3.52 KB\\n[FILE] __init__.py                         453 B\\n[DIR] __pycache__                    \\n[FILE] __main__.py                          30 B\\n[FILE] py.typed                              0 B\\n\\nTotal: 18 files, 1 directories\\nCombined size: 176.66 KB'}"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "biggest-file",
+      "mode": "codemode",
+      "answer": "core.py",
+      "turns": 4,
+      "tool_calls": 3,
+      "input_tokens": 5061,
+      "output_tokens": 344,
+      "seconds": 7.88,
+      "cached_tokens": 0,
+      "total_tokens": 5405,
+      "cost_usd": 0.00508575,
+      "correct": true,
+      "truth": "core.py",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory_with_sizes filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory_with_sizes(path: str, *, sortBy: Literal['name', 'size'] = 'name') -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path, including sizes. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is useful for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\n        Args:\n          sortBy: Sort entries by name or size\n        \"\"\"\n\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(\"Allowed dirs:\", dirs)\n"
+          },
+          "output": "Allowed dirs: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "files = await filesystem.list_directory_with_sizes(path=\"<repo>/src/codemode_mcp\", sortBy=\"size\")\nprint(files)\n"
+          },
+          "output": "{'content': '[FILE] core.py                          31.27 KB\\n[FILE] cli.py                           16.37 KB\\n[FILE] sandbox.py                       15.97 KB\\n[FILE] upstream.py                      14.09 KB\\n[FILE] server.py                        13.61 KB\\n[FILE] catalog.py                       13.15 KB\\n[FILE] usage.py                         12.18 KB\\n[FILE] sandbox_runner.ts                 9.48 KB\\n[FILE] benchmark.py                      9.13 KB\\n[FILE] dashboard.py                      8.96 KB\\n[FILE] config.py                         8.44 KB\\n[FILE] oauth.py                          8.17 KB\\n[FILE] agent.py                          7.39 KB\\n[FILE] clients.py                        4.46 KB\\n[FILE] httpauth.py                       3.52 KB\\n[FILE] __init__.py                         453 B\\n[DIR] __pycache__                    \\n[FILE] __main__.py                          30 B\\n[FILE] py.typed                              0 B\\n\\nTotal: 18 files, 1 directories\\nCombined size: 176.66 KB'}"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "biggest-file",
+      "mode": "classic",
+      "answer": "core.py",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 11507,
+      "output_tokens": 214,
+      "seconds": 6.32,
+      "cached_tokens": 2333,
+      "total_tokens": 11721,
+      "cost_usd": 0.007857975,
+      "correct": true,
+      "truth": "core.py",
+      "error": null,
+      "rep": 2
+    },
+    {
+      "scenario": "count-functions",
+      "mode": "proxy",
+      "answer": "Among the Python files directly inside the `examples` directory, **`oauth_server.py`** contains the most function definitions, with **14** function definitions (lines starting with `def ` or `async def `, ignoring leading whitespace).\n\n### Breakdown of all Python files in `examples/`:\n- **`oauth_server.py`**: **14** definitions\n- **`demo_server.py`**: **8** definitions\n- **`big_server.py`**: **3** definitions\n- **`benchmark.py`**: **2** definitions",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 8475,
+      "output_tokens": 1181,
+      "seconds": 16.72,
+      "cached_tokens": 0,
+      "total_tokens": 9656,
+      "cost_usd": 0.010785,
+      "correct": true,
+      "truth": [
+        "oauth_server.py",
+        14
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory filesystem.read_text_file filesystem.read_file"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n\n    async def read_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns onl"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "allowed = await filesystem.list_allowed_directories()\nprint(\"Allowed:\", allowed)\ntry:\n    ex_list = await filesystem.list_directory(\"examples\")\n    print(\"examples content:\", ex_list)\nexcept Exception as e:\n    print(\"Error listing examples:\", e)\n    root = await filesystem.list_directory(\".\")\n    print(\"root content:\", root)\n"
+          },
+          "output": "Allowed: {'content': 'Allowed directories:\\n<repo>'}\nexamples content: {'content': '[FILE] benchmark.py\\n[FILE] big_server.py\\n[FILE] demo_server.py\\n[FILE] mcp.big.json\\n[FILE] mcp.json\\n[FILE] oauth_server.py'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import posixpath\n\nfiles = [\"benchmark.py\", \"big_server.py\", \"demo_server.py\", \"oauth_server.py\"]\ncounts = {}\n\nfor f in files:\n    path = f\"examples/{f}\"\n    res = await filesystem.read_text_file(path=path)\n    content = res.get(\"content\", \"\")\n    lines = content.splitlines()\n    fn_defs = [line for line in lines if line.lstrip().startswith(\"def \") or line.lstrip().startswith(\"async def \")]\n    counts[f] = {\n        \"count\": len(fn_defs),\n        \"defs\": fn_defs\n    }\n\nfor f, data in counts.items():\n    print(f\"{f}: {data['count']} definitions\")\n    for d in data['defs'][:5]:\n        print(f\"  {d.strip()}\")\n    if data['count'] > 5:\n        print(f\"  ... and {data['count'] - 5} more\")\n"
+          },
+          "output": "benchmark.py: 2 definitions\n  async def replay(cm: CodeMode) -> None:\n  async def main() -> None:\nbig_server.py: 3 definitions\n  def make_tool(action: str, resource: str):\n  def tool(\n  def build(n: int) -> MCPServer:\ndemo_server.py: 8 definitions\n  def list_customers(country: str | None = None, tier: Literal[\"free\", \"pro\", \"enterprise\"] | None = None) -> list[dict]:\n  def get_orders(customer_id: int) -> list[dict]:\n  def get_product(product_id: int) -> str:\n  def send_email(to: str, subject: str, body: str) -> str:\n  def sent_email_count() -> int:\n  ... and 3 more\noauth_server.py: 14 definitions\n  def __init__(self) -> None:\n  async def get_client(self, client_id: str) -> OAuthClientInformationFull | None:\n  async def register_client(self, client_info: OAuthClientInformationFull) -> None:\n  async def authorize(self, client: OAuthClientInformationFull, params: AuthorizationParams) -> str:\n  async def load_authorization_code(self, client: OAuthClientInformationFull, authorization_code: str):\n  ... and 9 more"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await filesystem.read_text_file(path=\"examples/oauth_server.py\")\ncontent = res.get(\"content\", \"\")\nlines = content.splitlines()\nmatching = [(i+1, line) for i, line in enumerate(lines) if line.lstrip().startswith(\"def \") or line.lstrip().startswith(\"async def \")]\nprint(f\"Total matching in oauth_server.py: {len(matching)}\")\nfor lineno, line in matching:\n    print(f\"{lineno}: {line}\")\n"
+          },
+          "output": "Total matching in oauth_server.py: 14\n29:     def __init__(self) -> None:\n36:     async def get_client(self, client_id: str) -> OAuthClientInformationFull | None:\n39:     async def register_client(self, client_info: OAuthClientInformationFull) -> None:\n43:     async def authorize(self, client: OAuthClientInformationFull, params: AuthorizationParams) -> str:\n58:     async def load_authorization_code(self, client: OAuthClientInformationFull, authorization_code: str):\n61:     def _issue(self, client_id: str, scopes: list[str], resource: str | None) -> OAuthToken:\n75:     async def exchange_authorization_code(\n81:     async def load_refresh_token(self, client: OAuthClientInformationFull, refresh_token: str):\n84:     async def exchange_refresh_token(\n90:     async def load_access_token(self, token: str):\n96:     async def revoke_token(self, token) -> None:\n100:     async def exchange_identity_assertion(self, client, params):  # pragma: no cover\n104: def build(port: int) -> tuple[MCPServer, DemoAuthProvider]:\n118:     def secret_note() -> str:"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "count-functions",
+      "mode": "codemode",
+      "answer": "Among the Python files directly inside the `examples` directory, **`oauth_server.py`** contains the most function definitions, with **14** definitions (lines starting with `def ` or `async def `, ignoring leading spaces).\n\n### Breakdown of counts across all Python files in `examples/`:\n- **`oauth_server.py`**: 14\n- **`demo_server.py`**: 8\n- **`big_server.py`**: 3\n- **`benchmark.py`**: 2",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 7551,
+      "output_tokens": 1260,
+      "seconds": 15.46,
+      "cached_tokens": 0,
+      "total_tokens": 8811,
+      "cost_usd": 0.01038825,
+      "correct": true,
+      "truth": [
+        "oauth_server.py",
+        14
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory filesystem.read_file filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n\n    async def read_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(\"Allowed dirs:\", dirs)\n"
+          },
+          "output": "Allowed dirs: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import json\n\nres = await filesystem.list_directory(path=\"<repo>/examples\")\nprint(res)\n"
+          },
+          "output": "{'content': '[FILE] benchmark.py\\n[FILE] big_server.py\\n[FILE] demo_server.py\\n[FILE] mcp.big.json\\n[FILE] mcp.json\\n[FILE] oauth_server.py'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "files = ['benchmark.py', 'big_server.py', 'demo_server.py', 'oauth_server.py']\nbase_path = '<repo>/examples'\n\ncounts = {}\ndetails = {}\n\nfor f in files:\n    content_obj = await filesystem.read_file(path=f\"{base_path}/{f}\")\n    text = content_obj['content']\n    matching_lines = []\n    for idx, line in enumerate(text.splitlines(), start=1):\n        stripped = line.lstrip()\n        if stripped.startswith('def ') or stripped.startswith('async def '):\n            matching_lines.append((idx, stripped))\n    counts[f] = len(matching_lines)\n    details[f] = matching_lines\n\nprint(\"Counts:\", counts)\nfor f, l in details.items():\n    print(f\"\\n=== {f} ({len(l)}) ===\")\n    for idx, line in l:\n        print(f\"  {idx}: {line}\")\n"
+          },
+          "output": "Counts: {'benchmark.py': 2, 'big_server.py': 3, 'demo_server.py': 8, 'oauth_server.py': 14}\n\n=== benchmark.py (2) ===\n  42: async def replay(cm: CodeMode) -> None:\n  73: async def main() -> None:\n\n=== big_server.py (3) ===\n  56: def make_tool(action: str, resource: str):\n  57: def tool(\n  80: def build(n: int) -> MCPServer:\n\n=== demo_server.py (8) ===\n  68: def list_customers(country: str | None = None, tier: Literal[\"free\", \"pro\", \"enterprise\"] | None = None) -> list[dict]:\n  76: def get_orders(customer_id: int) -> list[dict]:\n  84: def get_product(product_id: int) -> str:\n  93: def send_email(to: str, subject: str, body: str) -> str:\n  100: def sent_email_count() -> int:\n  106: def delete_customer(customer_id: int) -> str:\n  112: def refund_policy() -> str:\n  117: def customer_report(country: str) -> str:\n\n=== oauth_server.py (14) ===\n  29: def __init__(self) -> None:\n  36: async def get_client(self, client_id: str) -> OAuthClientInformationFull | None:\n  39: async def register_client(self, client_info: OAuthClientInformationFull) -> None:\n  43: async def authorize(self, client: OAuthClientInformationFull, params: AuthorizationParams) -> str:\n  58: async def load_authorization_code(self, client: OAuthClientInformationFull, authorization_code: str):\n  61: def _issue(self, client_id: str, scopes: list[str], resource: str | None) -> OAuthToken:\n  75: async def exchange_authorization_code(\n  81: async def load_refresh_token(self, client: OAuthClientInformationFull, refresh_toke"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "count-functions",
+      "mode": "classic",
+      "answer": "Among the Python files directly inside the `examples` directory, **`oauth_server.py`** contains the most function definitions, with **14** function definitions (lines starting with `def ` or `async def ` after ignoring leading whitespace).\n\n### Breakdown of all Python files in `examples/`:\n\n1. **`oauth_server.py` — 14 definitions**\n   - `def __init__(self) -> None:`\n   - `async def get_client(self, client_id: str) -> OAuthClientInformationFull | None:`\n   - `async def register_client(self, client_info: OAuthClientInformationFull) -> None:`\n   - `async def authorize(self, client: OAuthClientInformationFull, params: AuthorizationParams) -> str:`\n   - `async def load_authorization_code(self, client: OAuthClientInformationFull, authorization_code: str):`\n   - `def _issue(self, client_id: str, scopes: list[str], resource: str | None) -> OAuthToken:`\n   - `async def exchange_authorization_code(self, client: OAuthClientInformationFull, authorization_code: AuthorizationCode):`\n   - `async def load_refresh_token(self, client: OAuthClientInformationFull, refresh_token: str):`\n   - `async def exchange_refresh_token(self, client: OAuthClientInformationFull, refresh_token: RefreshToken, scopes: list[str]):`\n   - `async def load_access_token(self, token: str):`\n   - `async def revoke_token(self, token) -> None:`\n   - `async def exchange_identity_assertion(self, client, params):`\n   - `def build(port: int) -> tuple[MCPServer, DemoAuthProvider]:`\n   - `def secret_note() -> str:`\n\n2. **`demo_server.py` — 8 definitions**\n3. **`big_server.py` — 3 definitions**\n4. **`benchmark.py` — 2 definitions**",
+      "turns": 7,
+      "tool_calls": 6,
+      "input_tokens": 47193,
+      "output_tokens": 3499,
+      "seconds": 49.72,
+      "cached_tokens": 16401,
+      "total_tokens": 50692,
+      "cost_usd": 0.037445325,
+      "correct": true,
+      "truth": [
+        "oauth_server.py",
+        14
+      ],
+      "error": null,
+      "rep": 2
+    }
+  ]
+}

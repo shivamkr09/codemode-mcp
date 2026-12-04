@@ -19,6 +19,22 @@ tools it may call without asking. codemode-mcp gives you three controls:
 }
 ```
 
+Each entry is a `server.tool` pattern (`*` matches anything). One entry is special:
+
+| Entry | Matches |
+|---|---|
+| `"@destructive"` | Every tool that its own server marks as destructive (the MCP `destructiveHint` annotation) |
+
+Not every server annotates its tools, so combine it with name patterns for the ones that
+don't. `codemode-mcp init` writes this starting list into a new config:
+
+```json
+{"codemode": {"require_approval": ["@destructive", "*.delete*", "*.remove*", "*.drop*"]}}
+```
+
+Without any entry, nothing asks for approval. `codemode-mcp serve` prints a note at startup
+when that is the case, and says how many connected tools are marked destructive.
+
 When the script calls a matching tool, it **pauses**. The `run_code` timeout clock stops
 while it waits, and resumes once the answer arrives:
 
@@ -42,6 +58,9 @@ How the question reaches a person depends on how you run codemode-mcp:
 
     If the client doesn't support elicitation, the call is denied with a clear message.
     It's never silently allowed.
+
+    An answer counts only for the question it was given for. If a script starts several
+    calls at once, you are asked about them one at a time.
 
 === "CLI (`run`, `chat`)"
 

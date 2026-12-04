@@ -47,6 +47,7 @@ codemode-mcp init [--from SOURCE] [-o OUTPUT] [--install]
 
 ```text
 codemode-mcp serve [-c CONFIG] [--transport {stdio,http}] [--host HOST] [--port PORT] [--dashboard-port PORT]
+                   [--token-env NAME]
 ```
 
 | Option | Default | Description |
@@ -54,6 +55,7 @@ codemode-mcp serve [-c CONFIG] [--transport {stdio,http}] [--host HOST] [--port 
 | `--transport` | `stdio` | `http` serves Streamable HTTP at `/mcp`, with the dashboard at `/dashboard/` |
 | `--host` / `--port` | `127.0.0.1` / `8000` | Bind address for HTTP (and for the dashboard) |
 | `--dashboard-port` | off | Also serve the dashboard on this port (useful with stdio) |
+| `--token-env` | `CODEMODE_TOKEN` | Environment variable holding the access token for HTTP. A token is required when `--host` is not `127.0.0.1` or `localhost`; when set, every request must send it as `Authorization: Bearer <token>` |
 
 ## stats
 
@@ -77,10 +79,11 @@ all records.
 ## dashboard
 
 ```text
-codemode-mcp dashboard [-c CONFIG] [--host HOST] [--port 8765] [--no-open]
+codemode-mcp dashboard [-c CONFIG] [--host HOST] [--port 8765] [--no-open] [--token-env NAME]
 ```
 
-Serves the web dashboard and opens it in your browser. See [Monitoring](../monitoring.md).
+Serves the web dashboard and opens it in your browser. Like `serve`, it needs an access
+token (`CODEMODE_TOKEN`) for any `--host` other than this machine. See [Monitoring](../monitoring.md).
 
 ## benchmark
 

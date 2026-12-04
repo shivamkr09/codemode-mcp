@@ -57,14 +57,15 @@ the file.
 | `max_tool_calls` | `200` | Upstream calls allowed in one `run_code` |
 | `max_output_chars` | `20000` | Output returned to the LLM is truncated beyond this, with a hint to return less |
 | `inline_catalog_tokens` | `1500` | If all stubs fit, they're embedded and only `run_code` is exposed |
+| `inline_signatures_tokens` | `600` | Otherwise one-line signatures of every tool are embedded if they fit. Sent with every request: raising it trades tokens for fewer turns |
 | `inline_names_tokens` | `1500` | Otherwise the tool-name list is embedded if it fits |
 | `max_search_results` | `8` | Default number of `search_tools` results |
 | `max_description_chars` | `600` | Tool descriptions are shortened to this length in stubs |
-| `memory_mb` | `512` | V8 heap limit for the sandbox process |
+| `memory_mb` | `512` | Memory a script may use. Python gets a `MemoryError` at the limit; a sandbox that still grows well past it is restarted |
 | `deno_path` | bundled | Use a different Deno binary (or set `CODEMODE_DENO`) |
 | `persistent_state` | `false` | Keep Python variables between runs. See [Advanced](advanced.md#persistent-state) |
 | `expose_tools` | `[]` | Hybrid mode: `server.tool` globs that are also exposed as direct tools |
-| `require_approval` | `[]` | `server.tool` globs that need human approval. See [Approvals](approvals.md) |
+| `require_approval` | `[]` | `server.tool` globs that need human approval, or `"@destructive"` for every tool its server marks destructive. `codemode-mcp init` writes a starting list. See [Approvals](approvals.md) |
 | `usage_tracking` | `true` | Record token accounting (counts only) |
 | `usage_db` | `~/.codemode-mcp/usage.db` | SQLite path for usage data |
 | `tokenizer` | `auto` | `auto` (tiktoken if installed), `tiktoken` or `chars` |

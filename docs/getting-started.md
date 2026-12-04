@@ -84,8 +84,8 @@ The output looks like this (shown for the bundled 306-tool example, `examples/mc
 ```text
 Servers: 2   Tools: 306   Strategy: search   Tokenizer: tiktoken:o200k_base
 Tool-definition tokens per LLM request, classic MCP :    78,933
-Tool-definition tokens per LLM request, Code Mode   :     1,505
-Saved per request (definitions only)                :     98.1%
+Tool-definition tokens per LLM request, Code Mode   :     1,697
+Saved per request (definitions only)                :     97.9%
 ```
 
 ## 5. Try a script yourself

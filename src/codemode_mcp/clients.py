@@ -80,6 +80,10 @@ def import_servers(client: str, path: Path) -> dict[str, Any]:
     }
 
 
+DEFAULT_APPROVALS = ("@destructive", "*.delete*", "*.remove*", "*.drop*")
+"""What ``init`` asks approval for: tools their server marks destructive, plus common names."""
+
+
 def write_codemode_config(servers: dict[str, Any], out: Path) -> dict[str, Any]:
     existing: dict[str, Any] = {}
     if out.exists():
@@ -89,7 +93,8 @@ def write_codemode_config(servers: dict[str, Any], out: Path) -> dict[str, Any]:
         spec = {k: v for k, v in spec.items() if k != "type" or v in ("http", "sse", "streamable-http")}
         merged[name] = spec
     existing["mcpServers"] = merged
-    existing.setdefault("codemode", {})
+    # A new config asks before destructive calls; an existing "codemode" block is left as it is.
+    existing.setdefault("codemode", {"require_approval": list(DEFAULT_APPROVALS)})
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(existing, indent=2) + "\n", encoding="utf-8")
     return existing

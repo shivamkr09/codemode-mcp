@@ -20,5 +20,7 @@ RUN mkdir -p "$CODEMODE_HOME" && codemode-mcp setup
 
 VOLUME ["/config", "/home/codemode/.codemode-mcp"]
 EXPOSE 8000
+# The default command listens on every interface of the container, so it will not start without an
+# access token: run with  -e CODEMODE_TOKEN=<at least 16 random characters>.
 ENTRYPOINT ["codemode-mcp"]
 CMD ["serve", "--config", "/config/mcp.json", "--transport", "http", "--host", "0.0.0.0", "--port", "8000"]

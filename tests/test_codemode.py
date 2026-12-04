@@ -123,13 +123,32 @@ async def test_output_is_truncated(cm):
 
 
 async def test_search_mode_for_large_catalogs():
-    async with CodeMode.from_servers(SERVERS, inline_catalog_tokens=0) as cm:
+    async with CodeMode.from_servers(SERVERS, inline_catalog_tokens=0, inline_signatures_tokens=0) as cm:
         names = [t["name"] for t in cm.tools("anthropic")]
         assert names == ["search_tools", "run_code"]
+        assert cm.listing == "names"
         assert "shop: list_customers, get_orders" in cm.tools("anthropic")[1]["description"]
+        assert "list_customers(" in await cm.call("search_tools", {"query": "shop"})  # a server name lists its tools
         found = await cm.call("search_tools", {"query": "orders for customer"})
         assert "async def get_orders(customer_id: int)" in found.splitlines()[2]
         assert await cm.call("run_code", json.dumps({"code": "len(await shop.list_customers())"})) == "40"
+
+
+async def test_signatures_are_listed_when_they_fit():
+    # Mid-sized catalogs: one line per tool, so the first script needs no search_tools round-trip.
+    async with CodeMode.from_servers(SERVERS, inline_catalog_tokens=0) as cm:
+        assert cm.listing == "signatures"
+        description = cm.tools("anthropic")[1]["description"]
+        assert "  get_orders(customer_id: int)" in description and "async def" not in description
+
+
+async def test_conversation_keeps_variables_and_clears_them_afterwards(cm):
+    assert not cm.keeps_state
+    async with cm.conversation():
+        assert "Variables persist" in cm.tools("anthropic")[-1]["description"]
+        await cm.run_code("customers = await shop.list_customers(country='IN')")
+        assert await cm.run_code("len(customers)") == "13"
+    assert "NameError" in await cm.run_code("len(customers)")  # nothing leaks into the next conversation
 
 
 async def test_openai_and_anthropic_helpers(cm):

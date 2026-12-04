@@ -11,6 +11,7 @@ from typing import Literal
 
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
+from mcp_types import ToolAnnotations
 
 server = MCPServer("shop")
 
@@ -101,7 +102,7 @@ def sent_email_count() -> int:
     return len(SENT_EMAILS)
 
 
-@server.tool()
+@server.tool(annotations=ToolAnnotations(destructive_hint=True))
 def delete_customer(customer_id: int) -> str:
     """Permanently delete a customer (demo of a destructive tool that needs approval)."""
     return f"customer {customer_id} deleted"

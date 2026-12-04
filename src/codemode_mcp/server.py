@@ -58,44 +58,76 @@ class _SuspendedRun:
     Modern (2026-07-28+) connections have no server->client back-channel: we answer the
     ``tools/call`` with ``InputRequiredResult`` and keep the run suspended (no re-execution,
     so no repeated side effects) until the client retries with the user's answer.
+
+    Every question gets its own single-use token, sent to the client as ``request_state``. An
+    answer counts only for the question its token was issued for, so a repeated or late retry
+    can never approve a later, different call of the same run.
     """
 
-    def __init__(self, timeout: float):
+    def __init__(self, timeout: float, index: dict[str, _SuspendedRun]):
         self.timeout = timeout
+        self.index = index
         self.task: asyncio.Task[types.CallToolResult] | None = None
         self.answer: asyncio.Future[bool] | None = None
         self.question: str = ""
+        self.pending: str | None = None
+        self.tokens: list[str] = []
         self.asked = asyncio.Event()
+        self._one_at_a_time = asyncio.Lock()
+
+    def new_token(self) -> str:
+        token = secrets.token_urlsafe(16)
+        self.tokens.append(token)
+        self.index[token] = self
+        return token
+
+    def forget(self) -> None:
+        for token in self.tokens:
+            self.index.pop(token, None)
 
     async def approve(self, server: str, tool: str, args: dict[str, Any]) -> bool:
-        self.answer = asyncio.get_running_loop().create_future()
-        self.question = _approval_message(server, tool, args)
-        self.asked.set()
-        try:
-            return await asyncio.wait_for(self.answer, self.timeout)
-        except TimeoutError:
-            return False
+        # A script may start several calls at once; the user is asked about them in turn.
+        async with self._one_at_a_time:
+            self.answer = asyncio.get_running_loop().create_future()
+            self.question = _approval_message(server, tool, args)
+            self.pending = self.new_token()
+            self.asked.set()
+            try:
+                return await asyncio.wait_for(self.answer, self.timeout)
+            except TimeoutError:
+                return False
+            finally:
+                self.pending = None
+                self.asked.clear()
 
-    async def next_step(self, state_id: str) -> types.CallToolResult | types.InputRequiredResult:
+    def reply(self, token: str, allowed: bool) -> None:
+        """Answer the question ``token`` was issued for. Any other token changes nothing."""
+        if token == self.pending and self.answer is not None and not self.answer.done():
+            self.pending = None
+            self.asked.clear()
+            self.answer.set_result(allowed)
+
+    async def next_step(self) -> types.CallToolResult | types.InputRequiredResult:
         assert self.task is not None
-        asked = asyncio.ensure_future(self.asked.wait())
-        try:
-            await asyncio.wait({self.task, asked}, return_when=asyncio.FIRST_COMPLETED)
-        finally:
-            asked.cancel()
-        if self.task.done():
-            return self.task.result()
-        self.asked.clear()
-        return types.InputRequiredResult(
-            input_requests={
-                "approval": types.ElicitRequest(
-                    params=types.ElicitRequestFormParams(
-                        message=self.question, requested_schema=_Approval.model_json_schema()
-                    )
+        while True:
+            if self.task.done():
+                return self.task.result()
+            if self.pending is not None:
+                return types.InputRequiredResult(
+                    input_requests={
+                        "approval": types.ElicitRequest(
+                            params=types.ElicitRequestFormParams(
+                                message=self.question, requested_schema=_Approval.model_json_schema()
+                            )
+                        )
+                    },
+                    request_state=self.pending,
                 )
-            },
-            request_state=state_id,
-        )
+            asked = asyncio.ensure_future(self.asked.wait())
+            try:
+                await asyncio.wait({self.task, asked}, return_when=asyncio.FIRST_COMPLETED)
+            finally:
+                asked.cancel()
 
 
 def _text(text: str, is_error: bool = False) -> types.CallToolResult:
@@ -134,30 +166,29 @@ def build_server(cm: CodeMode, name: str = "codemode", approval_timeout: float =
         if ctx.protocol_version not in MODERN_PROTOCOL_VERSIONS:
             return await execute(params.name, args, elicitation_approver(ctx))
 
-        run = suspended.get(params.request_state or "")
-        if run is not None:
+        token = params.request_state or ""
+        if token:
+            run = suspended.get(token)
+            if run is None:
+                # Never start the script again for a retry we cannot place: it may already have run.
+                return _text(
+                    "Error: this approval request is no longer valid (it expired or the server restarted). "
+                    "Call the tool again.",
+                    True,
+                )
             reply = (params.input_responses or {}).get("approval")
             allowed = (
                 isinstance(reply, types.ElicitResult)
                 and reply.action == "accept"
                 and bool((reply.content or {}).get("approve"))
             )
-            if run.answer is not None and not run.answer.done():
-                run.answer.set_result(allowed)
-            state_id = params.request_state or ""
+            run.reply(token, allowed)
         else:
-            run = _SuspendedRun(approval_timeout)
+            run = _SuspendedRun(approval_timeout, suspended)
             run.task = asyncio.create_task(execute(params.name, args, run.approve))
-            state_id = secrets.token_urlsafe(16)
-            suspended[state_id] = run
-            # Forget abandoned runs (client never retried) a while after they finish.
-            run.task.add_done_callback(
-                lambda _t, sid=state_id: asyncio.get_running_loop().call_later(600, suspended.pop, sid, None)
-            )
-        result = await run.next_step(state_id)
-        if not isinstance(result, types.InputRequiredResult):
-            suspended.pop(state_id, None)
-        return result
+            # Forget the run a while after it finishes, so a late retry still gets its result.
+            run.task.add_done_callback(lambda _t, r=run: asyncio.get_running_loop().call_later(600, r.forget))
+        return await run.next_step()
 
     handlers: dict[str, Any] = {"on_list_tools": list_tools, "on_call_tool": call_tool}
 
@@ -223,15 +254,30 @@ async def serve(
     host: str = "127.0.0.1",
     port: int = 8000,
     dashboard_port: int | None = None,
+    token_env: str = "CODEMODE_TOKEN",
 ) -> None:
+    from .httpauth import TokenGate, resolve_token
+
+    serves_http = transport == "http" or bool(dashboard_port)
+    token = resolve_token(host, token_env) if serves_http else None
     async with CodeMode.from_config(config) as cm:
+        if not cm.settings.require_approval and cm.approval_callback is None:
+            risky = cm.destructive_tools()
+            print(
+                "[codemode-mcp] note: no tool needs your approval before it runs"
+                + (f", including {len(risky)} that their servers mark as destructive" if risky else "")
+                + '. To be asked first, add "require_approval": ["@destructive", "*.delete*"] to the '
+                '"codemode" block of your config.',
+                file=sys.stderr,
+                flush=True,
+            )
         server = build_server(cm)
         dash: Any = None
         dash_task: asyncio.Task[None] | None = None
         if dashboard_port and cm.usage_store is not None:
             from .dashboard import dashboard_server
 
-            dash = dashboard_server(cm.usage_store, host=host, port=dashboard_port)
+            dash = dashboard_server(cm.usage_store, host=host, port=dashboard_port, token=token)
             dash_task = asyncio.create_task(dash.serve())
             print(f"[codemode-mcp] dashboard: http://{host}:{dashboard_port}/", file=sys.stderr, flush=True)
         try:
@@ -248,13 +294,23 @@ async def serve(
                     from .dashboard import dashboard_routes
 
                     routes = dashboard_routes(cm.usage_store, prefix="/dashboard")
-                app = server.streamable_http_app(host=host, custom_starlette_routes=routes)
+                app: Any = server.streamable_http_app(host=host, custom_starlette_routes=routes)
+                if token:
+                    app = TokenGate(app, token, browser_prefixes=("/dashboard",))
                 print(
                     f"[codemode-mcp] MCP endpoint: http://{host}:{port}/mcp"
-                    + (f"  dashboard: http://{host}:{port}/dashboard/" if routes else ""),
+                    + (f"  dashboard: http://{host}:{port}/dashboard/" if routes else "")
+                    + (f"  (access token from ${token_env} required)" if token else "  (no access token; local only)"),
                     file=sys.stderr,
                     flush=True,
                 )
+                if cm.settings.persistent_state:
+                    print(
+                        "[codemode-mcp] note: persistent_state is on, so every client of this endpoint shares "
+                        "the same Python variables. Use it for one user only.",
+                        file=sys.stderr,
+                        flush=True,
+                    )
                 await uvicorn.Server(uvicorn.Config(app, host=host, port=port, log_level="warning")).serve()
             else:
                 raise ValueError(f"unknown transport {transport!r}")

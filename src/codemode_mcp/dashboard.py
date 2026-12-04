@@ -45,15 +45,22 @@ def dashboard_app(store: UsageStore) -> Starlette:
     return Starlette(routes=dashboard_routes(store))
 
 
-def dashboard_server(store: UsageStore, host: str = "127.0.0.1", port: int = 8765) -> Any:
+def dashboard_server(store: UsageStore, host: str = "127.0.0.1", port: int = 8765, token: str | None = None) -> Any:
     import uvicorn
 
-    config = uvicorn.Config(dashboard_app(store), host=host, port=port, log_level="warning", lifespan="off")
+    app: Any = dashboard_app(store)
+    if token:
+        from .httpauth import TokenGate
+
+        app = TokenGate(app, token, browser_prefixes=("/",))
+    config = uvicorn.Config(app, host=host, port=port, log_level="warning", lifespan="off")
     return uvicorn.Server(config)
 
 
-async def serve_dashboard(store: UsageStore, host: str = "127.0.0.1", port: int = 8765) -> None:
-    await dashboard_server(store, host, port).serve()
+async def serve_dashboard(
+    store: UsageStore, host: str = "127.0.0.1", port: int = 8765, token: str | None = None
+) -> None:
+    await dashboard_server(store, host, port, token).serve()
 
 
 _PAGE = r"""<!doctype html>
@@ -90,7 +97,7 @@ svg text{fill:var(--muted);font-size:11px}
 <p class="note">Run <code>codemode-mcp benchmark -c mcp.json -m MODEL "your task"</code> to add one. Both styles run the same prompt; token counts come from the provider.</p></div>
 <div class="panel"><h2>Recent activity</h2><table id="events"></table></div>
 <p class="note"><b>How estimates work.</b> Code Mode tokens = Code Mode tool definitions + code/query + output returned to the model.
-Classic MCP estimate = for every upstream tool call, one LLM turn with all classic tool definitions + arguments + the full raw result.
+Classic MCP estimate = all classic tool definitions once per run_code (as if its upstream calls were made in parallel in one LLM turn) + each call's arguments + its full raw result.
 History re-sent on later turns is not counted, so real classic usage is usually higher. Only counts and tool names are stored — never code, arguments or results.</p>
 </main>
 <script>

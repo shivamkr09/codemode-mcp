@@ -1,0 +1,1696 @@
+{
+  "model": "google/gemini-3.8-flash",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-04",
+  "codemode_mcp_version": "0.2.0",
+  "commit": "96a4827+local changes",
+  "repetitions": 3,
+  "pricing_per_token": {
+    "input": 7.5e-07,
+    "output": 3.75e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 5975,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 87.5,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 18,
+  "completed_runs": 18,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "time-lookup",
+      "title": "What time is it in Tokyo?",
+      "shape": "1 tool call, tiny result",
+      "expectation": "none",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 3,
+        "failed": 0,
+        "correct": 3,
+        "turns": 3,
+        "tool_calls": 2,
+        "input_tokens": 3692,
+        "cached_tokens": 0,
+        "output_tokens": 277,
+        "total_tokens": 3978,
+        "cost_usd": 0.0038145,
+        "seconds": 8.55
+      }
+    },
+    {
+      "scenario": "git-history",
+      "title": "Commit count and first commit",
+      "shape": "1 tool call, small result",
+      "expectation": "none",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 3,
+        "failed": 0,
+        "correct": 3,
+        "turns": 10,
+        "tool_calls": 9,
+        "input_tokens": 24706,
+        "cached_tokens": 0,
+        "output_tokens": 1248,
+        "total_tokens": 25886,
+        "cost_usd": 0.022954500000000003,
+        "seconds": 41.5
+      }
+    },
+    {
+      "scenario": "sql-top-customers",
+      "title": "Top 5 customers by paid order value",
+      "shape": "a few calls; the database does the aggregation",
+      "expectation": "some",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 3,
+        "failed": 0,
+        "correct": 3,
+        "turns": 9,
+        "tool_calls": 8,
+        "input_tokens": 25835,
+        "cached_tokens": 0,
+        "output_tokens": 2229,
+        "total_tokens": 28040,
+        "cost_usd": 0.025845,
+        "seconds": 71.25
+      }
+    },
+    {
+      "scenario": "vip-cross-check",
+      "title": "Join a file against the database",
+      "shape": "2 servers; a 40-line file joined with SQL results",
+      "expectation": "some",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 3,
+        "failed": 0,
+        "correct": 3,
+        "turns": 10,
+        "tool_calls": 9,
+        "input_tokens": 23154,
+        "cached_tokens": 0,
+        "output_tokens": 2258,
+        "total_tokens": 25526,
+        "cost_usd": 0.0262605,
+        "seconds": 70.8
+      }
+    },
+    {
+      "scenario": "grep-source",
+      "title": "Find which source files use an API",
+      "shape": "read ~15 files (about 3,500 lines), keep a short list",
+      "expectation": "large",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 3,
+        "failed": 0,
+        "correct": 3,
+        "turns": 6,
+        "tool_calls": 5,
+        "input_tokens": 9251,
+        "cached_tokens": 0,
+        "output_tokens": 776,
+        "total_tokens": 10027,
+        "cost_usd": 0.00989175,
+        "seconds": 19.91
+      }
+    },
+    {
+      "scenario": "commit-sizes",
+      "title": "Which recent commit changed the most files?",
+      "shape": "1 call per commit, each returning a full diff",
+      "expectation": "large",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 3,
+        "failed": 0,
+        "correct": 3,
+        "turns": 12,
+        "tool_calls": 11,
+        "input_tokens": 52940,
+        "cached_tokens": 15822,
+        "output_tokens": 3191,
+        "total_tokens": 56131,
+        "cost_usd": 0.040991400000000004,
+        "seconds": 68.4
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "time-lookup",
+      "mode": "codemode",
+      "answer": "03:12",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3650,
+      "output_tokens": 215,
+      "seconds": 8.55,
+      "cached_tokens": 0,
+      "total_tokens": 3865,
+      "cost_usd": 0.00354375,
+      "correct": true,
+      "truth": "03:12",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "time.get_current_time time.convert_time"
+          },
+          "output": "```python\nclass time:\n    async def get_current_time(*, timezone: str = 'Asia/Kolkata') -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}:\n        \"\"\"Get current time in a specific timezone\n        Args:\n          timezone: IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n\n    async def convert_time(time: str, *, source_timezone: str = 'Asia/Kolkata', target_timezone: str = 'Asia/Kolkata') -> {source: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, target: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, time_difference: str, later_occurrence?: dict | None}:\n        \"\"\"Convert time between timezones\n        Args:\n          time: Time to convert in 24-hour format (HH:MM)\n          source_timezone: Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n          target_timezone: Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await time.get_current_time(timezone=\"Asia/Tokyo\")\nprint(res)\n"
+          },
+          "output": "{'timezone': 'Asia/Tokyo', 'datetime': '2026-12-05T03:12:40+09:00', 'day_of_week': 'Saturday', 'is_dst': False}"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "git-history",
+      "mode": "codemode",
+      "answer": "On the current branch (`main`), there are **6 commits** in total.\n\nThe subject line of the very first (oldest) commit (`cc985785f5f3b9d36247e30dd90b345be30aa111`) is:\n\n> **`codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring`**",
+      "turns": 10,
+      "tool_calls": 9,
+      "input_tokens": 22480,
+      "output_tokens": 1248,
+      "seconds": 32.77,
+      "cached_tokens": 0,
+      "total_tokens": 23728,
+      "cost_usd": 0.02154,
+      "correct": true,
+      "truth": {
+        "commits": 6,
+        "oldest_subject": "codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring"
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_log"
+          },
+          "output": "```python\nclass git:\n    async def git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None) -> Any:\n        \"\"\"Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.\n        Args:\n          max_count: Maximum number of commits to show. Must be at least 1.\n          start_timestamp: Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute date…\n          end_timestamp: Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dat…\n        \"\"\"\n```"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(dirs)\n"
+          },
+          "output": "{'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\ncommits = await git.git_log(repo_path=repo_path, max_count=1000)\nprint(f\"Type: {type(commits)}\")\nif isinstance(commits, list):\n    print(f\"Count: {len(commits)}\")\n    print(f\"Oldest commit: {commits[-1]}\")\n    print(f\"Newest commit: {commits[0]}\")\nelse:\n    print(str(commits)[:500])\n"
+          },
+          "output": "Type: <class 'str'>\nCommit history:\nCommit: 96a4827f89282b2422b61fcf9ec754ae5729e810\nAuthor: roy-shivam164\nDate: 2026-12-04 15:33:54+05:30\nMessage: ruff: don't format code samples in docs\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 3ab6fbccb04348ab2efc90a773e443245075d398\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:45+05:30\nMessage: Add GitHub repository links and badges\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 6321f21273f57aa5d3414"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nlog_output = await git.git_log(repo_path=repo_path, max_count=10000)\nimport re\ncommits = log_output.split(\"\\n\\nCommit: \")\n# Notice the first one might start with \"Commit history:\\nCommit: \"\ncommit_headers = re.findall(r\"^Commit: ([0-9a-f]+)\", log_output, flags=re.MULTILINE)\nprint(\"Total commits found:\", len(commit_headers))\n\n# Let's inspect the oldest commit\n# Let's find the last commit in the text\nentries = re.split(r\"(?:\\n|^)Commit: \", log_output)\nprint(\"Entries count:\", len(entries))\n# entries[0] would be \"Commit history:\" or similar\nprint(\"Last entry:\\n\", entries[-1])\n"
+          },
+          "output": "Total commits found: 6\nEntries count: 7\nLast entry:\n cc985785f5f3b9d36247e30dd90b345be30aa111\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:15+05:30\nMessage: codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring\n\nSandboxed run_code/search_tools over any MCP servers, usage tracking + dashboard + benchmarks, OAuth, approvals, hybrid tools, resources/prompts, CI, Docker.\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_branch"
+          },
+          "output": "```python\nclass git:\n    async def git_branch(repo_path: str, branch_type: str, *, contains: str | None = None, not_contains: str | None = None) -> Any:\n        \"\"\"List Git branches\n        Args:\n          repo_path: The path to the Git repository.\n          branch_type: Whether to list local branches ('local'), remote branches ('remote') or all branches('all').\n          contains: The commit sha that branch should contain. Do not pass anything to this param if no commit sha is specified\n          not_contains: The commit sha that branch should NOT contain. Do not pass anything to this param if no commit sha is specified\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nbranch_info = await git.git_branch(repo_path=repo_path, branch_type=\"local\")\nprint(\"Branches:\", branch_info)\nstatus = await git.git_status(repo_path=repo_path)\nprint(\"Status:\", status)\n"
+          },
+          "output": "Branches: * main\nStatus: Repository status:\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   .gitignore\n\tmodified:   CHANGELOG.md\n\tmodified:   README.md\n\tmodified:   docs/getting-started.md\n\tmodified:   docs/guides/advanced.md\n\tmodified:   docs/guides/configuration.md\n\tmodified:   docs/guides/library.md\n\tmodified:   docs/how-it-works.md\n\tmodified:   docs/index.md\n\tmodified:   docs/monitoring.md\n\tmodified:   mkdocs.yml\n\tmodified:   src/codemode_mcp/agent.py\n\tmodified:   src/codemode_mcp/benchmark.py\n\tmodified:   src/codemode_mcp/catalog.py\n\tmodified:   src/codemode_mcp/config.py\n\tmodified:   src/codemode_mcp/core.py\n\tmodified:   src/codemode_mcp/dashboard.py\n\tmodified:   src/codemode_mcp/upstream.py\n\tmodified:   src/codemode_mcp/usage.py\n\tmodified:   tests/test_agent.py\n\tmodified:   tests/test_codemode.py\n\tmodified:   tests/test_features.py\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tbenchmarks/\n\tdocs/benchmarks.md\n\tdocs/start/\n\tdocs/stylesheets/\n\toverrides/\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "show = await git.git_show(repo_path=repo_path, revision=\"cc985785f5f3b9d36247e30dd90b345be30aa111\")\nprint(str(show)[:500])\n"
+          },
+          "output": "commit cc985785f5f3b9d36247e30dd90b345be30aa111\nAuthor: roy-shivam164 <119839247+roy-shivam164@users.noreply.github.com>\nDate:   2026-12-04 15:30:15 +0530\n\n    codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring\n    \n    Sandboxed run_code/search_tools over any MCP servers, usage tracking + dashboard + benchmarks, OAuth, approvals, hybrid tools, resources/prompts, CI, Docker.\n    \n    Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n--- /dev/null\n+++ b/.dockeri"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "for entry in entries[1:]:\n    lines = entry.strip().split(\"\\n\")\n    sha = lines[0].strip()\n    msg_lines = [l for l in lines if l.startswith(\"Message: \")]\n    print(sha, \"-->\", msg_lines[0] if msg_lines else \"NO MSG\")\n"
+          },
+          "output": "96a4827f89282b2422b61fcf9ec754ae5729e810 --> Message: ruff: don't format code samples in docs\n3ab6fbccb04348ab2efc90a773e443245075d398 --> Message: Add GitHub repository links and badges\n6321f21273f57aa5d3414330736abf6ac086282a --> Message: Release scripts: add per-user tool paths to PATH\n227bffccb7faa50e1e70ab7e71611c57e412f6cd --> Message: Docs site (MkDocs Material + Vercel), PyPI release tooling\nbe824d35b3ccf07703442fee169b4ace6c79f5c6 --> Message: Normalize line endings\ncc985785f5f3b9d36247e30dd90b345be30aa111 --> Message: codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "sql-top-customers",
+      "mode": "codemode",
+      "answer": "The 5 customers with the highest total value of paid orders placed in 2025 are:\n\n1. **Jonas Jensen** — $20,022.44\n2. **Arjun Conti** — $18,030.45\n3. **Arjun Garcia** — $17,669.63\n4. **Ethan Lindqvist** — $14,178.62\n5. **Zoe Suzuki** — $13,381.58",
+      "turns": 9,
+      "tool_calls": 8,
+      "input_tokens": 26435,
+      "output_tokens": 1605,
+      "seconds": 41.45,
+      "cached_tokens": 0,
+      "total_tokens": 28040,
+      "cost_usd": 0.025845,
+      "correct": true,
+      "truth": [
+        [
+          "Jonas Jensen",
+          20022.44
+        ],
+        [
+          "Arjun Conti",
+          18030.45
+        ],
+        [
+          "Arjun Garcia",
+          17669.63
+        ],
+        [
+          "Ethan Lindqvist",
+          14178.62
+        ],
+        [
+          "Zoe Suzuki",
+          13381.58
+        ]
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "sqlite"
+          },
+          "output": "```python\nsqlite:\n  read_query(query: str)\n  write_query(query: str)\n  create_table(query: str)\n  list_tables()\n  describe_table(table_name: str)\n  append_insight(insight: str)\n```\nSearch for an exact name (e.g. `sqlite.read_query`) to read a tool's documentation."
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nprint(\"Tables:\", tables)\n\nschemas = {}\nfor t in tables:\n    schemas[t] = await sqlite.describe_table(table_name=t)\n\nprint(\"Schemas:\", schemas)\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'vip_list'}, {'name': 'temp_vip'}, {'name': 'temp_vip_list'}, {'name': 'vip_list_custom'}, {'name': 'my_vip_emails'}, {'name': 'temp_vip_emails_run'}, {'name': 'temp_vip_input'}, {'name': 'temp_vip_run'}, {'name': 'temp_vip_emails'}]\nError: Traceback (most recent call last):\n  File \"<code>\", line 6, in <module>\n  File \"<exec>\", line 53, in call\n  File \"<exec>\", line 20, in _codemode_call\nToolError: sqlite.describe_table: Input validation error: {'name': 'customers'} is not of type 'string'"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nschemas = {}\nfor t in tables:\n    name = t['name']\n    if name in ['customers', 'products', 'orders', 'order_items']:\n        schemas[name] = await sqlite.describe_table(table_name=name)\n\nprint(\"Schemas:\", schemas)\n"
+          },
+          "output": "Schemas: {'customers': [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}], 'products': [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'category', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}], 'orders': [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}], 'order_items': [{'cid': 0, 'name': 'order_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 1, 'name': 'product_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None,"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "sample_orders = await sqlite.read_query(query=\"SELECT * FROM orders LIMIT 10\")\nprint(\"Sample orders:\", sample_orders)\n\ndistinct_status = await sqlite.read_query(query=\"SELECT DISTINCT status FROM orders\")\nprint(\"Distinct status:\", distinct_status)\n\ndate_range = await sqlite.read_query(query=\"SELECT MIN(created_at), MAX(created_at) FROM orders\")\nprint(\"Date range:\", date_range)\n"
+          },
+          "output": "Sample orders: [{'id': 1, 'customer_id': 148, 'status': 'paid', 'created_at': '2024-09-10T18:38'}, {'id': 2, 'customer_id': 346, 'status': 'paid', 'created_at': '2025-07-29T10:29'}, {'id': 3, 'customer_id': 432, 'status': 'paid', 'created_at': '2024-10-24T09:12'}, {'id': 4, 'customer_id': 189, 'status': 'paid', 'created_at': '2025-08-08T22:42'}, {'id': 5, 'customer_id': 61, 'status': 'paid', 'created_at': '2024-02-20T07:59'}, {'id': 6, 'customer_id': 447, 'status': 'paid', 'created_at': '2025-01-04T19:18'}, {'id': 7, 'customer_id': 237, 'status': 'cancelled', 'created_at': '2024-06-22T03:27'}, {'id': 8, 'customer_id': 223, 'status': 'paid', 'created_at': '2025-07-13T09:49'}, {'id': 9, 'customer_id': 396, 'status': 'paid', 'created_at': '2024-01-16T21:10'}, {'id': 10, 'customer_id': 438, 'status': 'paid', 'created_at': '2024-05-12T21:29'}]\nDistinct status: [{'status': 'paid'}, {'status': 'cancelled'}, {'status': 'pending'}, {'status': 'refunded'}]\nDate range: [{'MIN(created_at)': '2024-01-01T00:37', 'MAX(created_at)': '2025-12-30T17:36'}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "query = \"\"\"\nSELECT \n    c.id,\n    c.name,\n    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_val,\n    SUM(oi.quantity * oi.unit_price) AS raw_total\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN order_items oi ON o.id = oi.order_id\nWHERE o.status = 'paid'\n  AND o.created_at >= '2025-01-01'\n  AND o.created_at < '2026-01-01'\nGROUP BY c.id, c.name\nORDER BY raw_total DESC\nLIMIT 10\n\"\"\"\n\nresults = await sqlite.read_query(query=query)\nfor r in results:\n    print(r)\n"
+          },
+          "output": "{'id': 238, 'name': 'Jonas Jensen', 'total_val': 20022.44, 'raw_total': 20022.440000000002}\n{'id': 390, 'name': 'Arjun Conti', 'total_val': 18030.45, 'raw_total': 18030.45}\n{'id': 398, 'name': 'Arjun Garcia', 'total_val': 17669.63, 'raw_total': 17669.63}\n{'id': 379, 'name': 'Ethan Lindqvist', 'total_val': 14178.62, 'raw_total': 14178.62}\n{'id': 459, 'name': 'Zoe Suzuki', 'total_val': 13381.58, 'raw_total': 13381.580000000002}\n{'id': 293, 'name': 'Felix Suzuki', 'total_val': 13263.6, 'raw_total': 13263.6}\n{'id': 68, 'name': 'Vikram Lopez', 'total_val': 12698.6, 'raw_total': 12698.6}\n{'id': 267, 'name': 'Layla Novak', 'total_val': 12098.57, 'raw_total': 12098.57}\n{'id': 185, 'name': 'Rohan Sato', 'total_val': 11492.7, 'raw_total': 11492.7}\n{'id': 72, 'name': 'Yuki Lopez', 'total_val': 11034.63, 'raw_total': 11034.630000000001}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dup_names = await sqlite.read_query(query=\"SELECT name, COUNT(*) as cnt FROM customers GROUP BY name HAVING cnt > 1\")\nprint(\"Duplicate names in customers:\", dup_names)\n"
+          },
+          "output": "Duplicate names in customers: []"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "query = \"\"\"\nSELECT o.id, o.customer_id, o.status, o.created_at, SUM(oi.quantity * oi.unit_price) as order_total\nFROM orders o\nJOIN order_items oi ON o.id = oi.order_id\nWHERE o.customer_id = 238\n  AND o.status = 'paid'\n  AND o.created_at LIKE '2025%'\nGROUP BY o.id\n\"\"\"\nprint(\"Jonas Jensen orders:\", await sqlite.read_query(query=query))\n"
+          },
+          "output": "Jonas Jensen orders: [{'id': 615, 'customer_id': 238, 'status': 'paid', 'created_at': '2025-09-13T02:12', 'order_total': 2206.9300000000003}, {'id': 2205, 'customer_id': 238, 'status': 'paid', 'created_at': '2025-04-22T00:17', 'order_total': 932.91}, {'id': 2688, 'customer_id': 238, 'status': 'paid', 'created_at': '2025-03-31T17:43', 'order_total': 132.97}, {'id': 2739, 'customer_id': 238, 'status': 'paid', 'created_at': '2025-03-28T19:14', 'order_total': 4187.92}, {'id': 3140, 'customer_id': 238, 'status': 'paid', 'created_at': '2025-02-10T22:47', 'order_total': 3298.93}, {'id': 3308, 'customer_id': 238, 'status': 'paid', 'created_at': '2025-04-17T11:48', 'order_total': 4554.92}, {'id': 3673, 'customer_id': 238, 'status': 'paid', 'created_at': '2025-05-29T13:26', 'order_total': 2171.93}, {'id': 3828, 'customer_id': 238, 'status': 'paid', 'created_at': '2025-11-10T19:12', 'order_total': 2535.93}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "check = await sqlite.read_query(query=\"\"\"\nSELECT \n    MIN(quantity), MAX(quantity), \n    MIN(unit_price), MAX(unit_price) \nFROM order_items\n\"\"\")\nprint(\"Order items stats:\", check)\n"
+          },
+          "output": "Order items stats: [{'MIN(quantity)': 1, 'MAX(quantity)': 3, 'MIN(unit_price)': 6.99, 'MAX(unit_price)': 919.99}]"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "vip-cross-check",
+      "mode": "codemode",
+      "answer": "Based on the analysis of `benchmarks/data/vip_emails.txt` and the shop SQLite database:\n\n### **(1) Combined Total Value of All Paid Orders**\n* **$280,453.03**\n\n*(Calculated as $\\sum (\\text{quantity} \\times \\text{unit\\_price})$ across all 513 line items belonging to 209 paid orders for the 35 matched customers).*\n\n---\n\n### **(2) Emails with No Customer Record**\nThere are **5** emails on the list that have no customer record in the database:\n1. `emma.garcia11@example.org`\n2. `liam.kowalski69@example.org`\n3. `emma.rossi56@example.org`\n4. `yuki.sato85@example.org`\n5. `dev.haddad29@example.org`",
+      "turns": 7,
+      "tool_calls": 6,
+      "input_tokens": 15203,
+      "output_tokens": 1638,
+      "seconds": 70.8,
+      "cached_tokens": 0,
+      "total_tokens": 16841,
+      "cost_usd": 0.01754475,
+      "correct": true,
+      "truth": {
+        "total": 280453.03,
+        "missing": [
+          "dev.haddad29@example.org",
+          "emma.garcia11@example.org",
+          "emma.rossi56@example.org",
+          "liam.kowalski69@example.org",
+          "yuki.sato85@example.org"
+        ]
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.read_file sqlite.read_query sqlite.list_tables"
+          },
+          "output": "```python\nclass filesystem:\n    async def read_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n\nclass sqlite:\n    async def read_query(query: str) -> Any:\n        \"\"\"Execute a SELECT query on the SQLite database\n        Args:\n          query: SELECT SQL query to execute\n        \"\"\"\n\n    async def list_tables() -> Any:\n        \"\"\"List all tables in the SQLite database\"\"\"\n```"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.read_text_file"
+          },
+          "output": "```python\nclass filesystem:\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "vip_file = await filesystem.read_text_file(path=\"benchmarks/data/vip_emails.txt\")\ntables = await sqlite.list_tables()\nprint(\"Tables:\", tables)\n\n# Let's inspect table schemas or sample rows\nschema_query = \"SELECT sql FROM sqlite_master WHERE type='table';\"\nschemas = await sqlite.read_query(query=schema_query)\nprint(\"Schemas:\", schemas)\n\nprint(\"VIP file sample:\", vip_file['content'][:200])\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'vip_list'}, {'name': 'temp_vip'}, {'name': 'temp_vip_list'}, {'name': 'vip_list_custom'}, {'name': 'my_vip_emails'}, {'name': 'temp_vip_emails_run'}, {'name': 'temp_vip_input'}, {'name': 'temp_vip_run'}, {'name': 'temp_vip_emails'}]\nSchemas: [{'sql': 'CREATE TABLE customers (\\n            id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE,\\n            country TEXT NOT NULL, tier TEXT NOT NULL, created_at TEXT NOT NULL)'}, {'sql': 'CREATE TABLE products (\\n            id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, price REAL NOT NULL)'}, {'sql': 'CREATE TABLE orders (\\n            id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers(id),\\n            status TEXT NOT NULL, created_at TEXT NOT NULL)'}, {'sql': 'CREATE TABLE order_items (\\n            order_id INTEGER NOT NULL REFERENCES orders(id), product_id INTEGER NOT NULL REFERENCES products(id),\\n            quantity INTEGER NOT NULL, unit_price REAL NOT NULL)'}, {'sql': 'CREATE TABLE vip_list (email TEXT)'}, {'sql': 'CREATE TABLE temp_vip (email TEXT)'}, {'sql': 'CREATE TABLE temp_vip_list (email TEXT)'}, {'sql': 'CREATE TABLE vip_list_custom (email TEXT)'}, {'sql': 'CREATE TABLE my_vip_emails (email TEXT)'}, {'sql': 'CREATE TABLE temp_vip_emails_run (email TEXT)'}, {'sql': 'CREATE TABLE temp_vip_input (email TEXT)'}, {'sql': 'CREATE TABLE temp_vip_run ("
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "content = vip_file['content']\nemails = [line.strip() for line in content.splitlines() if line.strip()]\nprint(f\"Total emails: {len(emails)}\")\nprint(f\"Unique emails: {len(set(emails))}\")\n\n# Let's check customers in database\nall_customers = await sqlite.read_query(query=\"SELECT id, email FROM customers\")\nemail_to_id = {row['email']: row['id'] for row in all_customers}\n\nmissing_emails = [e for e in emails if e not in email_to_id]\nprint(\"Emails with no customer record:\", missing_emails)\n\n# Now for matching customer IDs, get the combined total value of all paid orders\nmatching_ids = [email_to_id[e] for e in emails if e in email_to_id]\nprint(f\"Matching customer IDs count: {len(matching_ids)}\")\n\n# Query paid orders and order items\nif matching_ids:\n    ids_str = \",\".join(str(cid) for cid in matching_ids)\n    query = f\"\"\"\n    SELECT \n        SUM(oi.quantity * oi.unit_price) as total_value,\n        COUNT(DISTINCT o.id) as order_count,\n        COUNT(oi.order_id) as item_count\n    FROM orders o\n    JOIN order_items oi ON o.id = oi.order_id\n    WHERE o.status = 'paid'\n      AND o.customer_id IN ({ids_str})\n    \"\"\"\n    res = await sqlite.read_query(query=query)\n    print(\"Result:\", res)\nelse:\n    print(\"No matching IDs\")\n"
+          },
+          "output": "Total emails: 40\nUnique emails: 40\nEmails with no customer record: ['emma.garcia11@example.org', 'liam.kowalski69@example.org', 'emma.rossi56@example.org', 'yuki.sato85@example.org', 'dev.haddad29@example.org']\nMatching customer IDs count: 35\nResult: [{'total_value': 280453.03, 'order_count': 209, 'item_count': 513}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "statuses = await sqlite.read_query(query=\"SELECT DISTINCT status FROM orders\")\nprint(\"Distinct order statuses:\", statuses)\n\n# Check precision with individual sums or exact Decimal\nitems_query = f\"\"\"\nSELECT oi.quantity, oi.unit_price\nFROM orders o\nJOIN order_items oi ON o.id = oi.order_id\nWHERE o.status = 'paid'\n  AND o.customer_id IN ({','.join(str(cid) for cid in matching_ids)})\n\"\"\"\nitems = await sqlite.read_query(query=items_query)\nfrom decimal import Decimal\ntotal_dec = sum(Decimal(str(item['quantity'])) * Decimal(str(item['unit_price'])) for item in items)\nprint(\"Decimal total:\", total_dec)\n"
+          },
+          "output": "Distinct order statuses: [{'status': 'paid'}, {'status': 'cancelled'}, {'status': 'pending'}, {'status': 'refunded'}]\nDecimal total: 280453.03"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "all_lower_emails = {row['email'].lower(): row['id'] for row in all_customers}\nmissing_case_insensitive = [e for e in emails if e.lower() not in all_lower_emails]\nprint(\"Missing case-insensitive:\", missing_case_insensitive)\nprint(\"Missing exact:\", missing_emails)\n"
+          },
+          "output": "Missing case-insensitive: ['emma.garcia11@example.org', 'liam.kowalski69@example.org', 'emma.rossi56@example.org', 'yuki.sato85@example.org', 'dev.haddad29@example.org']\nMissing exact: ['emma.garcia11@example.org', 'liam.kowalski69@example.org', 'emma.rossi56@example.org', 'yuki.sato85@example.org', 'dev.haddad29@example.org']"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "grep-source",
+      "mode": "codemode",
+      "answer": "The Python files directly inside `src/codemode_mcp` that contain the text `contextlib.suppress` are:\n\n- cli.py\n- oauth.py\n- sandbox.py\n- upstream.py",
+      "turns": 6,
+      "tool_calls": 5,
+      "input_tokens": 10437,
+      "output_tokens": 743,
+      "seconds": 16.27,
+      "cached_tokens": 0,
+      "total_tokens": 11180,
+      "cost_usd": 0.010614,
+      "correct": true,
+      "truth": [
+        "cli.py",
+        "oauth.py",
+        "sandbox.py",
+        "upstream.py"
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory filesystem.search_files filesystem.read_file"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n\n    async def search_files(path: str, pattern: str, *, excludePatterns: list[str] = []) -> {content: str}:\n        \"\"\"Recursively search for files and directories matching a pattern. The patterns should be glob-style patterns that match paths relative to the working directory. Use pattern like '*.ext' to match files in current directory, and '**/*.ext' to match files in all subdirectories. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.\"\"\"\n\n    async def read_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n```"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.read_text_file filesystem.read_multiple_files"
+          },
+          "output": "```python\nclass filesystem:\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n\n    async def read_multiple_files(paths: list[str]) -> {content: str}:\n        \"\"\"Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories.\n        Args:\n          paths: Array of file paths to read. Each path must be a string pointing to a valid file within allowed directories.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "listing = await filesystem.list_directory(\"src/codemode_mcp\")\nprint(\"Listing:\", listing)\n"
+          },
+          "output": "Listing: {'content': '[FILE] __init__.py\\n[FILE] __main__.py\\n[DIR] __pycache__\\n[FILE] agent.py\\n[FILE] benchmark.py\\n[FILE] catalog.py\\n[FILE] cli.py\\n[FILE] clients.py\\n[FILE] config.py\\n[FILE] core.py\\n[FILE] dashboard.py\\n[FILE] oauth.py\\n[FILE] py.typed\\n[FILE] sandbox.py\\n[FILE] sandbox_runner.ts\\n[FILE] server.py\\n[FILE] upstream.py\\n[FILE] usage.py'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import re\n\ncontent = listing['content']\nfiles = [line.split(' ', 1)[1] for line in content.splitlines() if line.startswith('[FILE] ') and line.endswith('.py')]\n\nresults = []\nfor f in files:\n    path = f\"src/codemode_mcp/{f}\"\n    file_content = await filesystem.read_text_file(path)\n    text = file_content['content'] if isinstance(file_content, dict) else str(file_content)\n    if 'contextlib.suppress' in text:\n        results.append(f)\n\nprint(\"Files containing contextlib.suppress:\", results)\n"
+          },
+          "output": "Files containing contextlib.suppress: ['cli.py', 'oauth.py', 'sandbox.py', 'upstream.py']"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "for f in results:\n    path = f\"src/codemode_mcp/{f}\"\n    res = await filesystem.read_text_file(path)\n    text = res['content']\n    matches = [line for line in text.splitlines() if 'contextlib.suppress' in line]\n    print(f\"{f}: {matches}\")\n"
+          },
+          "output": "cli.py: ['        with contextlib.suppress(Exception):', '                with contextlib.suppress(Exception):']\noauth.py: ['        with contextlib.suppress(OSError):', '        with contextlib.suppress(FileNotFoundError):', '            with contextlib.suppress(Exception):', '            with contextlib.suppress(Exception):']\nsandbox.py: ['                with contextlib.suppress(Exception):', '        with contextlib.suppress(Exception):', '            with contextlib.suppress(ProcessLookupError):', '            with contextlib.suppress(Exception):', '            with contextlib.suppress(BaseException):', '            with contextlib.suppress(Exception):']\nupstream.py: ['            with contextlib.suppress(BaseException):', '            with contextlib.suppress(Exception):', '            with contextlib.suppress(BaseException):']"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "commit-sizes",
+      "mode": "codemode",
+      "answer": "Here are the 5 most recent commits in the repository and the number of files each changed:\n\n1. **`96a4827`** – *ruff: don't format code samples in docs*  \n   **1** file changed (`pyproject.toml`)\n\n2. **`3ab6fbc`** – *Add GitHub repository links and badges*  \n   **4** files changed (`CONTRIBUTING.md`, `README.md`, `mkdocs.yml`, `pyproject.toml`)\n\n3. **`6321f21`** – *Release scripts: add per-user tool paths to PATH*  \n   **2** files changed (`scripts/deploy-docs.ps1`, `scripts/publish-pypi.ps1`)\n\n4. **`227bffc`** – *Docs site (MkDocs Material + Vercel), PyPI release tooling*  \n   **33** files changed\n\n5. **`be824d3`** – *Normalize line endings*  \n   **1** file changed (`.gitattributes`)\n\n---\n\n### Commit that changed the most files:\n- **Short Hash:** `227bffc`\n- **Subject:** `Docs site (MkDocs Material + Vercel), PyPI release tooling`\n- **Files Changed:** 33",
+      "turns": 14,
+      "tool_calls": 13,
+      "input_tokens": 63139,
+      "output_tokens": 3266,
+      "seconds": 68.4,
+      "cached_tokens": 19597,
+      "total_tokens": 66405,
+      "cost_usd": 0.046373775,
+      "correct": true,
+      "truth": {
+        "commits": [
+          {
+            "sha": "96a4827f89282b2422b61fcf9ec754ae5729e810",
+            "subject": "ruff: don't format code samples in docs",
+            "files": 1
+          },
+          {
+            "sha": "3ab6fbccb04348ab2efc90a773e443245075d398",
+            "subject": "Add GitHub repository links and badges",
+            "files": 4
+          },
+          {
+            "sha": "6321f21273f57aa5d3414330736abf6ac086282a",
+            "subject": "Release scripts: add per-user tool paths to PATH",
+            "files": 2
+          },
+          {
+            "sha": "227bffccb7faa50e1e70ab7e71611c57e412f6cd",
+            "subject": "Docs site (MkDocs Material + Vercel), PyPI release tooling",
+            "files": 33
+          },
+          {
+            "sha": "be824d35b3ccf07703442fee169b4ace6c79f5c6",
+            "subject": "Normalize line endings",
+            "files": 1
+          }
+        ],
+        "largest": {
+          "sha": "227bffccb7faa50e1e70ab7e71611c57e412f6cd",
+          "subject": "Docs site (MkDocs Material + Vercel), PyPI release tooling",
+          "files": 33
+        }
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_log git.git_show"
+          },
+          "output": "```python\nclass git:\n    async def git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None) -> Any:\n        \"\"\"Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.\n        Args:\n          max_count: Maximum number of commits to show. Must be at least 1.\n          start_timestamp: Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute date…\n          end_timestamp: Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dat…\n        \"\"\"\n\n    async def git_show(repo_path: str, revision: str) -> Any:\n        \"\"\"Shows the contents of a commit, or of a file or directory given as <revision>:<path>\"\"\"\n```"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "allowed = await filesystem.list_allowed_directories()\nprint(\"Allowed dirs:\", allowed)\nrepo_path = allowed[\"content\"][0] if isinstance(allowed, dict) and isinstance(allowed.get(\"content\"), list) else allowed\n# Let's inspect allowed\n"
+          },
+          "output": "Allowed dirs: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nlog_res = await git.git_log(repo_path=repo_path, max_count=5)\nprint(\"Log res type:\", type(log_res))\nprint(\"Log res sample:\", str(log_res)[:1000])\n"
+          },
+          "output": "Log res type: <class 'str'>\nLog res sample: Commit history:\nCommit: 96a4827f89282b2422b61fcf9ec754ae5729e810\nAuthor: roy-shivam164\nDate: 2026-12-04 15:33:54+05:30\nMessage: ruff: don't format code samples in docs\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 3ab6fbccb04348ab2efc90a773e443245075d398\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:45+05:30\nMessage: Add GitHub repository links and badges\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 6321f21273f57aa5d3414330736abf6ac086282a\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:18+05:30\nMessage: Release scripts: add per-user tool paths to PATH\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 227bffccb7faa50e1e70ab7e71611c57e412f6cd\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:17+05:30\nMessage: Docs site (MkDocs Material + Vercel), PyPI release tooling\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: be824d35b3ccf07703442fee169b4ace6c79f"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nshow_res = await git.git_show(repo_path=repo_path, revision=\"96a4827f89282b2422b61fcf9ec754ae5729e810\")\nprint(\"Show res sample:\", str(show_res)[:1000])\n"
+          },
+          "output": "Show res sample: commit 96a4827f89282b2422b61fcf9ec754ae5729e810\nAuthor: roy-shivam164 <119839247+roy-shivam164@users.noreply.github.com>\nDate:   2026-12-04 15:33:54 +0530\n\n    ruff: don't format code samples in docs\n    \n    Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -67,6 +67,7 @@ docs = [\n [tool.ruff]\n line-length = 120\n target-version = \"py311\"\n+extend-exclude = [\"docs\"]\n \n [tool.ruff.lint]\n select = [\"E\", \"F\", \"W\", \"I\", \"B\", \"UP\", \"ASYNC\"]"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git"
+          },
+          "output": "```python\ngit:\n  git_status(repo_path: str)\n  git_diff_unstaged(repo_path: str, *, context_lines: int = 3)\n  git_diff_staged(repo_path: str, *, context_lines: int = 3)\n  git_diff(repo_path: str, target: str, *, context_lines: int = 3)\n  git_commit(repo_path: str, message: str)\n  git_add(repo_path: str, files: list[str])\n  git_reset(repo_path: str)\n  git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None)\n  git_create_branch(repo_path: str, branch_name: str, *, base_branch: str | None = None)\n  git_checkout(repo_path: str, branch_name: str)\n  git_merge(repo_path: str, source_branch: str, *, fast_forward_only: bool = True)\n  git_show(repo_path: str, revision: str)\n  git_branch(repo_path: str, branch_type: str, *, contains: str | None = None, not_contains: str | None = None)\n  git_remote(repo_path: str)\n```\nSearch for an exact name (e.g. `git.git_status`) to read a tool's documentation."
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import re\n\nrepo_path = \"<repo>\"\nlog_res = await git.git_log(repo_path=repo_path, max_count=5)\n\n# Parse commits from log_res\ncommit_blocks = re.split(r'\\n(?=Commit: )', log_res.strip())\nprint(f\"Total commit blocks found: {len(commit_blocks)}\")\n\ncommits = []\nfor block in commit_blocks:\n    m = re.search(r'Commit:\\s*([0-9a-fA-F]+)', block)\n    if m:\n        commit_hash = m.group(1)\n        msg_m = re.search(r'Message:\\s*([^\\n]+)', block)\n        subject = msg_m.group(1).strip() if msg_m else \"\"\n        commits.append((commit_hash, subject))\n\nprint(\"Commits:\")\nfor c in commits:\n    print(c)\n\nfor commit_hash, subject in commits:\n    show_output = await git.git_show(repo_path=repo_path, revision=commit_hash)\n    # Check headers in show_output\n    diff_git_lines = [line for line in show_output.splitlines() if line.startswith(\"diff --git\") or line.startswith(\"--- \")]\n    print(f\"\\nCommit {commit_hash[:7]} ({subject}):\")\n    # let's see how files are indicated in git_show output\n    file_diffs = [line for line in show_output.splitlines() if line.startswith(\"diff --git\")]\n    print(f\"  diff --git count: {len(file_diffs)}\")\n    if not file_diffs:\n        # maybe diff --git is not present? Let's check first 20 lines of show_output\n        print(\"  First 15 lines of show_output:\")\n        for l in show_output.splitlines()[:15]:\n            print(\"   \", l)\n    else:\n        for f in file_diffs:\n            print(\"   \", f)\n"
+          },
+          "output": "Total commit blocks found: 6\nCommits:\n('96a4827f89282b2422b61fcf9ec754ae5729e810', \"ruff: don't format code samples in docs\")\n('3ab6fbccb04348ab2efc90a773e443245075d398', 'Add GitHub repository links and badges')\n('6321f21273f57aa5d3414330736abf6ac086282a', 'Release scripts: add per-user tool paths to PATH')\n('227bffccb7faa50e1e70ab7e71611c57e412f6cd', 'Docs site (MkDocs Material + Vercel), PyPI release tooling')\n('be824d35b3ccf07703442fee169b4ace6c79f5c6', 'Normalize line endings')\n\nCommit 96a4827 (ruff: don't format code samples in docs):\n  diff --git count: 0\n  First 15 lines of show_output:\n    commit 96a4827f89282b2422b61fcf9ec754ae5729e810\n    Author: roy-shivam164 <119839247+roy-shivam164@users.noreply.github.com>\n    Date:   2026-12-04 15:33:54 +0530\n    \n        ruff: don't format code samples in docs\n        \n        Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n    \n    --- a/pyproject.toml\n    +++ b/pyproject.toml\n    @@ -67,6 +67,7 @@ docs = [\n     [tool.ruff]\n     line-length = 120\n     target-version = \"py311\"\n    +extend-exclude = [\"docs\"]\n\nCommit 3ab6fbc (Add GitHub repository links and badges):\n  diff --git count: 0\n  First 15 lines of show_output:\n    commit 3ab6fbccb04348ab2efc90a773e443245075d398\n    Author: roy-shivam164 <119839247+roy-shivam164@users.noreply.github.com>\n    Date:   2026-12-04 15:30:45 +0530\n    \n        Add GitHub repository links and badges\n        \n        Co-authored-by: Copilot App <223556219+Copilot@users"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nfor commit_hash, subject in commits[:5]:\n    show_output = await git.git_show(repo_path=repo_path, revision=commit_hash)\n    lines = show_output.splitlines()\n    plus_lines = [l for l in lines if l.startswith(\"+++ \")]\n    minus_lines = [l for l in lines if l.startswith(\"--- \")]\n    print(f\"Commit {commit_hash[:7]} ({subject}):\")\n    print(f\"  minus lines: {len(minus_lines)}, plus lines: {len(plus_lines)}\")\n    for p in plus_lines:\n        print(\"    \", p)\n"
+          },
+          "output": "Commit 96a4827 (ruff: don't format code samples in docs):\n  minus lines: 1, plus lines: 1\n     +++ b/pyproject.toml\nCommit 3ab6fbc (Add GitHub repository links and badges):\n  minus lines: 4, plus lines: 4\n     +++ b/CONTRIBUTING.md\n     +++ b/README.md\n     +++ b/mkdocs.yml\n     +++ b/pyproject.toml\nCommit 6321f21 (Release scripts: add per-user tool paths to PATH):\n  minus lines: 2, plus lines: 2\n     +++ b/scripts/deploy-docs.ps1\n     +++ b/scripts/publish-pypi.ps1\nCommit 227bffc (Docs site (MkDocs Material + Vercel), PyPI release tooling):\n  minus lines: 33, plus lines: 33\n     +++ b/.github/workflows/ci.yml\n     +++ b/.gitignore\n     +++ b/.vercelignore\n     +++ b/CONTRIBUTING.md\n     +++ b/README.md\n     +++ b/docs/assets/dashboard.png\n     +++ b/docs/changelog.md\n     +++ /dev/null\n     +++ b/docs/contributing.md\n     +++ b/docs/faq.md\n     +++ b/docs/getting-started.md\n     +++ b/docs/guides/advanced.md\n     +++ b/docs/guides/approvals.md\n     +++ b/docs/guides/configuration.md\n     +++ b/docs/guides/deployment.md\n     +++ b/docs/guides/library.md\n     +++ b/docs/guides/mcp-clients.md\n     +++ b/docs/guides/oauth.md\n     +++ b/docs/how-it-works.md\n     +++ b/docs/index.md\n     +++ b/docs/monitoring.md\n     +++ b/docs/reference/api.md\n     +++ b/docs/reference/cli.md\n     +++ b/docs/requirements.txt\n     +++ b/docs/security.md\n     +++ b/mkdocs.yml\n     +++ b/pyproject.toml\n     +++ b/scripts/deploy-docs.ps1\n     +++ b/scripts/deploy-docs.sh\n     +++ b/scripts/publish-py"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nshow_output = await git.git_show(repo_path=repo_path, revision=\"227bffccb7faa50e1e70ab7e71611c57e412f6cd\")\nlines = show_output.splitlines()\nfor i, line in enumerate(lines):\n    if line.startswith(\"--- \") or line.startswith(\"+++ \"):\n        print(line)\n"
+          },
+          "output": "--- a/.github/workflows/ci.yml\n+++ b/.github/workflows/ci.yml\n--- a/.gitignore\n+++ b/.gitignore\n--- /dev/null\n+++ b/.vercelignore\n--- a/CONTRIBUTING.md\n+++ b/CONTRIBUTING.md\n--- a/README.md\n+++ b/README.md\n--- /dev/null\n+++ b/docs/assets/dashboard.png\n--- /dev/null\n+++ b/docs/changelog.md\n--- a/docs/clients.md\n+++ /dev/null\n--- /dev/null\n+++ b/docs/contributing.md\n--- /dev/null\n+++ b/docs/faq.md\n--- /dev/null\n+++ b/docs/getting-started.md\n--- /dev/null\n+++ b/docs/guides/advanced.md\n--- /dev/null\n+++ b/docs/guides/approvals.md\n--- /dev/null\n+++ b/docs/guides/configuration.md\n--- /dev/null\n+++ b/docs/guides/deployment.md\n--- /dev/null\n+++ b/docs/guides/library.md\n--- /dev/null\n+++ b/docs/guides/mcp-clients.md\n--- /dev/null\n+++ b/docs/guides/oauth.md\n--- /dev/null\n+++ b/docs/how-it-works.md\n--- /dev/null\n+++ b/docs/index.md\n--- a/docs/monitoring.md\n+++ b/docs/monitoring.md\n--- /dev/null\n+++ b/docs/reference/api.md\n--- /dev/null\n+++ b/docs/reference/cli.md\n--- /dev/null\n+++ b/docs/requirements.txt\n--- /dev/null\n+++ b/docs/security.md\n--- /dev/null\n+++ b/mkdocs.yml\n--- a/pyproject.toml\n+++ b/pyproject.toml\n--- /dev/null\n+++ b/scripts/deploy-docs.ps1\n--- /dev/null\n+++ b/scripts/deploy-docs.sh\n--- /dev/null\n+++ b/scripts/publish-pypi.ps1\n--- /dev/null\n+++ b/scripts/publish-pypi.sh\n--- a/uv.lock\n+++ b/uv.lock\n--- /dev/null\n+++ b/vercel.json"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_diff"
+          },
+          "output": "```python\nclass git:\n    async def git_diff(repo_path: str, target: str, *, context_lines: int = 3) -> Any:\n        \"\"\"Shows differences between branches or commits, or across a revision range (main..feature, main...feature)\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\ndiff_res = await git.git_diff(repo_path=repo_path, target=\"96a4827~1..96a4827\")\nprint(diff_res[:500])\n"
+          },
+          "output": "Diff with 96a4827~1..96a4827:\ndiff --git a/pyproject.toml b/pyproject.toml\nindex b36efc4..eb37c1f 100644\n--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -67,6 +67,7 @@ docs = [\n [tool.ruff]\n line-length = 120\n target-version = \"py311\"\n+extend-exclude = [\"docs\"]\n \n [tool.ruff.lint]\n select = [\"E\", \"F\", \"W\", \"I\", \"B\", \"UP\", \"ASYNC\"]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nfor commit_hash, subject in commits[:5]:\n    diff_res = await git.git_diff(repo_path=repo_path, target=f\"{commit_hash}~1..{commit_hash}\")\n    diff_lines = [l for l in diff_res.splitlines() if l.startswith(\"diff --git \")]\n    print(f\"{commit_hash[:7]} - {len(diff_lines)} files - {subject}\")\n    # print file names\n    files = [l.split(\" b/\")[-1] for l in diff_lines]\n    # print(files)\n"
+          },
+          "output": "96a4827 - 1 files - ruff: don't format code samples in docs\n3ab6fbc - 4 files - Add GitHub repository links and badges\n6321f21 - 2 files - Release scripts: add per-user tool paths to PATH\n227bffc - 33 files - Docs site (MkDocs Material + Vercel), PyPI release tooling\nbe824d3 - 1 files - Normalize line endings"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "results = []\nfor commit_hash, subject in commits[:5]:\n    diff_res = await git.git_diff(repo_path=repo_path, target=f\"{commit_hash}~1..{commit_hash}\")\n    diff_lines = [l for l in diff_res.splitlines() if l.startswith(\"diff --git \")]\n    files = [l.split(\" b/\")[-1] for l in diff_lines]\n    results.append({\n        \"short_hash\": commit_hash[:7],\n        \"full_hash\": commit_hash,\n        \"subject\": subject,\n        \"file_count\": len(diff_lines),\n        \"files\": files\n    })\n\nfor r in results:\n    print(f\"Commit {r['short_hash']}: {r['subject']} -> {r['file_count']} file(s) changed\")\n\nmax_commit = max(results, key=lambda x: x[\"file_count\"])\nprint(f\"\\nCommit with most files changed: {max_commit['short_hash']} ({max_commit['subject']}) with {max_commit['file_count']} files.\")\n"
+          },
+          "output": "Commit 96a4827: ruff: don't format code samples in docs -> 1 file(s) changed\nCommit 3ab6fbc: Add GitHub repository links and badges -> 4 file(s) changed\nCommit 6321f21: Release scripts: add per-user tool paths to PATH -> 2 file(s) changed\nCommit 227bffc: Docs site (MkDocs Material + Vercel), PyPI release tooling -> 33 file(s) changed\nCommit be824d3: Normalize line endings -> 1 file(s) changed\n\nCommit with most files changed: 227bffc (Docs site (MkDocs Material + Vercel), PyPI release tooling) with 33 files."
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "time-lookup",
+      "mode": "codemode",
+      "answer": "03:16",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3701,
+      "output_tokens": 277,
+      "seconds": 6.8,
+      "cached_tokens": 0,
+      "total_tokens": 3978,
+      "cost_usd": 0.0038145,
+      "correct": true,
+      "truth": "03:16",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "time.get_current_time time.convert_time"
+          },
+          "output": "```python\nclass time:\n    async def get_current_time(*, timezone: str = 'Asia/Kolkata') -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}:\n        \"\"\"Get current time in a specific timezone\n        Args:\n          timezone: IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n\n    async def convert_time(time: str, *, source_timezone: str = 'Asia/Kolkata', target_timezone: str = 'Asia/Kolkata') -> {source: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, target: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, time_difference: str, later_occurrence?: dict | None}:\n        \"\"\"Convert time between timezones\n        Args:\n          time: Time to convert in 24-hour format (HH:MM)\n          source_timezone: Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n          target_timezone: Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await time.get_current_time(timezone='Asia/Tokyo')\nprint(res)\n"
+          },
+          "output": "{'timezone': 'Asia/Tokyo', 'datetime': '2026-12-05T03:16:35+09:00', 'day_of_week': 'Saturday', 'is_dst': False}"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "git-history",
+      "mode": "codemode",
+      "answer": "On the current branch (`main`):\n\n* **Total commits:** **6**\n* **Subject line of the very first (oldest) commit:**\n  ```text\n  codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring\n  ```\n  *(Commit SHA: `cc985785f5f3b9d36247e30dd90b345be30aa111`)*",
+      "turns": 9,
+      "tool_calls": 8,
+      "input_tokens": 24706,
+      "output_tokens": 1180,
+      "seconds": 42.05,
+      "cached_tokens": 0,
+      "total_tokens": 25886,
+      "cost_usd": 0.022954500000000003,
+      "correct": true,
+      "truth": {
+        "commits": 6,
+        "oldest_subject": "codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring"
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git_log git_status"
+          },
+          "output": "```python\nclass git:\n    async def git_status(repo_path: str) -> Any:\n        \"\"\"Shows the working tree status\"\"\"\n\n    async def git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None) -> Any:\n        \"\"\"Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.\n        Args:\n          max_count: Maximum number of commits to show. Must be at least 1.\n          start_timestamp: Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute date…\n          end_timestamp: Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dat…\n        \"\"\"\n\n    async def git_branch(repo_path: str, branch_type: str, *, contains: str | None = None, not_contains: str | None = None) -> Any:\n        \"\"\"List Git branches\n        Args:\n          repo_path: The path to the Git repository.\n          branch_type: Whether to list local branches ('local'), remote branches ('remote') or all branches('all').\n          contains: The commit sha that bran"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(\"Allowed dirs:\", dirs)\n"
+          },
+          "output": "Allowed dirs: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nstatus = await git.git_status(repo_path=repo_path)\nprint(\"Status:\", str(status)[:300])\n\nbranches = await git.git_branch(repo_path=repo_path, branch_type=\"local\")\nprint(\"Branches:\", branches)\n\n# Let's see how git_log works\nlog_sample = await git.git_log(repo_path=repo_path, max_count=5)\nprint(\"Log sample type:\", type(log_sample))\nif isinstance(log_sample, list):\n    print(\"Length:\", len(log_sample))\n    print(\"First item:\", log_sample[0])\nelse:\n    print(\"Log sample:\", str(log_sample)[:500])\n"
+          },
+          "output": "Status: Repository status:\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   .gitignore\n\tmodified:   CHANGELOG.md\n\tmodi\nBranches: * main\nLog sample type: <class 'str'>\nLog sample: Commit history:\nCommit: 96a4827f89282b2422b61fcf9ec754ae5729e810\nAuthor: roy-shivam164\nDate: 2026-12-04 15:33:54+05:30\nMessage: ruff: don't format code samples in docs\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 3ab6fbccb04348ab2efc90a773e443245075d398\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:45+05:30\nMessage: Add GitHub repository links and badges\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 6321f21273f57aa5d3414"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "# Let's try git_log with a high max_count like 10000\nlog = await git.git_log(repo_path=repo_path, max_count=10000)\ncommits = [line for line in log.split(\"\\n\") if line.startswith(\"Commit: \")]\nprint(\"Total commits found via git_log:\", len(commits))\nprint(\"Last commit line:\", commits[-1] if commits else None)\n"
+          },
+          "output": "Total commits found via git_log: 6\nLast commit line: Commit: cc985785f5f3b9d36247e30dd90b345be30aa111"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "print(log)\n"
+          },
+          "output": "Commit history:\nCommit: 96a4827f89282b2422b61fcf9ec754ae5729e810\nAuthor: roy-shivam164\nDate: 2026-12-04 15:33:54+05:30\nMessage: ruff: don't format code samples in docs\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 3ab6fbccb04348ab2efc90a773e443245075d398\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:45+05:30\nMessage: Add GitHub repository links and badges\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 6321f21273f57aa5d3414330736abf6ac086282a\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:18+05:30\nMessage: Release scripts: add per-user tool paths to PATH\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 227bffccb7faa50e1e70ab7e71611c57e412f6cd\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:17+05:30\nMessage: Docs site (MkDocs Material + Vercel), PyPI release tooling\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: be824d35b3ccf07703442fee169b4ace6c79f5c6\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:16+05:30\nMessage: Normalize line endings\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: cc985785f5f3b9d36247e30dd90b345be30aa111\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:15+05:30\nMessage: codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring\n\nSandboxed run_code/search_tools over any MCP servers, usage tracking + dashboard + benchmarks, OAuth, approvals, hybrid tools, resources/prompts, CI, Docker.\n\n"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git_show"
+          },
+          "output": "```python\nclass git:\n    async def git_show(repo_path: str, revision: str) -> Any:\n        \"\"\"Shows the contents of a commit, or of a file or directory given as <revision>:<path>\"\"\"\n\n    async def git_remote(repo_path: str) -> Any:\n        \"\"\"Lists the repository's remotes with their fetch and push URLs, like `git remote -v`. Credentials embedded in a URL's userinfo, query values or fragment are shown as <redacted>; path segments are shown as configured\n        Args:\n          repo_path: The path to the Git repository.\n        \"\"\"\n\n    async def git_status(repo_path: str) -> Any:\n        \"\"\"Shows the working tree status\"\"\"\n\n    async def git_diff_unstaged(repo_path: str, *, context_lines: int = 3) -> Any:\n        \"\"\"Shows changes in the working directory that are not yet staged\"\"\"\n\n    async def git_diff_staged(repo_path: str, *, context_lines: int = 3) -> Any:\n        \"\"\"Shows changes that are staged for commit\"\"\"\n\n    async def git_diff(repo_path: str, target: str, *, context_lines: int = 3) -> Any:\n        \"\"\"Shows differences between branches or commits, or across a revision range (main..feature, main...feature)\"\"\"\n\n    async def git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None) -> Any:\n        \"\"\"Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a spec"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "show = await git.git_show(repo_path=repo_path, revision=\"cc985785f5f3b9d36247e30dd90b345be30aa111\")\nprint(str(show)[:500])\n"
+          },
+          "output": "commit cc985785f5f3b9d36247e30dd90b345be30aa111\nAuthor: roy-shivam164 <119839247+roy-shivam164@users.noreply.github.com>\nDate:   2026-12-04 15:30:15 +0530\n\n    codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring\n    \n    Sandboxed run_code/search_tools over any MCP servers, usage tracking + dashboard + benchmarks, OAuth, approvals, hybrid tools, resources/prompts, CI, Docker.\n    \n    Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n--- /dev/null\n+++ b/.dockeri"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "sql-top-customers",
+      "mode": "codemode",
+      "answer": "The 5 customers with the highest total value of paid orders placed in 2025 are:\n\n1. **Jonas Jensen** — $20,022.44\n2. **Arjun Conti** — $18,030.45\n3. **Arjun Garcia** — $17,669.63\n4. **Ethan Lindqvist** — $14,178.62\n5. **Zoe Suzuki** — $13,381.58",
+      "turns": 10,
+      "tool_calls": 9,
+      "input_tokens": 25835,
+      "output_tokens": 2229,
+      "seconds": 71.25,
+      "cached_tokens": 0,
+      "total_tokens": 28064,
+      "cost_usd": 0.027735000000000003,
+      "correct": true,
+      "truth": [
+        [
+          "Jonas Jensen",
+          20022.44
+        ],
+        [
+          "Arjun Conti",
+          18030.45
+        ],
+        [
+          "Arjun Garcia",
+          17669.63
+        ],
+        [
+          "Ethan Lindqvist",
+          14178.62
+        ],
+        [
+          "Zoe Suzuki",
+          13381.58
+        ]
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "sqlite"
+          },
+          "output": "```python\nsqlite:\n  read_query(query: str)\n  write_query(query: str)\n  create_table(query: str)\n  list_tables()\n  describe_table(table_name: str)\n  append_insight(insight: str)\n```\nSearch for an exact name (e.g. `sqlite.read_query`) to read a tool's documentation."
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nprint(\"Tables:\", tables)\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'vip_list'}, {'name': 'temp_vip'}, {'name': 'temp_vip_list'}, {'name': 'vip_list_custom'}, {'name': 'my_vip_emails'}, {'name': 'temp_vip_emails_run'}, {'name': 'temp_vip_input'}, {'name': 'temp_vip_run'}, {'name': 'temp_vip_emails'}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "for t in ['customers', 'orders', 'order_items']:\n    desc = await sqlite.describe_table(table_name=t)\n    print(f\"Schema for {t}:\", desc)\n"
+          },
+          "output": "Schema for customers: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for orders: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for order_items: [{'cid': 0, 'name': 'order_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 1, 'name': 'product_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'quantity', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'unit_price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "sample_orders = await sqlite.read_query(query=\"SELECT * FROM orders LIMIT 5\")\nprint(\"Sample orders:\", sample_orders)\n\ndistinct_status = await sqlite.read_query(query=\"SELECT DISTINCT status FROM orders\")\nprint(\"Distinct statuses:\", distinct_status)\n"
+          },
+          "output": "Sample orders: [{'id': 1, 'customer_id': 148, 'status': 'paid', 'created_at': '2024-09-10T18:38'}, {'id': 2, 'customer_id': 346, 'status': 'paid', 'created_at': '2025-07-29T10:29'}, {'id': 3, 'customer_id': 432, 'status': 'paid', 'created_at': '2024-10-24T09:12'}, {'id': 4, 'customer_id': 189, 'status': 'paid', 'created_at': '2025-08-08T22:42'}, {'id': 5, 'customer_id': 61, 'status': 'paid', 'created_at': '2024-02-20T07:59'}]\nDistinct statuses: [{'status': 'paid'}, {'status': 'cancelled'}, {'status': 'pending'}, {'status': 'refunded'}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "query = \"\"\"\nSELECT \n    c.id,\n    c.name,\n    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_value\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN order_items oi ON o.id = oi.order_id\nWHERE o.status = 'paid'\n  AND o.created_at >= '2025-01-01'\n  AND o.created_at < '2026-01-01'\nGROUP BY c.id, c.name\nORDER BY total_value DESC\nLIMIT 10\n\"\"\"\nres = await sqlite.read_query(query=query)\nprint(\"Top customers:\", res)\n"
+          },
+          "output": "Top customers: [{'id': 238, 'name': 'Jonas Jensen', 'total_value': 20022.44}, {'id': 390, 'name': 'Arjun Conti', 'total_value': 18030.45}, {'id': 398, 'name': 'Arjun Garcia', 'total_value': 17669.63}, {'id': 379, 'name': 'Ethan Lindqvist', 'total_value': 14178.62}, {'id': 459, 'name': 'Zoe Suzuki', 'total_value': 13381.58}, {'id': 293, 'name': 'Felix Suzuki', 'total_value': 13263.6}, {'id': 68, 'name': 'Vikram Lopez', 'total_value': 12698.6}, {'id': 267, 'name': 'Layla Novak', 'total_value': 12098.57}, {'id': 185, 'name': 'Rohan Sato', 'total_value': 11492.7}, {'id': 72, 'name': 'Yuki Lopez', 'total_value': 11034.63}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "date_check = await sqlite.read_query(query=\"\"\"\nSELECT \n    MIN(created_at), \n    MAX(created_at), \n    COUNT(*) \nFROM orders \nWHERE created_at LIKE '2025%'\n\"\"\")\nprint(date_check)\n\nnon_std = await sqlite.read_query(query=\"\"\"\nSELECT created_at FROM orders WHERE length(created_at) != 16 LIMIT 10\n\"\"\")\nprint(\"Non standard dates:\", non_std)\n"
+          },
+          "output": "[{'MIN(created_at)': '2025-01-01T00:45', 'MAX(created_at)': '2025-12-30T17:36', 'COUNT(*)': 2082}]\nNon standard dates: []"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "top5 = await sqlite.read_query(query=\"\"\"\nSELECT \n    c.id,\n    c.name,\n    c.email,\n    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_value\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN order_items oi ON o.id = oi.order_id\nWHERE o.status = 'paid'\n  AND o.created_at >= '2025-01-01'\n  AND o.created_at < '2026-01-01'\nGROUP BY c.id, c.name\nORDER BY total_value DESC\nLIMIT 5\n\"\"\")\nprint(top5)\n"
+          },
+          "output": "[{'id': 238, 'name': 'Jonas Jensen', 'email': 'jonas.jensen@example.com', 'total_value': 20022.44}, {'id': 390, 'name': 'Arjun Conti', 'email': 'arjun.conti@example.com', 'total_value': 18030.45}, {'id': 398, 'name': 'Arjun Garcia', 'email': 'arjun.garcia@example.com', 'total_value': 17669.63}, {'id': 379, 'name': 'Ethan Lindqvist', 'email': 'ethan.lindqvist@example.com', 'total_value': 14178.62}, {'id': 459, 'name': 'Zoe Suzuki', 'email': 'zoe.suzuki@example.com', 'total_value': 13381.58}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "exact = await sqlite.read_query(query=\"\"\"\nSELECT \n    c.id,\n    c.name,\n    SUM(oi.quantity * oi.unit_price) AS exact_total\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN order_items oi ON o.id = oi.order_id\nWHERE o.status = 'paid'\n  AND o.created_at >= '2025-01-01'\n  AND o.created_at < '2026-01-01'\nGROUP BY c.id, c.name\nORDER BY exact_total DESC\nLIMIT 5\n\"\"\")\nprint(exact)\n"
+          },
+          "output": "[{'id': 238, 'name': 'Jonas Jensen', 'exact_total': 20022.440000000002}, {'id': 390, 'name': 'Arjun Conti', 'exact_total': 18030.45}, {'id': 398, 'name': 'Arjun Garcia', 'exact_total': 17669.63}, {'id': 379, 'name': 'Ethan Lindqvist', 'exact_total': 14178.62}, {'id': 459, 'name': 'Zoe Suzuki', 'exact_total': 13381.580000000002}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "orders_238 = await sqlite.read_query(query=\"\"\"\nSELECT o.id, o.status, o.created_at, SUM(oi.quantity * oi.unit_price) as order_val\nFROM orders o\nJOIN order_items oi ON o.id = oi.order_id\nWHERE o.customer_id = 238 AND o.status = 'paid' AND o.created_at LIKE '2025%'\nGROUP BY o.id\n\"\"\")\nprint(orders_238)\nprint(\"Sum:\", sum(x['order_val'] for x in orders_238))\n"
+          },
+          "output": "[{'id': 615, 'status': 'paid', 'created_at': '2025-09-13T02:12', 'order_val': 2206.9300000000003}, {'id': 2205, 'status': 'paid', 'created_at': '2025-04-22T00:17', 'order_val': 932.91}, {'id': 2688, 'status': 'paid', 'created_at': '2025-03-31T17:43', 'order_val': 132.97}, {'id': 2739, 'status': 'paid', 'created_at': '2025-03-28T19:14', 'order_val': 4187.92}, {'id': 3140, 'status': 'paid', 'created_at': '2025-02-10T22:47', 'order_val': 3298.93}, {'id': 3308, 'status': 'paid', 'created_at': '2025-04-17T11:48', 'order_val': 4554.92}, {'id': 3673, 'status': 'paid', 'created_at': '2025-05-29T13:26', 'order_val': 2171.93}, {'id': 3828, 'status': 'paid', 'created_at': '2025-11-10T19:12', 'order_val': 2535.93}]\nSum: 20022.44"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "vip-cross-check",
+      "mode": "codemode",
+      "answer": "Based on the shop SQLite database and the emails in `benchmarks/data/vip_emails.txt`:\n\n### 1. Combined Total Value of Paid Orders\nThe combined total value of all paid orders (`status = 'paid'`) for the customers on the VIP list is **$280,453.03** (209 paid orders across 513 order items).\n\n---\n\n### 2. Emails with No Customer Record\nThere are **5** emails from the list that do not have a customer record in the database:\n- `emma.garcia11@example.org`\n- `liam.kowalski69@example.org`\n- `emma.rossi56@example.org`\n- `yuki.sato85@example.org`\n- `dev.haddad29@example.org`",
+      "turns": 10,
+      "tool_calls": 9,
+      "input_tokens": 23154,
+      "output_tokens": 2372,
+      "seconds": 51.24,
+      "cached_tokens": 0,
+      "total_tokens": 25526,
+      "cost_usd": 0.0262605,
+      "correct": true,
+      "truth": {
+        "total": 280453.03,
+        "missing": [
+          "dev.haddad29@example.org",
+          "emma.garcia11@example.org",
+          "emma.rossi56@example.org",
+          "liam.kowalski69@example.org",
+          "yuki.sato85@example.org"
+        ]
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.read_file sqlite.read_query sqlite.list_tables"
+          },
+          "output": "```python\nclass filesystem:\n    async def read_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n\nclass sqlite:\n    async def read_query(query: str) -> Any:\n        \"\"\"Execute a SELECT query on the SQLite database\n        Args:\n          query: SELECT SQL query to execute\n        \"\"\"\n\n    async def list_tables() -> Any:\n        \"\"\"List all tables in the SQLite database\"\"\"\n```"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.read_text_file"
+          },
+          "output": "```python\nclass filesystem:\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "# Read VIP emails\nemails_res = await filesystem.read_text_file(path=\"benchmarks/data/vip_emails.txt\")\nemails_content = emails_res[\"content\"] if isinstance(emails_res, dict) else str(emails_res)\nemails = [e.strip() for e in emails_content.splitlines() if e.strip()]\n\n# Check sqlite tables\ntables = await sqlite.list_tables()\n\nprint(\"Email count:\", len(emails))\nprint(\"Sample emails:\", emails[:5])\nprint(\"Tables:\", tables)\n"
+          },
+          "output": "Email count: 40\nSample emails: ['rohan.novak@example.com', 'vikram.fischer@example.com', 'olivia.khalil@example.com', 'kenji.garcia@example.com', 'sofia.khalil@example.com']\nTables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'vip_list'}, {'name': 'temp_vip'}, {'name': 'temp_vip_list'}, {'name': 'vip_list_custom'}, {'name': 'my_vip_emails'}, {'name': 'temp_vip_emails_run'}, {'name': 'temp_vip_input'}, {'name': 'temp_vip_run'}, {'name': 'temp_vip_emails'}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "schema_customers = await sqlite.read_query(\"PRAGMA table_info(customers)\")\nschema_orders = await sqlite.read_query(\"PRAGMA table_info(orders)\")\nschema_order_items = await sqlite.read_query(\"PRAGMA table_info(order_items)\")\n\nprint(\"Customers:\", schema_customers)\nprint(\"Orders:\", schema_orders)\nprint(\"Order items:\", schema_order_items)\n"
+          },
+          "output": "Customers: Error: Only SELECT queries are allowed for read_query\nOrders: Error: Only SELECT queries are allowed for read_query\nOrder items: Error: Only SELECT queries are allowed for read_query"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables_sql = await sqlite.read_query(\"SELECT name, sql FROM sqlite_master WHERE type='table' AND name IN ('customers', 'orders', 'order_items')\")\nprint(tables_sql)\n"
+          },
+          "output": "[{'name': 'customers', 'sql': 'CREATE TABLE customers (\\n            id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE,\\n            country TEXT NOT NULL, tier TEXT NOT NULL, created_at TEXT NOT NULL)'}, {'name': 'orders', 'sql': 'CREATE TABLE orders (\\n            id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers(id),\\n            status TEXT NOT NULL, created_at TEXT NOT NULL)'}, {'name': 'order_items', 'sql': 'CREATE TABLE order_items (\\n            order_id INTEGER NOT NULL REFERENCES orders(id), product_id INTEGER NOT NULL REFERENCES products(id),\\n            quantity INTEGER NOT NULL, unit_price REAL NOT NULL)'}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "total_customers = await sqlite.read_query(\"SELECT count(*) as c FROM customers\")\nprint(\"Total customers:\", total_customers)\n"
+          },
+          "output": "Total customers: [{'c': 480}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "# Let's inspect the distinct statuses in orders\nstatuses = await sqlite.read_query(\"SELECT DISTINCT status FROM orders\")\nprint(\"Order statuses:\", statuses)\n\n# Let's check which emails have a customer record\n# First, get all customer records for these emails\nplaceholders = ','.join(f\"'{e}'\" for e in emails)\ncust_records = await sqlite.read_query(f\"SELECT id, email FROM customers WHERE email IN ({placeholders})\")\nfound_emails = {c['email'] for c in cust_records}\ncustomer_ids = [c['id'] for c in cust_records]\n\nmissing_emails = [e for e in emails if e not in found_emails]\nprint(\"Emails count:\", len(emails))\nprint(\"Found customer records count:\", len(found_emails))\nprint(\"Missing emails count:\", len(missing_emails))\nprint(\"Missing emails:\", missing_emails)\n\n# Now calculate the combined total value of all paid orders for these customers\n# status 'paid'\nid_placeholders = ','.join(str(cid) for cid in customer_ids)\norder_val_query = f\"\"\"\nSELECT \n    o.id AS order_id,\n    o.customer_id,\n    c.email,\n    SUM(oi.quantity * oi.unit_price) AS order_total\nFROM orders o\nJOIN customers c ON o.customer_id = c.id\nJOIN order_items oi ON o.id = oi.order_id\nWHERE c.id IN ({id_placeholders})\n  AND o.status = 'paid'\nGROUP BY o.id\n\"\"\"\npaid_orders = await sqlite.read_query(order_val_query)\n\ncombined_total = sum(row['order_total'] for row in paid_orders)\nprint(f\"Combined total: {combined_total:.2f}\")\n\n# Also calculate with a single SQL sum query\ndirect_sum = await sqlite.read_query(f\"\"\"\nSELECT \n    SUM(oi.quantity * oi.unit_price) AS total_val,\n    COUNT(DISTINCT o.id) AS paid_order_count,\n    COUNT(oi.order_id) AS item_count\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN order_items oi ON o.id = oi.order_id\nWHERE c.email IN ({placeholders})\n  AND o.status = 'paid'\n\"\"\")\nprint(\"Direct sum query result:\", direct_sum)\n"
+          },
+          "output": "Order statuses: [{'status': 'paid'}, {'status': 'cancelled'}, {'status': 'pending'}, {'status': 'refunded'}]\nEmails count: 40\nFound customer records count: 35\nMissing emails count: 5\nMissing emails: ['emma.garcia11@example.org', 'liam.kowalski69@example.org', 'emma.rossi56@example.org', 'yuki.sato85@example.org', 'dev.haddad29@example.org']\nCombined total: 280453.03\nDirect sum query result: [{'total_val': 280453.03, 'paid_order_count': 209, 'item_count': 513}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "# Check for duplicates or case sensitivity in emails\nprint(\"Raw count:\", len(emails))\nprint(\"Unique lower:\", len(set(e.lower() for e in emails)))\n\n# Check if any missing emails match case-insensitively\nmissing_case_check = await sqlite.read_query(f\"\"\"\nSELECT email FROM customers WHERE LOWER(email) IN ({','.join(f\"'{e.lower()}'\" for e in missing_emails)})\n\"\"\")\nprint(\"Case-insensitive match on missing:\", missing_case_check)\n\n# Check precision of total_val / rounding issues\nraw_val = await sqlite.read_query(f\"\"\"\nSELECT \n    TOTAL(oi.quantity * oi.unit_price) AS total_val,\n    SUM(oi.quantity * oi.unit_price) AS sum_val\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN order_items oi ON o.id = oi.order_id\nWHERE c.email IN ({placeholders})\n  AND o.status = 'paid'\n\"\"\")\nprint(\"Totals:\", raw_val)\n"
+          },
+          "output": "Raw count: 40\nUnique lower: 40\nCase-insensitive match on missing: []\nTotals: [{'total_val': 280453.03, 'sum_val': 280453.03}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "check_status = await sqlite.read_query(\"\"\"\nSELECT DISTINCT status FROM orders\n\"\"\")\nprint(\"All statuses in orders:\", check_status)\n\n# Check if missing emails appear anywhere in orders or customers\nfor m in missing_emails:\n    name_part = m.split('@')[0]\n    cust_like = await sqlite.read_query(f\"SELECT * FROM customers WHERE email LIKE '%{name_part[:8]}%'\")\n    print(f\"Like search for {m}:\", cust_like)\n"
+          },
+          "output": "All statuses in orders: [{'status': 'paid'}, {'status': 'cancelled'}, {'status': 'pending'}, {'status': 'refunded'}]\nLike search for emma.garcia11@example.org: []\nLike search for liam.kowalski69@example.org: []\nLike search for emma.rossi56@example.org: [{'id': 410, 'name': 'Emma Rossi', 'email': 'emma.rossi@example.com', 'country': 'GB', 'tier': 'enterprise', 'created_at': '2024-05-19'}]\nLike search for yuki.sato85@example.org: [{'id': 414, 'name': 'Yuki Sato', 'email': 'yuki.sato@example.com', 'country': 'IN', 'tier': 'pro', 'created_at': '2024-03-22'}]\nLike search for dev.haddad29@example.org: []"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "grep-source",
+      "mode": "codemode",
+      "answer": "- `cli.py`\n- `oauth.py`\n- `sandbox.py`\n- `upstream.py`",
+      "turns": 6,
+      "tool_calls": 5,
+      "input_tokens": 9251,
+      "output_tokens": 776,
+      "seconds": 19.91,
+      "cached_tokens": 0,
+      "total_tokens": 10027,
+      "cost_usd": 0.00984825,
+      "correct": true,
+      "truth": [
+        "cli.py",
+        "oauth.py",
+        "sandbox.py",
+        "upstream.py"
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.search_files filesystem.list_directory"
+          },
+          "output": "```python\nclass filesystem:\n    async def search_files(path: str, pattern: str, *, excludePatterns: list[str] = []) -> {content: str}:\n        \"\"\"Recursively search for files and directories matching a pattern. The patterns should be glob-style patterns that match paths relative to the working directory. Use pattern like '*.ext' to match files in current directory, and '**/*.ext' to match files in all subdirectories. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.\"\"\"\n\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n```"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.read_text_file filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass filesystem:\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(\"Allowed dirs:\", dirs)\n\n# Let's list files in src/codemode_mcp or check allowed dirs first\n"
+          },
+          "output": "Allowed dirs: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "base_dir = \"<repo>/src/codemode_mcp\"\ndir_contents = await filesystem.list_directory(path=base_dir)\n\nfiles = []\nfor line in dir_contents['content'].splitlines():\n    if line.startswith(\"[FILE]\"):\n        fname = line[len(\"[FILE]\"):].strip()\n        if fname.endswith(\".py\"):\n            files.append(fname)\n\nmatching_files = []\nfor fname in files:\n    full_path = f\"{base_dir}/{fname}\"\n    content = await filesystem.read_text_file(path=full_path)\n    if \"contextlib.suppress\" in content['content']:\n        matching_files.append(fname)\n\nprint(\"Matching files:\", matching_files)\n"
+          },
+          "output": "Matching files: ['cli.py', 'oauth.py', 'sandbox.py', 'upstream.py']"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "print(files)\n"
+          },
+          "output": "['__init__.py', '__main__.py', 'agent.py', 'benchmark.py', 'catalog.py', 'cli.py', 'clients.py', 'config.py', 'core.py', 'dashboard.py', 'oauth.py', 'sandbox.py', 'server.py', 'upstream.py', 'usage.py']"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "commit-sizes",
+      "mode": "codemode",
+      "answer": "Here are the 5 most recent commits and the number of files changed by each:\n\n1. **`96a4827`** — *ruff: don't format code samples in docs*\n   - **1** file changed (`pyproject.toml`)\n\n2. **`3ab6fbc`** — *Add GitHub repository links and badges*\n   - **4** files changed (`CONTRIBUTING.md`, `README.md`, `mkdocs.yml`, `pyproject.toml`)\n\n3. **`6321f21`** — *Release scripts: add per-user tool paths to PATH*\n   - **2** files changed (`scripts/deploy-docs.ps1`, `scripts/publish-pypi.ps1`)\n\n4. **`227bffc`** — *Docs site (MkDocs Material + Vercel), PyPI release tooling*\n   - **33** files changed\n\n5. **`be824d3`** — *Normalize line endings*\n   - **1** file changed (`.gitattributes`)\n\n---\n\n### Commit that changed the most files\n- **Short Hash:** `227bffc`\n- **Subject:** `Docs site (MkDocs Material + Vercel), PyPI release tooling`\n- **Files Changed:** 33",
+      "turns": 11,
+      "tool_calls": 10,
+      "input_tokens": 31395,
+      "output_tokens": 3030,
+      "seconds": 47.63,
+      "cached_tokens": 0,
+      "total_tokens": 34425,
+      "cost_usd": 0.03490875,
+      "correct": true,
+      "truth": {
+        "commits": [
+          {
+            "sha": "96a4827f89282b2422b61fcf9ec754ae5729e810",
+            "subject": "ruff: don't format code samples in docs",
+            "files": 1
+          },
+          {
+            "sha": "3ab6fbccb04348ab2efc90a773e443245075d398",
+            "subject": "Add GitHub repository links and badges",
+            "files": 4
+          },
+          {
+            "sha": "6321f21273f57aa5d3414330736abf6ac086282a",
+            "subject": "Release scripts: add per-user tool paths to PATH",
+            "files": 2
+          },
+          {
+            "sha": "227bffccb7faa50e1e70ab7e71611c57e412f6cd",
+            "subject": "Docs site (MkDocs Material + Vercel), PyPI release tooling",
+            "files": 33
+          },
+          {
+            "sha": "be824d35b3ccf07703442fee169b4ace6c79f5c6",
+            "subject": "Normalize line endings",
+            "files": 1
+          }
+        ],
+        "largest": {
+          "sha": "227bffccb7faa50e1e70ab7e71611c57e412f6cd",
+          "subject": "Docs site (MkDocs Material + Vercel), PyPI release tooling",
+          "files": 33
+        }
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_log git.git_show"
+          },
+          "output": "```python\nclass git:\n    async def git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None) -> Any:\n        \"\"\"Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.\n        Args:\n          max_count: Maximum number of commits to show. Must be at least 1.\n          start_timestamp: Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute date…\n          end_timestamp: Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dat…\n        \"\"\"\n\n    async def git_show(repo_path: str, revision: str) -> Any:\n        \"\"\"Shows the contents of a commit, or of a file or directory given as <revision>:<path>\"\"\"\n```"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(\"Allowed dirs:\", dirs)\n"
+          },
+          "output": "Allowed dirs: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = '<repo>'\nlog = await git.git_log(repo_path=repo_path, max_count=5)\nprint(log)\n"
+          },
+          "output": "Commit history:\nCommit: 96a4827f89282b2422b61fcf9ec754ae5729e810\nAuthor: roy-shivam164\nDate: 2026-12-04 15:33:54+05:30\nMessage: ruff: don't format code samples in docs\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 3ab6fbccb04348ab2efc90a773e443245075d398\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:45+05:30\nMessage: Add GitHub repository links and badges\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 6321f21273f57aa5d3414330736abf6ac086282a\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:18+05:30\nMessage: Release scripts: add per-user tool paths to PATH\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 227bffccb7faa50e1e70ab7e71611c57e412f6cd\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:17+05:30\nMessage: Docs site (MkDocs Material + Vercel), PyPI release tooling\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: be824d35b3ccf07703442fee169b4ace6c79f5c6\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:16+05:30\nMessage: Normalize line endings\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "show_res = await git.git_show(repo_path=repo_path, revision='96a4827f89282b2422b61fcf9ec754ae5729e810')\nprint(\"Type:\", type(show_res))\nif isinstance(show_res, str):\n    print(\"Length:\", len(show_res))\n    print(show_res[:500])\nelif isinstance(show_res, dict):\n    print(\"Keys:\", show_res.keys())\n    print(str(show_res)[:500])\nelse:\n    print(str(show_res)[:500])\n"
+          },
+          "output": "Type: <class 'str'>\nLength: 508\ncommit 96a4827f89282b2422b61fcf9ec754ae5729e810\nAuthor: roy-shivam164 <119839247+roy-shivam164@users.noreply.github.com>\nDate:   2026-12-04 15:33:54 +0530\n\n    ruff: don't format code samples in docs\n    \n    Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -67,6 +67,7 @@ docs = [\n [tool.ruff]\n line-length = 120\n target-version = \"py311\"\n+extend-exclude = [\"docs\"]\n \n [tool.ruff.lint]\n select = [\"E\", \"F\", \"W\", \"I\", \"B\", \"UP\", \""
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_diff"
+          },
+          "output": "```python\nclass git:\n    async def git_diff(repo_path: str, target: str, *, context_lines: int = 3) -> Any:\n        \"\"\"Shows differences between branches or commits, or across a revision range (main..feature, main...feature)\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "commits = [\n    (\"96a4827f89282b2422b61fcf9ec754ae5729e810\", \"ruff: don't format code samples in docs\"),\n    (\"3ab6fbccb04348ab2efc90a773e443245075d398\", \"Add GitHub repository links and badges\"),\n    (\"6321f21273f57aa5d3414330736abf6ac086282a\", \"Release scripts: add per-user tool paths to PATH\"),\n    (\"227bffccb7faa50e1e70ab7e71611c57e412f6cd\", \"Docs site (MkDocs Material + Vercel), PyPI release tooling\"),\n    (\"be824d35b3ccf07703442fee169b4ace6c79f5c6\", \"Normalize line endings\")\n]\n\nfor commit_hash, msg in commits:\n    show = await git.git_show(repo_path=repo_path, revision=commit_hash)\n    lines = show.splitlines()\n    diff_lines = [l for l in lines if l.startswith('diff --git')]\n    print(f\"Commit {commit_hash[:7]}: {len(diff_lines)} files from 'diff --git'\")\n    # Also check if there are binary files or others, or if 'diff --git' is missing\n    # Let's see lines matching 'diff '\n    other_diffs = [l for l in lines if l.startswith('diff ')]\n    print(f\"  diff lines: {len(other_diffs)}\")\n    # If no diff --git, check '--- '\n    triple_minus = [l for l in lines if l.startswith('--- ')]\n    print(f\"  --- lines: {len(triple_minus)}\")\n"
+          },
+          "output": "Commit 96a4827: 0 files from 'diff --git'\n  diff lines: 0\n  --- lines: 1\nCommit 3ab6fbc: 0 files from 'diff --git'\n  diff lines: 0\n  --- lines: 4\nCommit 6321f21: 0 files from 'diff --git'\n  diff lines: 0\n  --- lines: 2\nCommit 227bffc: 0 files from 'diff --git'\n  diff lines: 0\n  --- lines: 33\nCommit be824d3: 0 files from 'diff --git'\n  diff lines: 0\n  --- lines: 1"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "show = await git.git_show(repo_path=repo_path, revision='3ab6fbccb04348ab2efc90a773e443245075d398')\nprint(\"Lines of 3ab6fbc:\")\nfor line in show.splitlines():\n    if line.startswith('---') or line.startswith('+++') or not line.startswith((' ', '+', '-', '@')):\n        print(line[:100])\n"
+          },
+          "output": "Lines of 3ab6fbc:\ncommit 3ab6fbccb04348ab2efc90a773e443245075d398\nAuthor: roy-shivam164 <119839247+roy-shivam164@users.noreply.github.com>\nDate:   2026-12-04 15:30:45 +0530\n\n\n--- a/CONTRIBUTING.md\n+++ b/CONTRIBUTING.md\n\n--- a/README.md\n+++ b/README.md\n\n--- a/mkdocs.yml\n+++ b/mkdocs.yml\n\n--- a/pyproject.toml\n+++ b/pyproject.toml"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "diff_res = await git.git_diff(repo_path=repo_path, target='96a4827f89282b2422b61fcf9ec754ae5729e810~1..96a4827f89282b2422b61fcf9ec754ae5729e810')\nprint(\"git_diff output type:\", type(diff_res))\nprint(str(diff_res)[:300])\n"
+          },
+          "output": "git_diff output type: <class 'str'>\nDiff with 96a4827f89282b2422b61fcf9ec754ae5729e810~1..96a4827f89282b2422b61fcf9ec754ae5729e810:\ndiff --git a/pyproject.toml b/pyproject.toml\nindex b36efc4..eb37c1f 100644\n--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -67,6 +67,7 @@ docs = [\n [tool.ruff]\n line-length = 120\n target-version = \"py311\"\n+e"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "commits = [\n    (\"96a4827f89282b2422b61fcf9ec754ae5729e810\", \"ruff: don't format code samples in docs\"),\n    (\"3ab6fbccb04348ab2efc90a773e443245075d398\", \"Add GitHub repository links and badges\"),\n    (\"6321f21273f57aa5d3414330736abf6ac086282a\", \"Release scripts: add per-user tool paths to PATH\"),\n    (\"227bffccb7faa50e1e70ab7e71611c57e412f6cd\", \"Docs site (MkDocs Material + Vercel), PyPI release tooling\"),\n    (\"be824d35b3ccf07703442fee169b4ace6c79f5c6\", \"Normalize line endings\")\n]\n\nresults = []\nfor commit_hash, msg in commits:\n    diff_text = await git.git_diff(repo_path=repo_path, target=f\"{commit_hash}~1..{commit_hash}\")\n    files = [line.split()[2][2:] for line in diff_text.splitlines() if line.startswith(\"diff --git \")]\n    results.append({\n        \"hash\": commit_hash,\n        \"short_hash\": commit_hash[:7],\n        \"subject\": msg,\n        \"file_count\": len(files),\n        \"files\": files\n    })\n\nimport json\nprint(json.dumps(results, indent=2))\n"
+          },
+          "output": "[\n  {\n    \"hash\": \"96a4827f89282b2422b61fcf9ec754ae5729e810\",\n    \"short_hash\": \"96a4827\",\n    \"subject\": \"ruff: don't format code samples in docs\",\n    \"file_count\": 1,\n    \"files\": [\n      \"pyproject.toml\"\n    ]\n  },\n  {\n    \"hash\": \"3ab6fbccb04348ab2efc90a773e443245075d398\",\n    \"short_hash\": \"3ab6fbc\",\n    \"subject\": \"Add GitHub repository links and badges\",\n    \"file_count\": 4,\n    \"files\": [\n      \"CONTRIBUTING.md\",\n      \"README.md\",\n      \"mkdocs.yml\",\n      \"pyproject.toml\"\n    ]\n  },\n  {\n    \"hash\": \"6321f21273f57aa5d3414330736abf6ac086282a\",\n    \"short_hash\": \"6321f21\",\n    \"subject\": \"Release scripts: add per-user tool paths to PATH\",\n    \"file_count\": 2,\n    \"files\": [\n      \"scripts/deploy-docs.ps1\",\n      \"scripts/publish-pypi.ps1\"\n    ]\n  },\n  {\n    \"hash\": \"227bffccb7faa50e1e70ab7e71611c57e412f6cd\",\n    \"short_hash\": \"227bffc\",\n    \"subject\": \"Docs site (MkDocs Material + Vercel), PyPI release tooling\",\n    \"file_count\": 33,\n    \"files\": [\n      \".github/workflows/ci.yml\",\n      \".gitignore\",\n      \".vercelignore\",\n      \"CONTRIBUTING.md\",\n      \"README.md\",\n      \"docs/assets/dashboard.png\",\n      \"docs/changelog.md\",\n      \"docs/clients.md\",\n      \"docs/contributing.md\",\n      \"docs/faq.md\",\n      \"docs/getting-started.md\",\n      \"docs/guides/advanced.md\",\n      \"docs/guides/approvals.md\",\n      \"docs/guides/configuration.md\",\n      \"docs/guides/deployment.md\",\n      \"docs/guides/library.md\",\n      \"docs/guides/mcp-clients.md\",\n      \"docs/guides/oauth.md\","
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "time-lookup",
+      "mode": "codemode",
+      "answer": "03:20",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3692,
+      "output_tokens": 286,
+      "seconds": 17.29,
+      "cached_tokens": 0,
+      "total_tokens": 3978,
+      "cost_usd": 0.0038415000000000003,
+      "correct": true,
+      "truth": "03:20",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "time.get_current_time time.convert_time"
+          },
+          "output": "```python\nclass time:\n    async def get_current_time(*, timezone: str = 'Asia/Kolkata') -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}:\n        \"\"\"Get current time in a specific timezone\n        Args:\n          timezone: IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n\n    async def convert_time(time: str, *, source_timezone: str = 'Asia/Kolkata', target_timezone: str = 'Asia/Kolkata') -> {source: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, target: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, time_difference: str, later_occurrence?: dict | None}:\n        \"\"\"Convert time between timezones\n        Args:\n          time: Time to convert in 24-hour format (HH:MM)\n          source_timezone: Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n          target_timezone: Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await time.get_current_time(timezone='Asia/Tokyo')\nres\n"
+          },
+          "output": "{\"timezone\": \"Asia/Tokyo\", \"datetime\": \"2026-12-05T03:20:37+09:00\", \"day_of_week\": \"Saturday\", \"is_dst\": false}"
+        }
+      ],
+      "rep": 3
+    },
+    {
+      "scenario": "git-history",
+      "mode": "codemode",
+      "answer": "On the current branch (`main`), there are **6 commits** in total.\n\nThe subject line of the very first (oldest) commit (`cc985785f5f3b9d36247e30dd90b345be30aa111`) is:\n\n> **`codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring`**",
+      "turns": 10,
+      "tool_calls": 9,
+      "input_tokens": 30766,
+      "output_tokens": 1317,
+      "seconds": 41.5,
+      "cached_tokens": 0,
+      "total_tokens": 32083,
+      "cost_usd": 0.028013250000000003,
+      "correct": true,
+      "truth": {
+        "commits": 6,
+        "oldest_subject": "codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring"
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_log git.git_branch"
+          },
+          "output": "```python\nclass git:\n    async def git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None) -> Any:\n        \"\"\"Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.\n        Args:\n          max_count: Maximum number of commits to show. Must be at least 1.\n          start_timestamp: Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute date…\n          end_timestamp: Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dat…\n        \"\"\"\n\n    async def git_branch(repo_path: str, branch_type: str, *, contains: str | None = None, not_contains: str | None = None) -> Any:\n        \"\"\"List Git branches\n        Args:\n          repo_path: The path to the Git repository.\n          branch_type: Whether to list local branches ('local'), remote branches ('remote') or all branches('all').\n          contains: The commit sha that branch should contain. Do not pass anything to this param if no commit sha is specified\n          "
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_status filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass git:\n    async def git_status(repo_path: str) -> Any:\n        \"\"\"Shows the working tree status\"\"\"\n\nclass filesystem:\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(\"Allowed dirs:\", dirs)\n"
+          },
+          "output": "Allowed dirs: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nstatus = await git.git_status(repo_path=repo_path)\nprint(\"Status:\", status)\n\nlog_sample = await git.git_log(repo_path=repo_path, max_count=5)\nprint(\"Log sample type:\", type(log_sample))\nprint(\"Log sample:\", log_sample)\n"
+          },
+          "output": "Status: Repository status:\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   .gitignore\n\tmodified:   CHANGELOG.md\n\tmodified:   README.md\n\tmodified:   docs/getting-started.md\n\tmodified:   docs/guides/advanced.md\n\tmodified:   docs/guides/configuration.md\n\tmodified:   docs/guides/library.md\n\tmodified:   docs/how-it-works.md\n\tmodified:   docs/index.md\n\tmodified:   docs/monitoring.md\n\tmodified:   mkdocs.yml\n\tmodified:   src/codemode_mcp/agent.py\n\tmodified:   src/codemode_mcp/benchmark.py\n\tmodified:   src/codemode_mcp/catalog.py\n\tmodified:   src/codemode_mcp/config.py\n\tmodified:   src/codemode_mcp/core.py\n\tmodified:   src/codemode_mcp/dashboard.py\n\tmodified:   src/codemode_mcp/upstream.py\n\tmodified:   src/codemode_mcp/usage.py\n\tmodified:   tests/test_agent.py\n\tmodified:   tests/test_codemode.py\n\tmodified:   tests/test_features.py\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tbenchmarks/\n\tdocs/benchmarks.md\n\tdocs/start/\n\tdocs/stylesheets/\n\toverrides/\n\nno changes added to commit (use \"git add\" and/or \"git commit -a\")\nLog sample type: <class 'str'>\nLog sample: Commit history:\nCommit: 96a4827f89282b2422b61fcf9ec754ae5729e810\nAuthor: roy-shivam164\nDate: 2026-12-04 15:33:54+05:30\nMessage: ruff: don't format code samples in docs\n\nCo-authored-by: Copilot App <2235562"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nlog_all = await git.git_log(repo_path=repo_path, max_count=100000)\nimport re\n\ncommits = re.findall(r\"Commit: ([0-9a-f]{40})\", log_all)\nprint(f\"Total commits found: {len(commits)}\")\nif commits:\n    print(f\"Latest commit: {commits[0]}\")\n    print(f\"Oldest commit: {commits[-1]}\")\n    # Let's inspect the last commit details\n    last_idx = log_all.rfind(\"Commit: \" + commits[-1])\n    print(\"Oldest commit chunk:\\n\", log_all[last_idx:])\n"
+          },
+          "output": "Total commits found: 6\nLatest commit: 96a4827f89282b2422b61fcf9ec754ae5729e810\nOldest commit: cc985785f5f3b9d36247e30dd90b345be30aa111\nOldest commit chunk:\n Commit: cc985785f5f3b9d36247e30dd90b345be30aa111\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:15+05:30\nMessage: codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring\n\nSandboxed run_code/search_tools over any MCP servers, usage tracking + dashboard + benchmarks, OAuth, approvals, hybrid tools, resources/prompts, CI, Docker.\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "print(log_all)\n"
+          },
+          "output": "Commit history:\nCommit: 96a4827f89282b2422b61fcf9ec754ae5729e810\nAuthor: roy-shivam164\nDate: 2026-12-04 15:33:54+05:30\nMessage: ruff: don't format code samples in docs\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 3ab6fbccb04348ab2efc90a773e443245075d398\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:45+05:30\nMessage: Add GitHub repository links and badges\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 6321f21273f57aa5d3414330736abf6ac086282a\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:18+05:30\nMessage: Release scripts: add per-user tool paths to PATH\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 227bffccb7faa50e1e70ab7e71611c57e412f6cd\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:17+05:30\nMessage: Docs site (MkDocs Material + Vercel), PyPI release tooling\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: be824d35b3ccf07703442fee169b4ace6c79f5c6\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:16+05:30\nMessage: Normalize line endings\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: cc985785f5f3b9d36247e30dd90b345be30aa111\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:15+05:30\nMessage: codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring\n\nSandboxed run_code/search_tools over any MCP servers, usage tracking + dashboard + benchmarks, OAuth, approvals, hybrid tools, resources/prompts, CI, Docker.\n\n"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_show"
+          },
+          "output": "```python\nclass git:\n    async def git_show(repo_path: str, revision: str) -> Any:\n        \"\"\"Shows the contents of a commit, or of a file or directory given as <revision>:<path>\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nshow = await git.git_show(repo_path=repo_path, revision=\"cc985785f5f3b9d36247e30dd90b345be30aa111\")\nprint(show[:500])\n"
+          },
+          "output": "commit cc985785f5f3b9d36247e30dd90b345be30aa111\nAuthor: roy-shivam164 <119839247+roy-shivam164@users.noreply.github.com>\nDate:   2026-12-04 15:30:15 +0530\n\n    codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring\n    \n    Sandboxed run_code/search_tools over any MCP servers, usage tracking + dashboard + benchmarks, OAuth, approvals, hybrid tools, resources/prompts, CI, Docker.\n    \n    Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n--- /dev/null\n+++ b/.dockeri"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "branches = await git.git_branch(repo_path=repo_path, branch_type=\"all\")\nprint(\"Branches:\", branches)\n"
+          },
+          "output": "Branches: * main\n  remotes/origin/HEAD -> origin/main\n  remotes/origin/main"
+        }
+      ],
+      "rep": 3
+    },
+    {
+      "scenario": "sql-top-customers",
+      "mode": "codemode",
+      "answer": "The top 5 customers with the highest total value of paid orders placed in 2025 are:\n\n1. **Jonas Jensen** — $20,022.44\n2. **Arjun Conti** — $18,030.45\n3. **Arjun Garcia** — $17,669.63\n4. **Ethan Lindqvist** — $14,178.62\n5. **Zoe Suzuki** — $13,381.58",
+      "turns": 8,
+      "tool_calls": 7,
+      "input_tokens": 21098,
+      "output_tokens": 2466,
+      "seconds": 97.43,
+      "cached_tokens": 0,
+      "total_tokens": 23564,
+      "cost_usd": 0.025071000000000003,
+      "correct": true,
+      "truth": [
+        [
+          "Jonas Jensen",
+          20022.44
+        ],
+        [
+          "Arjun Conti",
+          18030.45
+        ],
+        [
+          "Arjun Garcia",
+          17669.63
+        ],
+        [
+          "Ethan Lindqvist",
+          14178.62
+        ],
+        [
+          "Zoe Suzuki",
+          13381.58
+        ]
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "sqlite"
+          },
+          "output": "```python\nsqlite:\n  read_query(query: str)\n  write_query(query: str)\n  create_table(query: str)\n  list_tables()\n  describe_table(table_name: str)\n  append_insight(insight: str)\n```\nSearch for an exact name (e.g. `sqlite.read_query`) to read a tool's documentation."
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nprint(\"Tables:\", tables)\n\n# Let's describe relevant tables\nschemas = {}\nfor table in tables:\n    name = table.get('name') if isinstance(table, dict) else table\n    # let's see what list_tables returns\nprint(\"Type of tables:\", type(tables))\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'vip_list'}, {'name': 'temp_vip'}, {'name': 'temp_vip_list'}, {'name': 'vip_list_custom'}, {'name': 'my_vip_emails'}, {'name': 'temp_vip_emails_run'}, {'name': 'temp_vip_input'}, {'name': 'temp_vip_run'}, {'name': 'temp_vip_emails'}]\nType of tables: <class 'list'>"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "for t in ['customers', 'orders', 'order_items']:\n    desc = await sqlite.describe_table(table_name=t)\n    print(f\"Table {t}:\", desc)\n"
+          },
+          "output": "Table customers: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nTable orders: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nTable order_items: [{'cid': 0, 'name': 'order_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 1, 'name': 'product_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'quantity', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'unit_price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await sqlite.read_query(query=\"SELECT * FROM orders LIMIT 10\")\nprint(\"Orders sample:\", res)\n\n# Check distinct status values\nstatuses = await sqlite.read_query(query=\"SELECT DISTINCT status FROM orders\")\nprint(\"Statuses:\", statuses)\n\n# Check date format / range\ndates = await sqlite.read_query(query=\"SELECT MIN(created_at), MAX(created_at) FROM orders\")\nprint(\"Date range:\", dates)\n"
+          },
+          "output": "Orders sample: [{'id': 1, 'customer_id': 148, 'status': 'paid', 'created_at': '2024-09-10T18:38'}, {'id': 2, 'customer_id': 346, 'status': 'paid', 'created_at': '2025-07-29T10:29'}, {'id': 3, 'customer_id': 432, 'status': 'paid', 'created_at': '2024-10-24T09:12'}, {'id': 4, 'customer_id': 189, 'status': 'paid', 'created_at': '2025-08-08T22:42'}, {'id': 5, 'customer_id': 61, 'status': 'paid', 'created_at': '2024-02-20T07:59'}, {'id': 6, 'customer_id': 447, 'status': 'paid', 'created_at': '2025-01-04T19:18'}, {'id': 7, 'customer_id': 237, 'status': 'cancelled', 'created_at': '2024-06-22T03:27'}, {'id': 8, 'customer_id': 223, 'status': 'paid', 'created_at': '2025-07-13T09:49'}, {'id': 9, 'customer_id': 396, 'status': 'paid', 'created_at': '2024-01-16T21:10'}, {'id': 10, 'customer_id': 438, 'status': 'paid', 'created_at': '2024-05-12T21:29'}]\nStatuses: [{'status': 'paid'}, {'status': 'cancelled'}, {'status': 'pending'}, {'status': 'refunded'}]\nDate range: [{'MIN(created_at)': '2024-01-01T00:37', 'MAX(created_at)': '2025-12-30T17:36'}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "query = \"\"\"\nSELECT \n    c.id,\n    c.name,\n    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_value\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN order_items oi ON o.id = oi.order_id\nWHERE o.status = 'paid'\n  AND o.created_at LIKE '2025%'\nGROUP BY c.id, c.name\nORDER BY total_value DESC\nLIMIT 10;\n\"\"\"\n\ntop_customers = await sqlite.read_query(query=query)\nprint(\"Top customers:\")\nfor row in top_customers:\n    print(row)\n"
+          },
+          "output": "Top customers:\n{'id': 238, 'name': 'Jonas Jensen', 'total_value': 20022.44}\n{'id': 390, 'name': 'Arjun Conti', 'total_value': 18030.45}\n{'id': 398, 'name': 'Arjun Garcia', 'total_value': 17669.63}\n{'id': 379, 'name': 'Ethan Lindqvist', 'total_value': 14178.62}\n{'id': 459, 'name': 'Zoe Suzuki', 'total_value': 13381.58}\n{'id': 293, 'name': 'Felix Suzuki', 'total_value': 13263.6}\n{'id': 68, 'name': 'Vikram Lopez', 'total_value': 12698.6}\n{'id': 267, 'name': 'Layla Novak', 'total_value': 12098.57}\n{'id': 185, 'name': 'Rohan Sato', 'total_value': 11492.7}\n{'id': 72, 'name': 'Yuki Lopez', 'total_value': 11034.63}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "# Check customer names uniqueness among top customers or overall\nname_counts = await sqlite.read_query(query=\"\"\"\nSELECT name, COUNT(*) as cnt \nFROM customers \nGROUP BY name \nHAVING cnt > 1\n\"\"\")\nprint(\"Duplicate names:\", name_counts)\n\n# Check date filtering variations\nq_like = await sqlite.read_query(query=\"\"\"\nSELECT COUNT(*) as count FROM orders WHERE created_at LIKE '2025%'\n\"\"\")\nq_strftime = await sqlite.read_query(query=\"\"\"\nSELECT COUNT(*) as count FROM orders WHERE strftime('%Y', created_at) = '2025'\n\"\"\")\nq_range = await sqlite.read_query(query=\"\"\"\nSELECT COUNT(*) as count FROM orders WHERE created_at >= '2025-01-01' AND created_at < '2026-01-01'\n\"\"\")\nprint(f\"Counts: LIKE={q_like}, strftime={q_strftime}, range={q_range}\")\n\n# Check exact sums without ROUND\nexact_sums = await sqlite.read_query(query=\"\"\"\nSELECT \n    c.id,\n    c.name,\n    SUM(oi.quantity * oi.unit_price) AS total_value_raw,\n    ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_value_rounded\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN order_items oi ON o.id = oi.order_id\nWHERE o.status = 'paid'\n  AND o.created_at >= '2025-01-01' AND o.created_at < '2026-01-01'\nGROUP BY c.id, c.name\nORDER BY total_value_raw DESC\nLIMIT 5;\n\"\"\")\nprint(\"Exact top 5:\")\nfor r in exact_sums:\n    print(r)\n"
+          },
+          "output": "Duplicate names: []\nCounts: LIKE=[{'count': 2082}], strftime=[{'count': 2082}], range=[{'count': 2082}]\nExact top 5:\n{'id': 238, 'name': 'Jonas Jensen', 'total_value_raw': 20022.440000000002, 'total_value_rounded': 20022.44}\n{'id': 390, 'name': 'Arjun Conti', 'total_value_raw': 18030.45, 'total_value_rounded': 18030.45}\n{'id': 398, 'name': 'Arjun Garcia', 'total_value_raw': 17669.63, 'total_value_rounded': 17669.63}\n{'id': 379, 'name': 'Ethan Lindqvist', 'total_value_raw': 14178.62, 'total_value_rounded': 14178.62}\n{'id': 459, 'name': 'Zoe Suzuki', 'total_value_raw': 13381.580000000002, 'total_value_rounded': 13381.58}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "for r in exact_sums:\n    cid = r['id']\n    orders_info = await sqlite.read_query(query=f\"\"\"\n        SELECT o.id, o.status, o.created_at, SUM(oi.quantity * oi.unit_price) as order_total\n        FROM orders o\n        JOIN order_items oi ON o.id = oi.order_id\n        WHERE o.customer_id = {cid} AND o.status = 'paid' AND o.created_at LIKE '2025%'\n        GROUP BY o.id\n    \"\"\")\n    print(f\"Customer {r['name']} (ID {cid}): {len(orders_info)} orders, sum = {sum(x['order_total'] for x in orders_info):.2f}\")\n"
+          },
+          "output": "Customer Jonas Jensen (ID 238): 8 orders, sum = 20022.44\nCustomer Arjun Conti (ID 390): 8 orders, sum = 18030.45\nCustomer Arjun Garcia (ID 398): 8 orders, sum = 17669.63\nCustomer Ethan Lindqvist (ID 379): 5 orders, sum = 14178.62\nCustomer Zoe Suzuki (ID 459): 9 orders, sum = 13381.58"
+        }
+      ],
+      "rep": 3
+    },
+    {
+      "scenario": "vip-cross-check",
+      "mode": "codemode",
+      "answer": "Based on the analysis of `benchmarks/data/vip_emails.txt` and the shop SQLite database:\n\n### 1. Combined Total Value of Paid Orders\nThe combined total value of all paid orders (`status = 'paid'`) for the customers found on that list is **$280,453.03** (across 209 paid orders).\n\n---\n\n### 2. Emails with No Customer Record\nOut of the 40 emails in the VIP list, the following **5 emails** have no customer record in the database:\n1. `emma.garcia11@example.org`\n2. `liam.kowalski69@example.org`\n3. `emma.rossi56@example.org`\n4. `yuki.sato85@example.org`\n5. `dev.haddad29@example.org`",
+      "turns": 13,
+      "tool_calls": 12,
+      "input_tokens": 37438,
+      "output_tokens": 2258,
+      "seconds": 129.86,
+      "cached_tokens": 0,
+      "total_tokens": 39696,
+      "cost_usd": 0.036546,
+      "correct": true,
+      "truth": {
+        "total": 280453.03,
+        "missing": [
+          "dev.haddad29@example.org",
+          "emma.garcia11@example.org",
+          "emma.rossi56@example.org",
+          "liam.kowalski69@example.org",
+          "yuki.sato85@example.org"
+        ]
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.read_file sqlite.read_query sqlite.list_tables sqlite.describe_table"
+          },
+          "output": "```python\nclass filesystem:\n    async def read_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n\nclass sqlite:\n    async def read_query(query: str) -> Any:\n        \"\"\"Execute a SELECT query on the SQLite database\n        Args:\n          query: SELECT SQL query to execute\n        \"\"\"\n\n    async def list_tables() -> Any:\n        \"\"\"List all tables in the SQLite database\"\"\"\n\n    async def describe_table(table_name: str) -> Any:\n        \"\"\"Get the schema information for a specific table\n        Args:\n          table_name: Name of the table to describe\n        \"\"\"\n```"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.read_text_file"
+          },
+          "output": "```python\nclass filesystem:\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nemails_file = await filesystem.read_text_file(path=\"benchmarks/data/vip_emails.txt\")\nprint(\"Tables:\", tables)\nprint(\"Emails sample/len:\", len(emails_file.get(\"content\", \"\").splitlines()))\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'vip_list'}, {'name': 'temp_vip'}, {'name': 'temp_vip_list'}, {'name': 'vip_list_custom'}, {'name': 'my_vip_emails'}, {'name': 'temp_vip_emails_run'}, {'name': 'temp_vip_input'}, {'name': 'temp_vip_run'}, {'name': 'temp_vip_emails'}]\nEmails sample/len: 40"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "schema_c = await sqlite.describe_table(\"customers\")\nschema_o = await sqlite.describe_table(\"orders\")\nschema_oi = await sqlite.describe_table(\"order_items\")\n\nprint(\"customers:\", schema_c)\nprint(\"orders:\", schema_o)\nprint(\"order_items:\", schema_oi)\n"
+          },
+          "output": "customers: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\norders: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\norder_items: [{'cid': 0, 'name': 'order_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 1, 'name': 'product_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'quantity', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'unit_price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "raw_emails = emails_file[\"content\"].splitlines()\nemails = [line.strip() for line in raw_emails if line.strip()]\n\nprint(f\"Total lines: {len(raw_emails)}, non-empty: {len(emails)}, unique: {len(set(emails))}\")\n\n# Check customer records for these emails\ncustomers = await sqlite.read_query(\"SELECT id, email FROM customers\")\ncust_map = {row[\"email\"].lower(): row[\"id\"] for row in customers}\n\n# Find emails with no customer record\nno_record = [e for e in emails if e.lower() not in cust_map]\nprint(\"Emails with no customer record:\", no_record)\n\n# Also let's check exact matching vs case sensitivity\ncust_map_exact = {row[\"email\"]: row[\"id\"] for row in customers}\nno_record_exact = [e for e in emails if e not in cust_map_exact]\nprint(\"Emails with no customer record (exact match):\", no_record_exact)\n\nmatched_ids = [cust_map_exact[e] for e in emails if e in cust_map_exact]\nprint(f\"Matched customer IDs count: {len(matched_ids)}\")\n"
+          },
+          "output": "Total lines: 40, non-empty: 40, unique: 40\nEmails with no customer record: ['emma.garcia11@example.org', 'liam.kowalski69@example.org', 'emma.rossi56@example.org', 'yuki.sato85@example.org', 'dev.haddad29@example.org']\nEmails with no customer record (exact match): ['emma.garcia11@example.org', 'liam.kowalski69@example.org', 'emma.rossi56@example.org', 'yuki.sato85@example.org', 'dev.haddad29@example.org']\nMatched customer IDs count: 35"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "statuses = await sqlite.read_query(\"SELECT DISTINCT status FROM orders\")\nprint(\"Statuses:\", statuses)\n"
+          },
+          "output": "Statuses: [{'status': 'paid'}, {'status': 'cancelled'}, {'status': 'pending'}, {'status': 'refunded'}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "# Let's run a query for the matched customer IDs\nid_list_str = \",\".join(str(i) for i in matched_ids)\n\nquery = f\"\"\"\nSELECT \n    SUM(oi.quantity * oi.unit_price) as total_value,\n    COUNT(DISTINCT o.id) as paid_orders_count,\n    COUNT(oi.order_id) as item_rows_count\nFROM orders o\nJOIN order_items oi ON o.id = oi.order_id\nWHERE o.status = 'paid'\n  AND o.customer_id IN ({id_list_str})\n\"\"\"\nres = await sqlite.read_query(query)\nprint(\"Aggregated result:\", res)\n"
+          },
+          "output": "Aggregated result: [{'total_value': 280453.03, 'paid_orders_count': 209, 'item_rows_count': 513}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dup_emails = await sqlite.read_query(\"SELECT email, COUNT(*) as cnt FROM customers GROUP BY email HAVING cnt > 1\")\nprint(\"Duplicate emails in customers:\", dup_emails)\n"
+          },
+          "output": "Duplicate emails in customers: []"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "# Check details of order items\nitems = await sqlite.read_query(f\"\"\"\nSELECT oi.quantity, oi.unit_price, (oi.quantity * oi.unit_price) as row_val\nFROM orders o\nJOIN order_items oi ON o.id = oi.order_id\nWHERE o.status = 'paid'\n  AND o.customer_id IN ({id_list_str})\n\"\"\")\n\nfrom decimal import Decimal\n\ntotal_dec = sum(Decimal(str(r[\"quantity\"])) * Decimal(str(r[\"unit_price\"])) for r in items)\nprint(\"Decimal exact sum:\", total_dec)\n"
+          },
+          "output": "Decimal exact sum: 280453.03"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "orders_without_items = await sqlite.read_query(f\"\"\"\nSELECT o.id \nFROM orders o \nLEFT JOIN order_items oi ON o.id = oi.order_id \nWHERE o.status = 'paid' AND o.customer_id IN ({id_list_str}) AND oi.order_id IS NULL\n\"\"\")\nprint(\"Orders without items:\", orders_without_items)\n"
+          },
+          "output": "Orders without items: []"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "for email in no_record:\n    # check if any customer email contains parts of it\n    local_part = email.split('@')[0]\n    name_part = local_part.split('.')[0]\n    res = await sqlite.read_query(f\"SELECT id, name, email FROM customers WHERE email LIKE '%{local_part}%'\")\n    print(f\"Check {email}: {res}\")\n"
+          },
+          "output": "Check emma.garcia11@example.org: []\nCheck liam.kowalski69@example.org: []\nCheck emma.rossi56@example.org: []\nCheck yuki.sato85@example.org: []\nCheck dev.haddad29@example.org: []"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "for idx, email in enumerate(emails, 1):\n    status = \"EXISTS\" if email in cust_map_exact else \"MISSING\"\n    if status == \"MISSING\":\n        print(f\"{idx}: {email} -> {status}\")\n"
+          },
+          "output": "8: emma.garcia11@example.org -> MISSING\n14: liam.kowalski69@example.org -> MISSING\n17: emma.rossi56@example.org -> MISSING\n21: yuki.sato85@example.org -> MISSING\n26: dev.haddad29@example.org -> MISSING"
+        }
+      ],
+      "rep": 3
+    },
+    {
+      "scenario": "grep-source",
+      "mode": "codemode",
+      "answer": "The Python files directly inside `src/codemode_mcp` that contain the text `contextlib.suppress` are:\n\n- cli.py\n- oauth.py\n- sandbox.py\n- upstream.py",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 8534,
+      "output_tokens": 931,
+      "seconds": 43.68,
+      "cached_tokens": 0,
+      "total_tokens": 9465,
+      "cost_usd": 0.00989175,
+      "correct": true,
+      "truth": [
+        "cli.py",
+        "oauth.py",
+        "sandbox.py",
+        "upstream.py"
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory filesystem.search_files filesystem.read_multiple_files"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n\n    async def search_files(path: str, pattern: str, *, excludePatterns: list[str] = []) -> {content: str}:\n        \"\"\"Recursively search for files and directories matching a pattern. The patterns should be glob-style patterns that match paths relative to the working directory. Use pattern like '*.ext' to match files in current directory, and '**/*.ext' to match files in all subdirectories. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.\"\"\"\n\n    async def read_multiple_files(paths: list[str]) -> {content: str}:\n        \"\"\"Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories.\n        Args:\n          paths: Array of file paths to read. Each path must be a string pointing to a valid file within allowed directo"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "allowed = await filesystem.list_allowed_directories()\nprint(\"Allowed:\", allowed)\n\n# List files in src/codemode_mcp\nlisting = await filesystem.list_directory(path=\"src/codemode_mcp\")\nprint(\"Listing:\", listing)\n"
+          },
+          "output": "Allowed: {'content': 'Allowed directories:\\n<repo>'}\nListing: {'content': '[FILE] __init__.py\\n[FILE] __main__.py\\n[DIR] __pycache__\\n[FILE] agent.py\\n[FILE] benchmark.py\\n[FILE] catalog.py\\n[FILE] cli.py\\n[FILE] clients.py\\n[FILE] config.py\\n[FILE] core.py\\n[FILE] dashboard.py\\n[FILE] oauth.py\\n[FILE] py.typed\\n[FILE] sandbox.py\\n[FILE] sandbox_runner.ts\\n[FILE] server.py\\n[FILE] upstream.py\\n[FILE] usage.py'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import re\n\n# Get python files\nlines = listing['content'].split('\\n')\npy_files = [line.replace('[FILE] ', '').strip() for line in lines if line.startswith('[FILE]') and line.endswith('.py')]\nprint(\"Python files:\", py_files)\n\n# Read all python files\npaths = [f\"src/codemode_mcp/{f}\" for f in py_files]\n# Or read them individually or via read_multiple_files\nmatching_files = []\nfor f, path in zip(py_files, paths):\n    try:\n        content_res = await filesystem.read_file(path=path)\n        content = content_res.get('content', '') if isinstance(content_res, dict) else str(content_res)\n        if 'contextlib.suppress' in content:\n            matching_files.append(f)\n    except Exception as e:\n        print(f\"Error reading {path}: {e}\")\n\nprint(\"Matching files:\", matching_files)\n"
+          },
+          "output": "Python files: ['__init__.py', '__main__.py', 'agent.py', 'benchmark.py', 'catalog.py', 'cli.py', 'clients.py', 'config.py', 'core.py', 'dashboard.py', 'oauth.py', 'sandbox.py', 'server.py', 'upstream.py', 'usage.py']\nMatching files: ['cli.py', 'oauth.py', 'sandbox.py', 'upstream.py']"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "for f in matching_files:\n    content_res = await filesystem.read_file(path=f\"src/codemode_mcp/{f}\")\n    content = content_res.get('content', '')\n    for i, line in enumerate(content.splitlines(), 1):\n        if 'contextlib.suppress' in line:\n            print(f\"{f}:{i}: {line}\")\n"
+          },
+          "output": "cli.py:38:         with contextlib.suppress(Exception):\ncli.py:119:                 with contextlib.suppress(Exception):\noauth.py:62:         with contextlib.suppress(OSError):\noauth.py:85:         with contextlib.suppress(FileNotFoundError):\noauth.py:156:             with contextlib.suppress(Exception):\noauth.py:195:             with contextlib.suppress(Exception):\nsandbox.py:191:                 with contextlib.suppress(Exception):\nsandbox.py:218:         with contextlib.suppress(Exception):\nsandbox.py:299:             with contextlib.suppress(ProcessLookupError):\nsandbox.py:301:             with contextlib.suppress(Exception):\nsandbox.py:306:             with contextlib.suppress(BaseException):\nsandbox.py:313:             with contextlib.suppress(Exception):\nupstream.py:133:             with contextlib.suppress(BaseException):\nupstream.py:280:             with contextlib.suppress(Exception):\nupstream.py:325:             with contextlib.suppress(BaseException):"
+        }
+      ],
+      "rep": 3
+    },
+    {
+      "scenario": "commit-sizes",
+      "mode": "codemode",
+      "answer": "Here are the 5 most recent commits in the repository and the number of files changed by each:\n\n1. **`96a4827`** — *ruff: don't format code samples in docs*  \n   **Files changed:** 1 (`pyproject.toml`)\n\n2. **`3ab6fbc`** — *Add GitHub repository links and badges*  \n   **Files changed:** 4 (`CONTRIBUTING.md`, `README.md`, `mkdocs.yml`, `pyproject.toml`)\n\n3. **`6321f21`** — *Release scripts: add per-user tool paths to PATH*  \n   **Files changed:** 2 (`scripts/deploy-docs.ps1`, `scripts/publish-pypi.ps1`)\n\n4. **`227bffc`** — *Docs site (MkDocs Material + Vercel), PyPI release tooling*  \n   **Files changed:** 33\n\n5. **`be824d3`** — *Normalize line endings*  \n   **Files changed:** 1 (`.gitattributes`)\n\n---\n\n### Commit with the most files changed:\n- **Short Hash:** `227bffc`\n- **Subject:** Docs site (MkDocs Material + Vercel), PyPI release tooling\n- **Files Changed:** 33",
+      "turns": 12,
+      "tool_calls": 11,
+      "input_tokens": 52940,
+      "output_tokens": 3191,
+      "seconds": 128.31,
+      "cached_tokens": 15822,
+      "total_tokens": 56131,
+      "cost_usd": 0.040991400000000004,
+      "correct": true,
+      "truth": {
+        "commits": [
+          {
+            "sha": "96a4827f89282b2422b61fcf9ec754ae5729e810",
+            "subject": "ruff: don't format code samples in docs",
+            "files": 1
+          },
+          {
+            "sha": "3ab6fbccb04348ab2efc90a773e443245075d398",
+            "subject": "Add GitHub repository links and badges",
+            "files": 4
+          },
+          {
+            "sha": "6321f21273f57aa5d3414330736abf6ac086282a",
+            "subject": "Release scripts: add per-user tool paths to PATH",
+            "files": 2
+          },
+          {
+            "sha": "227bffccb7faa50e1e70ab7e71611c57e412f6cd",
+            "subject": "Docs site (MkDocs Material + Vercel), PyPI release tooling",
+            "files": 33
+          },
+          {
+            "sha": "be824d35b3ccf07703442fee169b4ace6c79f5c6",
+            "subject": "Normalize line endings",
+            "files": 1
+          }
+        ],
+        "largest": {
+          "sha": "227bffccb7faa50e1e70ab7e71611c57e412f6cd",
+          "subject": "Docs site (MkDocs Material + Vercel), PyPI release tooling",
+          "files": 33
+        }
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_log git.git_show"
+          },
+          "output": "```python\nclass git:\n    async def git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None) -> Any:\n        \"\"\"Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.\n        Args:\n          max_count: Maximum number of commits to show. Must be at least 1.\n          start_timestamp: Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute date…\n          end_timestamp: Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dat…\n        \"\"\"\n\n    async def git_show(repo_path: str, revision: str) -> Any:\n        \"\"\"Shows the contents of a commit, or of a file or directory given as <revision>:<path>\"\"\"\n```"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_allowed_directories git.git_status"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n\nclass git:\n    async def git_status(repo_path: str) -> Any:\n        \"\"\"Shows the working tree status\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(\"Allowed dirs:\", dirs)\n"
+          },
+          "output": "Allowed dirs: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nlog = await git.git_log(repo_path=repo_path, max_count=5)\nprint(\"Log type:\", type(log))\nprint(\"Log output:\")\nprint(log)\n"
+          },
+          "output": "Log type: <class 'str'>\nLog output:\nCommit history:\nCommit: 96a4827f89282b2422b61fcf9ec754ae5729e810\nAuthor: roy-shivam164\nDate: 2026-12-04 15:33:54+05:30\nMessage: ruff: don't format code samples in docs\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 3ab6fbccb04348ab2efc90a773e443245075d398\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:45+05:30\nMessage: Add GitHub repository links and badges\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 6321f21273f57aa5d3414330736abf6ac086282a\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:18+05:30\nMessage: Release scripts: add per-user tool paths to PATH\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 227bffccb7faa50e1e70ab7e71611c57e412f6cd\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:17+05:30\nMessage: Docs site (MkDocs Material + Vercel), PyPI release tooling\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: be824d35b3ccf07703442fee169b4ace6c79f5c6\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:16+05:30\nMessage: Normalize line endings\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nshow_sample = await git.git_show(repo_path=repo_path, revision=\"96a4827f89282b2422b61fcf9ec754ae5729e810\")\nprint(str(show_sample)[:1000])\n"
+          },
+          "output": "commit 96a4827f89282b2422b61fcf9ec754ae5729e810\nAuthor: roy-shivam164 <119839247+roy-shivam164@users.noreply.github.com>\nDate:   2026-12-04 15:33:54 +0530\n\n    ruff: don't format code samples in docs\n    \n    Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -67,6 +67,7 @@ docs = [\n [tool.ruff]\n line-length = 120\n target-version = \"py311\"\n+extend-exclude = [\"docs\"]\n \n [tool.ruff.lint]\n select = [\"E\", \"F\", \"W\", \"I\", \"B\", \"UP\", \"ASYNC\"]"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_diff"
+          },
+          "output": "```python\nclass git:\n    async def git_diff(repo_path: str, target: str, *, context_lines: int = 3) -> Any:\n        \"\"\"Shows differences between branches or commits, or across a revision range (main..feature, main...feature)\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "hashes = [\n    \"96a4827f89282b2422b61fcf9ec754ae5729e810\",\n    \"3ab6fbccb04348ab2efc90a773e443245075d398\",\n    \"6321f21273f57aa5d3414330736abf6ac086282a\",\n    \"227bffccb7faa50e1e70ab7e71611c57e412f6cd\",\n    \"be824d35b3ccf07703442fee169b4ace6c79f5c6\"\n]\n\nrepo_path = \"<repo>\"\nfor h in hashes:\n    show_out = await git.git_show(repo_path=repo_path, revision=h)\n    print(f\"=== {h[:7]} ===\")\n    lines = show_out.splitlines()\n    diff_lines = [l for l in lines if l.startswith(\"diff --git\") or l.startswith(\"--- \") or l.startswith(\"+++ \")]\n    print(f\"Total lines: {len(lines)}\")\n    # Print lines starting with 'diff ' or '--- a/'\n    files_a = [l for l in lines if l.startswith(\"--- a/\") or (l.startswith(\"--- /dev/null\"))]\n    files_b = [l for l in lines if l.startswith(\"+++ b/\") or (l.startswith(\"+++ /dev/null\"))]\n    print(f\"files_a count: {len(files_a)}, files_b count: {len(files_b)}\")\n    for f in files_b:\n        print(\"  \", f)\n"
+          },
+          "output": "=== 96a4827 ===\nTotal lines: 18\nfiles_a count: 1, files_b count: 1\n   +++ b/pyproject.toml\n=== 3ab6fbc ===\nTotal lines: 65\nfiles_a count: 4, files_b count: 4\n   +++ b/CONTRIBUTING.md\n   +++ b/README.md\n   +++ b/mkdocs.yml\n   +++ b/pyproject.toml\n=== 6321f21 ===\nTotal lines: 31\nfiles_a count: 2, files_b count: 2\n   +++ b/scripts/deploy-docs.ps1\n   +++ b/scripts/publish-pypi.ps1\n=== 227bffc ===\nTotal lines: 2764\nfiles_a count: 33, files_b count: 33\n   +++ b/.github/workflows/ci.yml\n   +++ b/.gitignore\n   +++ b/.vercelignore\n   +++ b/CONTRIBUTING.md\n   +++ b/README.md\n   +++ b/docs/assets/dashboard.png\n   +++ b/docs/changelog.md\n   +++ /dev/null\n   +++ b/docs/contributing.md\n   +++ b/docs/faq.md\n   +++ b/docs/getting-started.md\n   +++ b/docs/guides/advanced.md\n   +++ b/docs/guides/approvals.md\n   +++ b/docs/guides/configuration.md\n   +++ b/docs/guides/deployment.md\n   +++ b/docs/guides/library.md\n   +++ b/docs/guides/mcp-clients.md\n   +++ b/docs/guides/oauth.md\n   +++ b/docs/how-it-works.md\n   +++ b/docs/index.md\n   +++ b/docs/monitoring.md\n   +++ b/docs/reference/api.md\n   +++ b/docs/reference/cli.md\n   +++ b/docs/requirements.txt\n   +++ b/docs/security.md\n   +++ b/mkdocs.yml\n   +++ b/pyproject.toml\n   +++ b/scripts/deploy-docs.ps1\n   +++ b/scripts/deploy-docs.sh\n   +++ b/scripts/publish-pypi.ps1\n   +++ b/scripts/publish-pypi.sh\n   +++ b/uv.lock\n   +++ b/vercel.json\n=== be824d3 ===\nTotal lines: 13\nfiles_a count: 1, files_b count: 1\n   +++ b/.gitattributes"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nshow_out = await git.git_show(repo_path=repo_path, revision=\"227bffccb7faa50e1e70ab7e71611c57e412f6cd\")\nlines = show_out.splitlines()\nfor i, l in enumerate(lines):\n    if \"dev/null\" in l:\n        print(\"\\n\".join(lines[max(0, i-5):min(len(lines), i+6)]))\n        print(\"---\")\n"
+          },
+          "output": "+# Docs build output\n+site/\n+build/\n+.vercel/\n\n--- /dev/null\n+++ b/.vercelignore\n@@ -0,0 +1,10 @@\n+.venv\n+dist\n+site\n---\n ```\n \n-See [CONTRIBUTING.md](CONTRIBUTING.md). Inspired by Cloudflare's [Code Mode](https://blog.cloudflare.com/code-mode-mcp/).\n+See [the contributing guide](https://codemode-mcp.vercel.app/contributing/). Inspired by Cloudflare's [Code Mode](https://blog.cloudflare.com/code-mode-mcp/).\n\n--- /dev/null\n+++ b/docs/assets/dashboard.png\nBinary files /dev/null and b/docs/assets/dashboard.png differ\n\n--- /dev/null\n+++ b/docs/changelog.md\n---\n-See [CONTRIBUTING.md](CONTRIBUTING.md). Inspired by Cloudflare's [Code Mode](https://blog.cloudflare.com/code-mode-mcp/).\n+See [the contributing guide](https://codemode-mcp.vercel.app/contributing/). Inspired by Cloudflare's [Code Mode](https://blog.cloudflare.com/code-mode-mcp/).\n\n--- /dev/null\n+++ b/docs/assets/dashboard.png\nBinary files /dev/null and b/docs/assets/dashboard.png differ\n\n--- /dev/null\n+++ b/docs/changelog.md\n@@ -0,0 +1 @@\n+--8<-- \"CHANGELOG.md\"\n---\n\n--- /dev/null\n+++ b/docs/assets/dashboard.png\nBinary files /dev/null and b/docs/assets/dashboard.png differ\n\n--- /dev/null\n+++ b/docs/changelog.md\n@@ -0,0 +1 @@\n+--8<-- \"CHANGELOG.md\"\n\n--- a/docs/clients.md\n---\n+++ b/docs/changelog.md\n@@ -0,0 +1 @@\n+--8<-- \"CHANGELOG.md\"\n\n--- a/docs/clients.md\n+++ /dev/null\n@@ -1,61 +0,0 @@\n-# Using codemode-mcp with MCP clients\n-\n-The easiest route is `codemode-mcp init --from <client> --install`: it copies your existing\n-ser"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nshow_out = await git.git_show(repo_path=repo_path, revision=\"96a4827f89282b2422b61fcf9ec754ae5729e810\")\nfor line in show_out.splitlines():\n    if line.startswith(\"diff\"):\n        print(\"Diff line:\", line)\n"
+          },
+          "output": "(no output; end your code with an expression or print() to return data)"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\ndiff_out = await git.git_diff(repo_path=repo_path, target=\"96a4827f89282b2422b61fcf9ec754ae5729e810~1..96a4827f89282b2422b61fcf9ec754ae5729e810\")\nprint(str(diff_out)[:500])\n"
+          },
+          "output": "Diff with 96a4827f89282b2422b61fcf9ec754ae5729e810~1..96a4827f89282b2422b61fcf9ec754ae5729e810:\ndiff --git a/pyproject.toml b/pyproject.toml\nindex b36efc4..eb37c1f 100644\n--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -67,6 +67,7 @@ docs = [\n [tool.ruff]\n line-length = 120\n target-version = \"py311\"\n+extend-exclude = [\"docs\"]\n \n [tool.ruff.lint]\n select = [\"E\", \"F\", \"W\", \"I\", \"B\", \"UP\", \"ASYNC\"]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\n\nhashes = [\n    \"96a4827f89282b2422b61fcf9ec754ae5729e810\",\n    \"3ab6fbccb04348ab2efc90a773e443245075d398\",\n    \"6321f21273f57aa5d3414330736abf6ac086282a\",\n    \"227bffccb7faa50e1e70ab7e71611c57e412f6cd\",\n    \"be824d35b3ccf07703442fee169b4ace6c79f5c6\"\n]\n\nresults = []\nfor h in hashes:\n    diff = await git.git_diff(repo_path=repo_path, target=f\"{h}~1..{h}\")\n    # Count lines starting with 'diff --git'\n    file_lines = [line for line in diff.splitlines() if line.startswith(\"diff --git\")]\n    results.append({\n        \"hash\": h,\n        \"files_count\": len(file_lines),\n        \"files\": [line.split(\" b/\")[-1] for line in file_lines]\n    })\n\nprint(results)\n"
+          },
+          "output": "[{'hash': '96a4827f89282b2422b61fcf9ec754ae5729e810', 'files_count': 1, 'files': ['pyproject.toml']}, {'hash': '3ab6fbccb04348ab2efc90a773e443245075d398', 'files_count': 4, 'files': ['CONTRIBUTING.md', 'README.md', 'mkdocs.yml', 'pyproject.toml']}, {'hash': '6321f21273f57aa5d3414330736abf6ac086282a', 'files_count': 2, 'files': ['scripts/deploy-docs.ps1', 'scripts/publish-pypi.ps1']}, {'hash': '227bffccb7faa50e1e70ab7e71611c57e412f6cd', 'files_count': 33, 'files': ['.github/workflows/ci.yml', '.gitignore', '.vercelignore', 'CONTRIBUTING.md', 'README.md', 'docs/assets/dashboard.png', 'docs/changelog.md', 'docs/clients.md', 'docs/contributing.md', 'docs/faq.md', 'docs/getting-started.md', 'docs/guides/advanced.md', 'docs/guides/approvals.md', 'docs/guides/configuration.md', 'docs/guides/deployment.md', 'docs/guides/library.md', 'docs/guides/mcp-clients.md', 'docs/guides/oauth.md', 'docs/how-it-works.md', 'docs/index.md', 'docs/monitoring.md', 'docs/reference/api.md', 'docs/reference/cli.md', 'docs/requirements.txt', 'docs/security.md', 'mkdocs.yml', 'pyproject.toml', 'scripts/deploy-docs.ps1', 'scripts/deploy-docs.sh', 'scripts/publish-pypi.ps1', 'scripts/publish-pypi.sh', 'uv.lock', 'vercel.json']}, {'hash': 'be824d35b3ccf07703442fee169b4ace6c79f5c6', 'files_count': 1, 'files': ['.gitattributes']}]"
+        }
+      ],
+      "rep": 3
+    }
+  ]
+}

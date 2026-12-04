@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import base64
+import contextlib
 import fnmatch
 import json
 import logging
 import os
+import re
 import time
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
 from pathlib import Path
 from typing import Any
 
@@ -21,7 +23,15 @@ from .upstream import UpstreamError, Upstreams
 from .usage import Tokenizer, UsageEvent, UsageStore, UsageTracker
 
 SEARCH_TOOL = "search_tools"
+# Things a script reaches for when it mistakes the sandbox for an ordinary machine.
+_LOCAL_IO = re.compile(
+    r"\b(subprocess|sqlite3|socket|urllib|requests|httpx|shutil|glob|pathlib)\b"
+    r"|\bopen\(|\bos\.(listdir|path|walk|system|popen|scandir|getcwd|environ)"
+)
 RUN_TOOL = "run_code"
+
+DESTRUCTIVE = "@destructive"
+"""Entry for ``require_approval``: every tool its own server marks as destructive."""
 
 Approver = Callable[[str, str, dict[str, Any]], Awaitable[bool]]
 """``async (server, tool, args) -> bool``: return True to allow a call that needs approval."""
@@ -65,6 +75,7 @@ class CodeMode:
         self.last_event: UsageEvent | None = None
         self._direct: dict[str, ToolSpec] = {}
         self._started = False
+        self._conversation = False
 
     @classmethod
     def from_config(
@@ -137,34 +148,106 @@ class CodeMode:
         """True when all tool stubs are small enough to embed (search_tools not needed)."""
         return estimate_tokens(self.catalog.render()) <= self.settings.inline_catalog_tokens
 
+    @property
+    def keeps_state(self) -> bool:
+        """Whether variables survive from one ``run_code`` call to the next right now."""
+        return self.settings.persistent_state or self._conversation
+
+    @contextlib.asynccontextmanager
+    async def conversation(self) -> AsyncIterator[CodeMode]:
+        """Keep Python variables between ``run_code`` calls for the length of one conversation.
+
+        Models work the way people do in a notebook: fetch something, look at it, then process it
+        in the next script. Without this every script has to fetch everything again. State is
+        cleared on entry and on exit, so nothing carries over from or into another conversation.
+        Use one at a time per ``CodeMode``: the sandbox holds a single set of variables."""
+        await self.sandbox.reset_state()
+        previous, self._conversation = self._conversation, True
+        try:
+            yield self
+        finally:
+            self._conversation = previous
+            if not self.settings.persistent_state:
+                await self.sandbox.reset_state()
+
+    @property
+    def listing(self) -> str:
+        """How much of the catalog the ``run_code`` description carries: ``full`` stubs, one-line
+        ``signatures``, ``names`` only, or just the ``servers``."""
+        if self.inline_catalog:
+            return "full"
+        if estimate_tokens(self.catalog.render_signatures()) <= self.settings.inline_signatures_tokens:
+            return "signatures"
+        if estimate_tokens(self.catalog.render_names()) <= self.settings.inline_names_tokens:
+            return "names"
+        return "servers"
+
+    def _example_call(self) -> str:
+        """A call taken from this catalog, so the model sees real names instead of a placeholder."""
+        tools = self.catalog.tools
+        if not tools:
+            return "result = await my_server.my_tool(arg=value)"
+        readish = ("get", "list", "read", "search", "query", "find")
+        tool = min(
+            tools,
+            key=lambda t: (sum(1 for p in t.params if p.required) != 1, not t.py_name.startswith(readish)),
+        )
+        args = ", ".join(f"{p.py_name}=..." for p in tool.params if p.required)
+        return f"result = await {tool.py_server}.{tool.py_name}({args})"
+
+    def _example_name(self) -> str:
+        tools = self.catalog.tools
+        return f"{tools[0].py_server}.{tools[0].py_name}" if tools else "server.tool"
+
     def _run_code_description(self) -> str:
         servers = ", ".join(self.catalog.servers) or "(none)"
-        intro = (
-            "Run Python code in a secure sandbox to accomplish a task with the available tools. "
-            "Prefer ONE run_code call that does all the work (loops, filtering, joining data across tools) "
-            "over many small calls.\n\n"
-            f"Each MCP server is a global object ({servers}); its tools are async functions, e.g. "
-            "`data = await server.tool_name(arg=value)`. Results are plain Python values (dict/list/str). "
-            "Top-level `await` and `asyncio.gather` work. Only the standard library is available; there is no "
-            "network or file access except via the tools. A failed tool call raises `ToolError`."
-        )
+        rules = [
+            "Get ALL data and perform ALL actions through these tool functions. The sandbox itself is empty: it "
+            "has no files, network, processes or databases of its own, so `open()`, `os`, `subprocess`, `sqlite3`, "
+            "`urllib` and similar reach nothing. Never use them to look for data.",
+            "`await` every tool call, at the top level of the script. `asyncio.gather` works for parallel calls.",
+            "Do the whole task in ONE script where you can: loop, filter and join in Python instead of making "
+            "many small calls.",
+            "Tool results are plain Python values (dict, list or str). Many tools return text: if you don't know "
+            "its shape, return a short sample first, e.g. `str(result)[:500]`, and parse it in your next script.",
+            "Return only what you need. The value of the last expression is returned as JSON, and print() output "
+            "is returned too. Never return large raw tool results; extract the relevant fields in code.",
+            "A failed tool call raises `ToolError`. Only the Python standard library is available.",
+        ]
         if self.upstreams.servers_with("resources"):
-            intro += " MCP resources: `await resources.list()`, `await resources.read(uri)`."
-        if self.settings.persistent_state:
-            intro += " Variables persist between run_code calls."
-        intro += (
-            "\n\nReturn ONLY what you need: the value of the last expression is returned as JSON, and print() "
-            "output is returned too. Don't print large raw tool results; extract the relevant fields in code."
+            rules.append("MCP resources: `await resources.list()`, `await resources.read(uri)`.")
+        if self.keeps_state:
+            rules.append(
+                "Variables persist between run_code calls: fetch data once, then inspect or process it in later "
+                "calls without calling the tool again."
+            )
+        else:
+            rules.append(
+                "Every run_code call starts from scratch: variables, imports and functions from earlier scripts "
+                "are gone. Put everything a script needs inside that script."
+            )
+        intro = (
+            "Run a Python script that calls the connected tools. Writing a script is the only way to use them.\n\n"
+            "The tools are async functions on these global objects, which already exist (do not import or define "
+            f"them): {servers}. A real call looks like `{self._example_call()}`.\n\n"
+            "Rules:\n" + "\n".join(f"- {rule}" for rule in rules)
         )
         if self.inline_catalog:
             return f"{intro}\n\nAvailable tools:\n```python\n{self.catalog.render()}\n```"
-        names = self.catalog.render_names()
-        if estimate_tokens(names) <= self.settings.inline_names_tokens:
-            listing = f"Available tools (call `{SEARCH_TOOL}` to get exact signatures before use):\n{names}"
+        if self.listing == "signatures":
+            listing = (
+                f"Tool signatures, by object. These are complete: call `{SEARCH_TOOL}` only if you need a tool's "
+                f"documentation.\n{self.catalog.render_signatures()}"
+            )
+        elif self.listing == "names":
+            listing = (
+                f"Tool names, by object. Before you first use one, call `{SEARCH_TOOL}` with its name "
+                f"(for example `{self._example_name()}`) to get its exact parameters:\n{self.catalog.render_names()}"
+            )
         else:
             listing = (
-                f"Servers: {self.catalog.render_servers()}. "
-                f"Call `{SEARCH_TOOL}` to discover tools and their exact signatures before use."
+                f"Objects: {self.catalog.render_servers()}. Call `{SEARCH_TOOL}` with a few keywords to find the "
+                "tools you need and their exact parameters before you write a script."
             )
         return f"{intro}\n\n{listing}"
 
@@ -176,9 +259,9 @@ class CodeMode:
                 {
                     "name": SEARCH_TOOL,
                     "description": (
-                        "Search the available tools by keywords (e.g. 'create issue', 'list dns records') and get "
-                        "their Python signatures and docs, for use inside run_code. Pass an exact name like "
-                        "'server.tool' to fetch one tool."
+                        "Get the Python signatures and docs of tools, for use inside run_code. Pass exact names "
+                        "to fetch them in one call (e.g. 'server.tool_a server.tool_b'), or keywords to search "
+                        "(e.g. 'create issue', 'list dns records')."
                     ),
                     "input_schema": {
                         "type": "object",
@@ -258,11 +341,18 @@ class CodeMode:
     @property
     def system_prompt(self) -> str:
         """Optional short system-prompt addendum that nudges models toward efficient use."""
-        return (
-            "You can use external tools by writing Python with the `run_code` tool. Plan the whole task, "
-            "then write a single script that calls the tools, processes the data and returns only the final, "
-            "compact answer. Use `search_tools` first if you don't yet know the exact tool signatures."
+        text = (
+            "Your external tools are reached by writing Python with the `run_code` tool. Inside a script each "
+            f"server is an object and each tool is an async function, e.g. `{self._example_call()}`. All data must "
+            "come from those functions: the script's sandbox has no files, network, processes or databases of its "
+            "own. Plan the whole task, then write one script that calls the tools, processes the data and returns "
+            "only the final, compact answer."
         )
+        if self.listing == "signatures":
+            text += f" Every tool's signature is in the `run_code` description; `{SEARCH_TOOL}` adds documentation."
+        elif not self.inline_catalog:
+            text += f" Call `{SEARCH_TOOL}` first to get the exact parameters of any tool you have not used yet."
+        return text
 
     # -- tool execution --------------------------------------------------------------
 
@@ -287,7 +377,15 @@ class CodeMode:
         start = time.perf_counter()
         limit = int(limit or self.settings.max_search_results)
         hits = self.catalog.search(query, limit=max(1, min(limit, 50)))
-        if not hits:
+        whole_server = [t for t in self.catalog.tools if t.py_server == query.strip()]
+        if whole_server:
+            # Asking for a server by name means "what is in here": answer with every tool, one line each.
+            out = (
+                "```python\n" + self.catalog.render_signatures(whole_server) + "\n```\n"
+                f"Search for an exact name (e.g. `{whole_server[0].qualified_name}`) to read a tool's documentation."
+            )
+            hits = whole_server
+        elif not hits:
             names = self.catalog.render_names()[:2000]
             out = f"No tools matched {query!r}. Servers: {self.catalog.render_servers()}.\n{names}"
         else:
@@ -321,17 +419,17 @@ class CodeMode:
                 value = await self.upstreams.call(server, tool, args)
                 return value
             finally:
-                classic += self.tracker.classic_call_cost(args, value)
+                classic += self.tracker.classic_payload_cost(args, value)
 
         result = await self.sandbox.execute(
             code,
             handler,
             timeout=self.settings.timeout,
             max_calls=self.settings.max_tool_calls,
-            persist=self.settings.persistent_state,
+            persist=self.keeps_state,
         )
         self.last_run = result
-        output = self._format(result)
+        output = self._format(result, code)
         upstream = [c for c in result.calls if c.server != "__codemode__"]
         duration = int(1000 * (time.perf_counter() - start))
         self.last_event = self.tracker.record(
@@ -340,7 +438,7 @@ class CodeMode:
                 codemode_tokens=self.tracker.codemode_defs_tokens
                 + self.tokenizer.count(code)
                 + self.tokenizer.count(output),
-                classic_tokens=classic,
+                classic_tokens=self.tracker.classic_run_cost(classic, len(upstream)),
                 upstream_calls=len(upstream),
                 tools=sorted({f"{c.server}.{c.tool}" for c in upstream}),
                 ok=result.ok,
@@ -376,10 +474,21 @@ class CodeMode:
         """Forget variables kept by ``persistent_state``."""
         await self.sandbox.reset_state()
 
+    def is_destructive(self, server: str, tool: str) -> bool:
+        """True when the tool's own server marks it destructive (``destructiveHint``)."""
+        notes = getattr(self.upstreams.raw_tools.get((server, tool)), "annotations", None)
+        return bool(notes and notes.destructive_hint is True and not notes.read_only_hint)
+
+    def destructive_tools(self) -> list[str]:
+        return [f"{t.server}.{t.name}" for t in self.catalog.tools if self.is_destructive(t.server, t.name)]
+
     def needs_approval(self, server: str, tool: str) -> bool:
+        patterns = self.settings.require_approval
+        if DESTRUCTIVE in patterns and self.is_destructive(server, tool):
+            return True
         spec = next((t for t in self.catalog.tools if t.server == server and t.name == tool), None)
         names = [f"{server}.{tool}"] + ([spec.qualified_name] if spec else [])
-        return any(fnmatch.fnmatchcase(n, p) for p in self.settings.require_approval for n in names)
+        return any(fnmatch.fnmatchcase(n, p) for p in patterns for n in names)
 
     async def _check_approval(self, server: str, tool: str, args: dict[str, Any], approver: Approver | None) -> None:
         if not self.needs_approval(server, tool):
@@ -388,7 +497,8 @@ class CodeMode:
         if approver is None:
             raise UpstreamError(
                 f"{server}.{tool} requires human approval, but no approver is available "
-                "(the client does not support elicitation and no approval_callback is set)"
+                "(the client does not support elicitation and no approval_callback is set). "
+                "The person running codemode-mcp can change this under 'require_approval' in its config"
             )
         try:
             async with self.sandbox.paused():
@@ -423,7 +533,7 @@ class CodeMode:
             return parts[0] if len(parts) == 1 else parts
         raise UpstreamError(f"unknown builtin {name!r}")
 
-    def _format(self, r: ExecResult) -> str:
+    def _format(self, r: ExecResult, code: str = "") -> str:
         parts = []
         if r.stdout.strip():
             parts.append(r.stdout.rstrip())
@@ -442,7 +552,42 @@ class CodeMode:
                 text[:limit]
                 + f"\n... [truncated {len(text) - limit} chars; return less data, e.g. filter or summarise in code]"
             )
-        return text
+        hint = self._hint(code, r, text)
+        return f"{text}\n{hint}" if hint else text
+
+    def _hint(self, code: str, r: ExecResult, text: str) -> str | None:
+        """One line of guidance for the mistakes models make most often in the sandbox."""
+        servers = ", ".join(self.catalog.servers)
+        lookup = (
+            f"Call `{SEARCH_TOOL}` for exact names and parameters."
+            if not self.inline_catalog
+            else "Check the tool list in the run_code description."
+        )
+        error = r.error or ""
+        if "coroutine object" in text or "was never awaited" in error:
+            return "Hint: a tool call was not awaited. Write `result = await server_object.tool(...)`."
+        last_line = error.strip().rsplit("\n", 1)[-1]
+        if not r.ok and last_line.startswith("NameError") and not self.keeps_state:
+            return (
+                "Hint: every run_code call starts from scratch, so variables, imports and functions from earlier "
+                f"scripts no longer exist. Tools are async functions on these objects: {servers}."
+            )
+        if not r.ok and last_line.startswith("TypeError") and ("string indices" in last_line or "'str'" in last_line):
+            return (
+                "Hint: a tool probably returned text (str) where the script expected a list or dict. Return "
+                "`repr(result)[:300]` to see its shape before parsing it."
+            )
+        used_tools = any(c.server != "__codemode__" for c in r.calls)
+        if not used_tools and servers and _LOCAL_IO.search(code):
+            return (
+                "Hint: this script called no tools. The sandbox has no files, processes, network or databases of "
+                "its own, so nothing found or missing here says anything about the real data. Use the tool "
+                f"objects instead ({servers}), e.g. `{self._example_call()}`. {lookup}"
+            )
+        mistake = last_line.startswith(("NameError", "AttributeError", "TypeError"))
+        if not r.ok and mistake and SEARCH_TOOL not in last_line:
+            return f"Hint: tools are async functions on these objects: {servers}. {lookup}"
+        return None
 
     def _audit(self, code: str, r: ExecResult, output: str, duration_ms: int) -> None:
         if not self.settings.audit_log:

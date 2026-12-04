@@ -12,7 +12,7 @@ import time
 from dataclasses import asdict, dataclass
 from typing import Any
 
-from .agent import run_anthropic, run_openai
+from .agent import cached_input_tokens, first_message, output_tokens, run_anthropic, run_openai
 from .core import CodeMode
 from .usage import UsageEvent
 
@@ -25,6 +25,8 @@ class RunStats:
     input_tokens: int
     output_tokens: int
     seconds: float
+    cached_tokens: int = 0
+    """Input tokens served from the provider's prompt cache (a subset of ``input_tokens``)."""
 
     @property
     def total(self) -> int:
@@ -77,8 +79,11 @@ async def _classic_openai(cm: CodeMode, prompt: str, model: str, client: Any, ma
         resp = await client.chat.completions.create(model=model, messages=messages, tools=tools)
         if resp.usage:
             stats.input_tokens += resp.usage.prompt_tokens or 0
-            stats.output_tokens += resp.usage.completion_tokens or 0
-        msg = resp.choices[0].message
+            stats.output_tokens += output_tokens(resp.usage)
+            stats.cached_tokens += cached_input_tokens(resp.usage)
+        msg = first_message(resp)
+        if msg is None:
+            continue  # an empty reply from the provider: ask again
         if not msg.tool_calls:
             stats.answer = msg.content or ""
             break
@@ -148,6 +153,35 @@ async def _classic_call(cm: CodeMode, specs: dict[str, Any], name: str, argument
     return content_to_text(result)
 
 
+async def run_classic(
+    cm: CodeMode, prompt: str, *, model: str, client: Any, provider: str = "openai", max_turns: int = 25
+) -> RunStats:
+    """Run ``prompt`` the classic way: every upstream tool is exposed to the model directly
+    and every raw result goes back into the conversation, as in a standard MCP client."""
+    if provider == "anthropic":
+        return await _classic_anthropic(cm, prompt, model, client, max_turns)
+    return await _classic_openai(cm, prompt, model, client, max_turns)
+
+
+async def run_codemode(
+    cm: CodeMode, prompt: str, *, model: str, client: Any, provider: str = "openai", max_turns: int = 25
+) -> tuple[RunStats, list[dict[str, Any]]]:
+    """Run ``prompt`` through Code Mode. Returns the stats and the tool calls the model made."""
+    start = time.perf_counter()
+    runner = run_anthropic if provider == "anthropic" else run_openai
+    res = await runner(cm, prompt, model=model, client=client, max_turns=max_turns, record_usage=False)
+    stats = RunStats(
+        res.text,
+        res.turns,
+        len(res.tool_calls),
+        res.input_tokens,
+        res.output_tokens,
+        round(time.perf_counter() - start, 2),
+        res.cached_tokens,
+    )
+    return stats, res.tool_calls
+
+
 async def run_benchmark(
     cm: CodeMode,
     prompt: str,
@@ -169,22 +203,8 @@ async def run_benchmark(
 
             client = AsyncOpenAI(base_url=base_url, api_key=api_key)
 
-    if provider == "anthropic":
-        classic = await _classic_anthropic(cm, prompt, model, client, max_turns)
-    else:
-        classic = await _classic_openai(cm, prompt, model, client, max_turns)
-
-    start = time.perf_counter()
-    runner = run_anthropic if provider == "anthropic" else run_openai
-    res = await runner(cm, prompt, model=model, client=client, max_turns=max_turns, record_usage=False)
-    codemode = RunStats(
-        res.text,
-        res.turns,
-        len(res.tool_calls),
-        res.input_tokens,
-        res.output_tokens,
-        round(time.perf_counter() - start, 2),
-    )
+    classic = await run_classic(cm, prompt, model=model, client=client, provider=provider, max_turns=max_turns)
+    codemode, _ = await run_codemode(cm, prompt, model=model, client=client, provider=provider, max_turns=max_turns)
 
     result = BenchmarkResult(prompt, model, classic, codemode)
     cm.tracker.record(
