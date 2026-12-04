@@ -6,7 +6,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "roy-shivam164" }]
+authors = [{ name = "shivamkr09" }]
 keywords = ["mcp", "model-context-protocol", "llm", "agents", "code-mode", "tool-calling", "pyodide", "tokens"]
 classifiers = [
     "Development Status :: 4 - Beta",
