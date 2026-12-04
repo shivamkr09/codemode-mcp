@@ -50,7 +50,7 @@ extra_css:
   - stylesheets/theme.css
 
 extra:
-  release: "0.3.0"
+  release: "0.3.1"
   header_links:
     - name: Guides
       url: guides/mcp-clients/
