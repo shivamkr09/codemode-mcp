@@ -6,7 +6,7 @@ functions; the script runs in a locked-down WebAssembly sandbox and only the fin
 compact result goes back to the model. A built-in **savings dashboard** shows how many
 tokens that saved compared with classic MCP.
 
-[![PyPI](https://img.shields.io/pypi/v/codemode-mcp)](https://pypi.org/project/codemode-mcp/) [![Python](https://img.shields.io/pypi/pyversions/codemode-mcp)](https://pypi.org/project/codemode-mcp/) [![CI](https://github.com/roy-shivam164/codemode-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/roy-shivam164/codemode-mcp/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/roy-shivam164/codemode-mcp/blob/main/LICENSE)
+[![PyPI](https://img.shields.io/pypi/v/codemode-mcp)](https://pypi.org/project/codemode-mcp/) [![Python](https://img.shields.io/pypi/pyversions/codemode-mcp)](https://pypi.org/project/codemode-mcp/) [![CI](https://github.com/shivamkr09/codemode-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/shivamkr09/codemode-mcp/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/shivamkr09/codemode-mcp/blob/main/LICENSE)
 
 **Documentation: <https://codemode-mcp.vercel.app/>**
 

@@ -1,8 +1,8 @@
 site_name: codemode-mcp
 site_description: Code Mode for MCP — give LLMs every tool of every MCP server for a fraction of the tokens.
 site_url: https://codemode-mcp.vercel.app/
-repo_name: roy-shivam164/codemode-mcp
-repo_url: https://github.com/roy-shivam164/codemode-mcp
+repo_name: shivamkr09/codemode-mcp
+repo_url: https://github.com/shivamkr09/codemode-mcp
 edit_uri: edit/main/docs/
 copyright: MIT licensed · Inspired by Cloudflare's Code Mode
 exclude_docs: |
@@ -59,7 +59,7 @@ extra:
     - name: Benchmarks
       url: benchmarks/
     - name: GitHub
-      url: https://github.com/roy-shivam164/codemode-mcp
+      url: https://github.com/shivamkr09/codemode-mcp
   cta:
     name: Get started
     url: start/first-run/
@@ -75,7 +75,7 @@ extra:
       url: changelog/
     - name: GitHub
       icon: fontawesome/brands/github
-      url: https://github.com/roy-shivam164/codemode-mcp
+      url: https://github.com/shivamkr09/codemode-mcp
     - name: PyPI
       icon: fontawesome/brands/python
       url: https://pypi.org/project/codemode-mcp/

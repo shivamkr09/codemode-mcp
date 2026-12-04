@@ -378,7 +378,7 @@ You need Node.js and `uv` on your `PATH` (the reference servers start through `n
 Gateway.
 
 ```bash
-git clone https://github.com/roy-shivam164/codemode-mcp && cd codemode-mcp
+git clone https://github.com/shivamkr09/codemode-mcp && cd codemode-mcp
 uv sync --all-extras
 uv run codemode-mcp setup
 uv run python benchmarks/make_data.py
