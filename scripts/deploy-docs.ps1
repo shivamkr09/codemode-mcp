@@ -12,6 +12,8 @@ param(
     [switch]$Temporary
 )
 $ErrorActionPreference = "Stop"
+# Tools installed per-user (uv, node) may not be on PATH in shells opened before installation.
+$env:Path = "$env:Path;" + [Environment]::GetEnvironmentVariable("Path", "User") + ";" + [Environment]::GetEnvironmentVariable("Path", "Machine")
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
