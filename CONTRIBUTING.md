@@ -6,7 +6,7 @@ Thanks for helping! Bug reports, MCP server compatibility reports (please includ
 ## Setup
 
 ```bash
-git clone <repo> && cd codemode-mcp
+git clone https://github.com/roy-shivam164/codemode-mcp.git && cd codemode-mcp
 uv sync --all-extras          # Python 3.11+; Deno comes from the `deno` wheel
 uv run codemode-mcp setup     # downloads Pyodide once
 uv run pytest

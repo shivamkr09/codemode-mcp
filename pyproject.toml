@@ -29,6 +29,8 @@ dependencies = [
 
 [project.urls]
 Documentation = "https://codemode-mcp.vercel.app/"
+Repository = "https://github.com/roy-shivam164/codemode-mcp"
+Issues = "https://github.com/roy-shivam164/codemode-mcp/issues"
 Changelog = "https://codemode-mcp.vercel.app/changelog/"
 "Security policy" = "https://codemode-mcp.vercel.app/security/"
 

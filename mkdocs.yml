@@ -1,7 +1,9 @@
 site_name: codemode-mcp
 site_description: Code Mode for MCP — give LLMs every tool of every MCP server for a fraction of the tokens.
 site_url: https://codemode-mcp.vercel.app/
-repo_name: codemode-mcp
+repo_name: roy-shivam164/codemode-mcp
+repo_url: https://github.com/roy-shivam164/codemode-mcp
+edit_uri: edit/main/docs/
 copyright: MIT licensed · Inspired by Cloudflare's Code Mode
 exclude_docs: |
   requirements.txt
@@ -18,6 +20,7 @@ theme:
     - search.suggest
     - search.highlight
     - content.code.copy
+    - content.action.edit
     - content.code.annotate
     - content.tabs.link
     - toc.follow
