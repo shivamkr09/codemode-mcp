@@ -27,16 +27,53 @@ LLM - tool schemas (every request, all tools)    LLM - 1-2 tiny tool definitions
 | Tool definitions | Every tool's JSON schema, on every request | Bounded at ~1-2k tokens regardless of API size; signatures fetched on demand |
 | Intermediate results | Every raw result goes through the LLM context | Stays in the sandbox |
 | Loops, filters, joins | One LLM turn per step | Plain Python in one execution |
-| LLM round-trips | N | Usually 1-3 |
+| LLM round-trips | N | 1-3 when the model uses the tools as intended |
 
-Measured with the bundled examples (tiktoken `o200k_base`):
+Token counts from the bundled example servers (tiktoken `o200k_base`, no model involved):
 
 | Scenario | Classic MCP | codemode-mcp | Saved |
 |---|---|---|---|
-| 306 tools: definitions per request (`codemode-mcp stats -c examples/mcp.big.json`) | 78,933 | 1,505 | **98.1%** |
-| "Top 3 Indian customers by spend", 14 tool calls, total input (`python examples/benchmark.py`) | 8,463 | 1,302 | **84.6%** |
+| A synthetic 306-tool catalog: definitions per request (`codemode-mcp stats -c examples/mcp.big.json`) | 78,933 | 1,697 | **97.9%** |
+| Scripted replay of "Top 3 Indian customers by spend", 14 tool calls, total input (`python examples/benchmark.py`) | 8,463 | 1,634 | **80.7%** |
 
-Run `codemode-mcp benchmark` to measure the same thing with your own servers, prompt and LLM.
+These show how the mechanism scales; they are not measurements of a real model. Code Mode
+also has a fixed cost of about 450 tokens, so with one or two small tools and
+single-call tasks it uses *more* tokens, not fewer.
+
+### Measured with real models
+
+[`benchmarks/`](benchmarks/) holds a suite of ten tasks over five real MCP servers (46
+tools), including tasks where Code Mode is expected to lose. The first six were each run 20
+times in each style on two Gemini models through Google Cloud Vertex AI:
+
+| Model | Right answers: classic → Code Mode | Total tokens: classic → Code Mode | Total cost: classic → Code Mode |
+|---|---|---|---|
+| `gemini-3.5-flash-lite` | 100/120 → 118/120 | 6.9M → 2.6M (**−62%**) | $0.75 → $0.83 (+11%) |
+| `gemini-3.8-flash` | 119/120 → 120/120 | 32.0M → 3.0M (**−91%**) | $12.85 → $2.79 (**−78%**) |
+
+Two further checks, on the same models:
+
+- **Through the MCP proxy** (`codemode-mcp serve`, the way a client app uses it): 357 of 360
+  runs right, with 64% and 90% fewer tokens than classic. Turning on `persistent_state`
+  made no measurable difference.
+- **On four tasks added after the fixes**, which the library was not tuned on: Code Mode was
+  right in 238 of 240 runs against 108 of 120 for classic, with 38% to 65% fewer tokens.
+
+Read these with three things in mind:
+
+- **They are for version 0.3.0, not 0.2.0.** Version 0.2.0 failed its first measurement:
+  small models wrote scripts that never called the tools, and Code Mode was right in 5 of
+  18 runs. The instructions given to the model were rewritten. If you installed 0.2.0,
+  upgrade.
+- **Fewer tokens is not always less money.** On the smaller model Code Mode cost 10% to 20%
+  more, because Google bills repeated input at a tenth of the price and classic's fixed
+  block of tool definitions benefits most from that.
+- **Simple one-call tasks are still not its strength**, and the test set is small: ten
+  tasks over five servers, two models from one provider.
+
+See [the benchmarks page](https://codemode-mcp.vercel.app/benchmarks/) for the full tables
+and how to run the suite, or use `codemode-mcp benchmark` to compare one prompt on your own
+servers.
 
 ## Install
 
@@ -89,7 +126,7 @@ Per server:
 
 | `codemode` setting | Default | Meaning |
 |---|---|---|
-| `require_approval` | `[]` | `server.tool` globs that need a human "yes" before each call (see [Approvals](#approvals)) |
+| `require_approval` | `[]` | `server.tool` globs that need a human "yes" before each call, or `"@destructive"` for every tool its server marks destructive (see [Approvals](#approvals)) |
 | `expose_tools` | `[]` | Hybrid mode: these tools are *also* exposed directly, as regular MCP tools |
 | `persistent_state` | `false` | Keep Python variables between `run_code` calls |
 | `timeout` | 30 | Seconds per `run_code` (paused while waiting for approval; the sandbox is reset if exceeded) |
@@ -97,12 +134,13 @@ Per server:
 | `max_tool_calls` | 200 | Upstream calls allowed per `run_code` |
 | `max_output_chars` | 20000 | Output returned to the LLM is truncated beyond this |
 | `inline_catalog_tokens` | 1500 | If all signatures fit, embed them and expose only `run_code` |
+| `inline_signatures_tokens` | 600 | Otherwise embed one-line signatures of every tool if they fit |
 | `inline_names_tokens` | 1500 | Otherwise embed the tool-name list if it fits |
 | `max_search_results` / `max_description_chars` | 8 / 600 | Search output size |
 | `usage_tracking` / `usage_db` | `true` / `~/.codemode-mcp/usage.db` | Token accounting for the dashboard (counts only) |
 | `tokenizer` | `auto` | `tiktoken` if installed, else ~4 chars per token |
 | `audit_log` | none | JSONL file recording each run's code, upstream calls (with arguments) and output |
-| `memory_mb` | 512 | V8 heap limit of the sandbox process |
+| `memory_mb` | 512 | Memory a script may use: Python gets a `MemoryError` at the limit, and a sandbox that grows well past it is restarted |
 
 ## Use it
 
@@ -118,7 +156,8 @@ The proxy exposes:
 - upstream **prompts and resources**, passed through unchanged.
 
 `codemode-mcp serve --transport http --port 8000` serves Streamable HTTP, with the
-dashboard at `/dashboard/`.
+dashboard at `/dashboard/`. It listens on this machine only; any other `--host` needs an
+access token in `CODEMODE_TOKEN`, which clients send as `Authorization: Bearer <token>`.
 
 ### 2. As a Python library, with any LLM
 
@@ -177,7 +216,7 @@ codemode-mcp benchmark -c mcp.json -m gpt-4.1-mini "Find my 3 biggest customers 
 ```
 
 The dashboard shows:
-- tokens used by Code Mode against a conservative estimate for classic MCP;
+- tokens used by Code Mode against a lower-bound estimate for classic MCP;
 - savings per day, by call type and by tool;
 - recent activity;
 - measured benchmarks.
@@ -240,14 +279,15 @@ attempts: files, env, network, processes, NODEFS mounts and dynamic `import()`.
 
 ```bash
 docker build -t codemode-mcp .
-docker run -p 8000:8000 -v $PWD/mcp.json:/config/mcp.json codemode-mcp     # http://localhost:8000/mcp
+docker run -p 127.0.0.1:8000:8000 -e CODEMODE_TOKEN -v $PWD/mcp.json:/config/mcp.json codemode-mcp
+# http://localhost:8000/mcp, with the header  Authorization: Bearer $CODEMODE_TOKEN
 ```
 
 ## Development
 
 ```bash
 uv sync --all-extras
-uv run pytest                      # 32 tests: sandbox, security, OAuth, approvals, proxy, usage, benchmark...
+uv run pytest                      # 48 tests: sandbox, security, OAuth, approvals, proxy, usage, benchmark...
 uv run ruff check . && uv run ruff format --check .
 uv run python examples/benchmark.py
 ```

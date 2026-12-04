@@ -99,7 +99,9 @@ Restart the client afterwards. Supported `--from` values: `claude`, `cursor`, `v
     codemode-mcp serve -c mcp.json --transport http --port 8000
     ```
     Point the client at `http://127.0.0.1:8000/mcp`. The dashboard is at
-    `http://127.0.0.1:8000/dashboard/`.
+    `http://127.0.0.1:8000/dashboard/`. This listens on your own machine only. To reach it
+    from another machine you must set an access token; see
+    [Running as a shared HTTP service](deployment.md#running-as-a-shared-http-service).
 
 ## Watching savings while the client runs
 

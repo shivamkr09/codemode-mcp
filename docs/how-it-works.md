@@ -43,10 +43,13 @@ needs:
 | Catalog size | Tools exposed | What's in the description |
 |---|---|---|
 | Small: stubs fit in `inline_catalog_tokens` (1,500) | `run_code` only | Every stub, so the model can call tools straight away |
+| Small to medium: one-line signatures fit in `inline_signatures_tokens` (600) | `search_tools` + `run_code` | Every tool's parameters, one line each, so the first script needs no look-up |
 | Medium: names fit in `inline_names_tokens` (1,500) | `search_tools` + `run_code` | Every tool name, grouped by server |
 | Large: thousands of tools | `search_tools` + `run_code` | Server names and tool counts |
 
-`search_tools("create issue")` returns the stubs of the best matches. It uses BM25-style
+`search_tools("create issue")` returns the stubs of the best matches. Exact names fetch
+specific tools in one call (`search_tools("git.git_log git.git_show")`), and a server name
+lists everything on that server, one line per tool. It uses BM25-style
 keyword ranking over names, descriptions and parameters, so the model only reads the
 signatures it needs.
 

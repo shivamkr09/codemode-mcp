@@ -24,12 +24,12 @@ codemode-mcp usage --clear                 # delete recorded data
 codemode-mcp usage (last 7 days)  -  /home/me/.codemode-mcp/usage.db
 
   Code Mode calls                       2    upstream tool calls 15
-  Code Mode tokens                  1,096
-  Classic MCP (estimate)           14,139
-  Saved                            13,043    (92.2%)
+  Code Mode tokens                  1,074
+  Classic MCP (estimate)           10,845
+  Saved                             9,771    (90.1%)
 
   by type        calls     Code Mode   classic est.
-  run_code           2         1,096         14,139
+  run_code           2         1,074         10,845
 
   top tools: shop.list_customers (2), shop.get_orders (1)
 ```
@@ -61,18 +61,31 @@ or about 4 characters per token otherwise.
 
 | Call | Code Mode (actual) | Classic MCP (estimate) |
 |---|---|---|
-| `run_code` | Code Mode tool definitions + the code + the output returned to the model | For **each** upstream call: classic tool definitions (all tools) + call arguments + the full raw result |
+| `run_code` | Code Mode tool definitions + the code + the output returned to the model | Classic tool definitions (all tools) **once per run**, plus each upstream call's arguments and full raw result. A run with no upstream calls counts as 0 |
 | `search_tools` | Definitions + query + results | 0, because classic clients don't need to search |
 | Direct tool | Code Mode definitions + arguments + result | Classic definitions + arguments + result |
 
 The estimate is deliberately **conservative**:
 
-- It assumes one LLM turn per upstream call, but doesn't count conversation history
-  re-sent on later turns. Real classic agents re-send every earlier result on every turn,
-  which usually costs far more.
+- It charges the classic tool definitions once per `run_code`, as if a classic agent had
+  issued all of that run's upstream calls as parallel tool calls in a single LLM turn.
+  Real agents need a new turn, carrying the definitions again, whenever one call depends
+  on the result of another.
+- It doesn't count conversation history re-sent on later turns. Real classic agents
+  re-send every earlier result on every turn, which usually costs far more.
 - It ignores the model's output tokens. These are often larger in classic mode, because
   the model has to repeat data between calls.
 - It assumes a classic client would have made exactly the same upstream calls.
+
+What it does not model, in either direction:
+
+- **Prompt caching.** Providers bill cached tool definitions at a discount, so the saving
+  in money on the definitions part is smaller than the saving in raw tokens.
+- **Clients that defer tool definitions.** If your client already loads tool schemas on
+  demand (tool search), it doesn't send every definition on every request, and the
+  definitions part of the saving shrinks accordingly.
+
+Estimates count raw tokens only. For numbers from a real model, use a benchmark.
 
 ### 2. Measurements (real LLM runs) { #benchmarks }
 

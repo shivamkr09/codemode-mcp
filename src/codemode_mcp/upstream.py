@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import ast
 import asyncio
 import base64
 import contextlib
 import json
 import logging
+import shutil
 from contextlib import AsyncExitStack
 from typing import Any
 
@@ -57,7 +59,10 @@ def result_to_value(result: types.CallToolResult, wrapped: bool = False) -> Any:
                     values.append(json.loads(stripped))
                     continue
                 except json.JSONDecodeError:
-                    pass
+                    literal = _python_literal(stripped)
+                    if literal is not None:
+                        values.append(literal)
+                        continue
             values.append(text)
         elif isinstance(c, (types.ImageContent, types.AudioContent)):
             values.append(
@@ -73,6 +78,18 @@ def result_to_value(result: types.CallToolResult, wrapped: bool = False) -> Any:
     if not values:
         return None
     return values[0] if len(values) == 1 else values
+
+
+def _python_literal(text: str) -> Any:
+    """Parse text such as ``[{'id': 1}]``. Servers written in Python often return ``str(rows)``,
+    which is not JSON; without this a script receives a string where it expects a list."""
+    if text[:1] not in ("{", "[") or len(text) > 2_000_000:
+        return None
+    try:
+        value = ast.literal_eval(text)
+    except (ValueError, SyntaxError, MemoryError, RecursionError):
+        return None
+    return value if isinstance(value, (list, dict)) else None
 
 
 def _is_number(s: str) -> bool:
@@ -179,6 +196,13 @@ class Upstreams:
         assert self._stack is not None
         if cfg.transport == "stdio":
             assert cfg.command
+            bare = not any(sep in cfg.command for sep in ("/", "\\"))
+            if bare and shutil.which(cfg.command, path=(cfg.env or {}).get("PATH")) is None:
+                raise RuntimeError(
+                    f"Failed to connect to MCP server {cfg.name!r}: the command {cfg.command!r} was not found. "
+                    "Write its full path in the config. For a Python server that is often 'python3', or the "
+                    "python inside your virtual environment."
+                )
             target: Any = StdioServerParameters(command=cfg.command, args=cfg.args, env=cfg.env, cwd=cfg.cwd)
         else:
             auth = None
@@ -194,7 +218,15 @@ class Upstreams:
         try:
             return await self._stack.enter_async_context(Client(target, read_timeout_seconds=self.tool_call_timeout))
         except Exception as e:
-            raise RuntimeError(f"Failed to connect to MCP server {cfg.name!r}: {e}") from e
+            cause: BaseException = e
+            while isinstance(cause, BaseExceptionGroup) and cause.exceptions:
+                cause = cause.exceptions[0]  # say what went wrong, not that "a task group failed"
+            detail = str(cause) or type(cause).__name__
+            if cfg.transport == "stdio" and "closed" in detail.lower():
+                # The server's own error went to its stderr; the quickest way to see it is to run it.
+                command = " ".join([cfg.command or "", *cfg.args])
+                detail = f"the server process stopped before it answered. Run it yourself to see why: {command}"
+            raise RuntimeError(f"Failed to connect to MCP server {cfg.name!r}: {detail}") from e
 
     @staticmethod
     async def _list_tools(client: Client) -> list[types.Tool]:

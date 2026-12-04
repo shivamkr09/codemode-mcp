@@ -15,6 +15,7 @@ from typing import Any
 
 from .config import Config, ConfigError
 from .core import CodeMode, default_config_path
+from .httpauth import HttpAuthError, resolve_token
 
 
 def _config_arg(value: str | None) -> str:
@@ -208,6 +209,7 @@ async def _usage(args: argparse.Namespace) -> None:
 async def _dashboard(args: argparse.Namespace) -> None:
     from .dashboard import serve_dashboard
 
+    token = resolve_token(args.host, args.token_env)
     store = _usage_store(args.config)
     url = f"http://{args.host}:{args.port}/"
     print(f"codemode-mcp dashboard: {url}  (data: {store.path})  Ctrl+C to stop")
@@ -215,7 +217,7 @@ async def _dashboard(args: argparse.Namespace) -> None:
         import webbrowser
 
         asyncio.get_running_loop().call_later(1.0, webbrowser.open, url)
-    await serve_dashboard(store, host=args.host, port=args.port)
+    await serve_dashboard(store, host=args.host, port=args.port, token=token)
 
 
 async def _init(args: argparse.Namespace) -> None:
@@ -297,6 +299,11 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--dashboard-port", type=int, help="Also serve the usage dashboard on this port")
+    p.add_argument(
+        "--token-env",
+        default="CODEMODE_TOKEN",
+        help="Env var holding the access token for HTTP (required when --host is not localhost)",
+    )
 
     p = add("stats", "Compare tool-definition token cost: classic MCP vs Code Mode")
     p.add_argument("--json", action="store_true")
@@ -309,6 +316,11 @@ def main(argv: list[str] | None = None) -> None:
     p = add("dashboard", "Open the local savings dashboard in your browser")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8765)
+    p.add_argument(
+        "--token-env",
+        default="CODEMODE_TOKEN",
+        help="Env var holding the access token for HTTP (required when --host is not localhost)",
+    )
     p.add_argument("--no-open", action="store_true")
 
     p = add("benchmark", "Run a prompt via classic MCP and via Code Mode with a real LLM; compare measured tokens")
@@ -358,6 +370,7 @@ def main(argv: list[str] | None = None) -> None:
             host=args.host,
             port=args.port,
             dashboard_port=args.dashboard_port,
+            token_env=args.token_env,
         )
     else:
         runner = {
@@ -377,6 +390,8 @@ def main(argv: list[str] | None = None) -> None:
         asyncio.run(runner)
     except ConfigError as e:
         raise SystemExit(f"Config error: {e}") from None
+    except HttpAuthError as e:
+        raise SystemExit(f"Error: {e}") from None
     except (FileNotFoundError, ValueError) as e:
         if args.verbose:
             raise

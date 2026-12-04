@@ -10,6 +10,10 @@ exclude_docs: |
 
 theme:
   name: material
+  custom_dir: overrides
+  font:
+    text: Lexend
+    code: JetBrains Mono
   features:
     - navigation.instant
     - navigation.tracking
@@ -27,24 +31,63 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
-      accent: teal
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-night
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
-      accent: teal
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
   icon:
     logo: material/code-braces-box
 
+extra_css:
+  - stylesheets/theme.css
+
+extra:
+  release: "0.3.0"
+  header_links:
+    - name: Guides
+      url: guides/mcp-clients/
+    - name: Reference
+      url: reference/cli/
+    - name: Benchmarks
+      url: benchmarks/
+    - name: GitHub
+      url: https://github.com/roy-shivam164/codemode-mcp
+  cta:
+    name: Get started
+    url: start/first-run/
+  quick_links:
+    - name: Documentation
+      icon: material/book-open-page-variant
+      url: start/what-is-code-mode/
+    - name: Benchmarks
+      icon: material/chart-box
+      url: benchmarks/
+    - name: Changelog
+      icon: material/history
+      url: changelog/
+    - name: GitHub
+      icon: fontawesome/brands/github
+      url: https://github.com/roy-shivam164/codemode-mcp
+    - name: PyPI
+      icon: fontawesome/brands/python
+      url: https://pypi.org/project/codemode-mcp/
+
 nav:
   - Home: index.md
-  - Getting started: getting-started.md
+  - Start here:
+      - What is Code Mode?: start/what-is-code-mode.md
+      - Your first run: start/first-run.md
+      - Connect your AI app: start/connect-your-app.md
+      - Your first Python agent: start/first-agent.md
+  - Install and configure: getting-started.md
   - How it works: how-it-works.md
   - Guides:
       - Use with MCP clients: guides/mcp-clients.md
@@ -54,14 +97,17 @@ nav:
       - Approvals & safety: guides/approvals.md
       - Hybrid tools, state & resources: guides/advanced.md
       - Docker & deployment: guides/deployment.md
-  - Monitoring savings: monitoring.md
+  - Measure:
+      - Benchmarks: benchmarks.md
+      - Monitoring savings: monitoring.md
   - Reference:
       - CLI: reference/cli.md
       - Python API: reference/api.md
-  - Security: security.md
-  - FAQ & troubleshooting: faq.md
-  - Changelog: changelog.md
-  - Contributing: contributing.md
+  - Project:
+      - Security: security.md
+      - FAQ & troubleshooting: faq.md
+      - Changelog: changelog.md
+      - Contributing: contributing.md
 
 markdown_extensions:
   - admonition

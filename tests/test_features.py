@@ -9,11 +9,14 @@ import urllib.request
 from pathlib import Path
 from types import SimpleNamespace as NS
 
+import mcp_types
 from mcp import Client
 from mcp.client.stdio import StdioServerParameters
 
 from codemode_mcp import CodeMode, UsageStore
 from codemode_mcp.benchmark import run_benchmark
+from codemode_mcp.upstream import result_to_value
+from codemode_mcp.usage import Tokenizer, UsageTracker
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMO = str(ROOT / "examples" / "demo_server.py")
@@ -34,6 +37,48 @@ def _free_port() -> int:
         return s.getsockname()[1]
 
 
+# -- instructions for the model ------------------------------------------------------
+
+
+async def test_instructions_use_real_tool_names_and_forbid_local_io():
+    async with CodeMode({"mcpServers": SERVERS, "codemode": {"usage_tracking": False}}) as cm:
+        run_code = next(d for d in cm.tool_definitions() if d["name"] == "run_code")["description"]
+        for text in (run_code, cm.system_prompt):
+            assert "server.tool_name" not in text  # a placeholder that models copied literally
+            assert "await shop." in text  # a call that really exists in this catalog
+        assert "subprocess" in run_code and "sqlite3" in run_code
+
+
+async def test_hint_when_a_script_ignores_the_tools():
+    async with CodeMode({"mcpServers": SERVERS, "codemode": {"usage_tracking": False}}) as cm:
+        # The mistake small models made in the benchmark: treating the sandbox as a normal machine.
+        failed = await cm.run_code("import subprocess\nsubprocess.check_output(['git', 'log'])")
+        assert failed.startswith("Error:") and "Hint: this script called no tools" in failed and "shop" in failed
+        # The dangerous variant: no error, and a wrong conclusion about the real data.
+        quiet = await cm.run_code("import os\nos.path.exists('shop.db')")
+        assert quiet.startswith("false") and "Hint: this script called no tools" in quiet
+        forgot_await = await cm.run_code("shop.list_customers(country='IN')")
+        assert "Hint: a tool call was not awaited" in forgot_await
+        assert "Hint:" not in await cm.run_code(TOP3)
+        assert "Hint:" not in await cm.run_code("1 + 1")
+
+
+async def test_search_fetches_several_tools_by_name():
+    async with CodeMode({"mcpServers": SERVERS, "codemode": {"usage_tracking": False}}) as cm:
+        hits = cm.catalog.search("shop.list_customers, shop.get_orders")
+        assert [t.qualified_name for t in hits] == ["shop.list_customers", "shop.get_orders"]
+
+
+def test_python_literal_results_become_values():
+    # Servers written in Python often return str(rows), which is not JSON.
+    result = mcp_types.CallToolResult(content=[mcp_types.TextContent(type="text", text="[{'id': 1, 'name': 'Ada'}]")])
+    assert result_to_value(result) == [{"id": 1, "name": "Ada"}]
+    plain = mcp_types.CallToolResult(content=[mcp_types.TextContent(type="text", text="[draft] not a literal")])
+    assert result_to_value(plain) == "[draft] not a literal"
+    code = mcp_types.CallToolResult(content=[mcp_types.TextContent(type="text", text="[__import__('os').getcwd()]")])
+    assert result_to_value(code) == "[__import__('os').getcwd()]"  # never evaluated, only parsed
+
+
 # -- usage tracking & dashboard ------------------------------------------------------
 
 
@@ -44,6 +89,8 @@ async def test_usage_tracking_records_estimates_and_summaries(tmp_path):
         ev = cm.last_event
         assert ev.kind == "run_code" and ev.upstream_calls == len(cm.last_run.calls) > 5
         assert ev.classic_tokens > 3 * ev.codemode_tokens  # raw orders never reach the model
+        # Definitions are charged once for the run, not once per upstream call.
+        assert ev.classic_tokens < ev.upstream_calls * cm.tracker.classic_defs_tokens
         cm.search_tools("orders")
         cm.record_llm_usage("fake-model", 1000, 50)
         session = cm.usage()
@@ -58,6 +105,21 @@ async def test_usage_tracking_records_estimates_and_summaries(tmp_path):
     assert len(s["by_day"]) == 1
     events = store.recent()
     assert len(events) == 3 and all("code" not in json.dumps(e["details"]) for e in events)
+
+
+def test_classic_estimate_charges_definitions_once_per_run():
+    tracker = UsageTracker(None, Tokenizer("chars"))
+    tracker.set_definitions([{"name": "tool", "description": "x" * 4000}], [])
+    defs = tracker.classic_defs_tokens
+    payload = sum(tracker.classic_payload_cost({"id": i}, {"ok": True}) for i in range(10))
+    # Ten upstream calls in one run_code: definitions count once, not once per call.
+    assert tracker.classic_run_cost(payload, 10) == defs + payload < 2 * defs
+    # A run that made no upstream calls has no classic equivalent to compare against.
+    assert tracker.classic_run_cost(0, 0) == 0
+    # A single call that is its own classic turn still carries the definitions.
+    assert tracker.classic_call_cost({"id": 1}, {"ok": True}) == defs + tracker.classic_payload_cost(
+        {"id": 1}, {"ok": True}
+    )
 
 
 async def test_usage_tracking_can_be_disabled(tmp_path):
@@ -321,7 +383,12 @@ def test_init_imports_and_installs_client_config(tmp_path):
     servers = clients.import_servers(kind, path)
     out = tmp_path / "mcp.json"
     clients.write_codemode_config(servers, out)
-    assert set(json.loads(out.read_text())["mcpServers"]) == {"shop", "web"}
+    written = json.loads(out.read_text())
+    assert set(written["mcpServers"]) == {"shop", "web"}
+    assert "@destructive" in written["codemode"]["require_approval"]  # new configs ask before destructive calls
+    # ...but an existing codemode block is the user's and is left alone.
+    out.write_text(json.dumps({"mcpServers": {}, "codemode": {"timeout": 5}}))
+    assert clients.write_codemode_config(servers, out)["codemode"] == {"timeout": 5}
 
     backup = clients.install_into_client(kind, path, out)
     installed = json.loads(claude.read_text())

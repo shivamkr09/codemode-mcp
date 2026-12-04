@@ -131,6 +131,13 @@ class Settings:
     """If every tool signature fits in this many tokens, they are embedded directly in the
     ``run_code`` description and ``search_tools`` is not exposed (one round-trip saved)."""
 
+    inline_signatures_tokens: int = 600
+    """Otherwise, if one-line signatures of every tool fit in this budget they are embedded, so the
+    model can write its first script without a ``search_tools`` round-trip. They are sent with every
+    request, so this trades tokens for turns: in our benchmark (46 tools, about 1,150 tokens of
+    signatures) embedding them cut turns by a fifth and raised tokens by a tenth. Raise it if
+    latency matters more to you than tokens; set it to 0 to turn it off."""
+
     inline_names_tokens: int = 1_500
     """Otherwise, if the list of tool names fits in this budget it is embedded so the model
     knows what exists; full signatures come from ``search_tools``."""
@@ -150,7 +157,10 @@ class Settings:
     """Hybrid mode: ``server.tool`` names (globs allowed) also exposed directly as regular tools."""
 
     require_approval: list[str] = field(default_factory=list)
-    """``server.tool`` globs (e.g. ``"*.delete_*"``) that need human approval before each call."""
+    """``server.tool`` globs (e.g. ``"*.delete_*"``) that need human approval before each call.
+    The entry ``"@destructive"`` covers every tool its own server marks as destructive.
+    ``codemode-mcp init`` writes a starting list; the library default is empty because a program
+    that embeds Code Mode has to supply the way to ask (``approval_callback``)."""
 
     usage_tracking: bool = True
     """Record token accounting (counts only, never content) for ``codemode-mcp usage`` / dashboard."""

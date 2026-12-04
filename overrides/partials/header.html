@@ -1,0 +1,52 @@
+{#- Header for the codemode-mcp docs: wordmark, version, search, section links and a call to action. -#}
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
+    <label class="md-header__button md-icon" for="__drawer">
+      {% set icon = config.theme.icon.menu or "material/menu" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+    </label>
+    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" class="cm-wordmark" aria-label="{{ config.site_name }} home" data-md-component="logo">
+      {{ config.site_name }}
+    </a>
+    {% if config.extra.release %}
+      <a class="cm-version" href="{{ 'changelog/' | url }}" title="Changelog">v{{ config.extra.release }}</a>
+    {% endif %}
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic"><span class="md-ellipsis">{{ config.site_name }}</span></div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">{{ page.meta.title if page.meta and page.meta.title else page.title }}</span>
+        </div>
+      </div>
+    </div>
+    {% if "material/search" in config.plugins %}
+      {% set search = config.plugins["material/search"] | attr("config") %}
+      {% if search.enabled %}
+        <label class="md-header__button md-icon" for="__search">
+          {% set icon = config.theme.icon.search or "material/magnify" %}
+          {% include ".icons/" ~ icon ~ ".svg" %}
+        </label>
+        {% include "partials/search.html" %}
+      {% endif %}
+    {% endif %}
+    <div class="cm-spacer"></div>
+    {% if config.extra.header_links %}
+      <div class="cm-links">
+        {% for link in config.extra.header_links %}
+          <a href="{{ link.url | url }}">{{ link.name }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if config.theme.palette %}
+      {% if not config.theme.palette is mapping %}
+        {% include "partials/palette.html" %}
+      {% endif %}
+    {% endif %}
+    {% if not config.theme.palette is mapping %}
+      {% include "partials/javascripts/palette.html" %}
+    {% endif %}
+    {% if config.extra.cta %}
+      <a class="cm-cta" href="{{ config.extra.cta.url | url }}">{{ config.extra.cta.name }}</a>
+    {% endif %}
+  </nav>
+</header>

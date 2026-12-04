@@ -20,7 +20,25 @@ return the upstream result unchanged. They are still available inside `run_code`
 
 ## Persistent state
 
-By default each `run_code` starts with an empty namespace. With
+Models work the way people do in a notebook: fetch something, look at it, then process it
+in the next script. If every script starts from nothing, the model has to fetch everything
+again each time, or writes a follow-up that fails because its variable is gone. In our
+[benchmark](../benchmarks.md) that was the most common mistake after the first fix.
+
+**In the Python agent loops this is handled for you.** `run_openai` and `run_anthropic`
+keep variables for the length of one conversation and clear them when it ends. In your own
+loop, wrap the conversation:
+
+```python
+async with cm.conversation():          # variables last until this block ends
+    ...                                # your tool-calling loop
+```
+
+**In the MCP proxy it is off by default**, because the proxy cannot tell where one
+conversation ends and the next begins. In our [benchmark](../benchmarks.md) turning it on
+made no measurable difference, because a script that uses a variable from an earlier script
+is told what happened and corrects itself. It is still convenient when you work through
+data over several turns, and safe when the proxy serves a single user over stdio. With
 
 ```json
 {"codemode": {"persistent_state": true}}
