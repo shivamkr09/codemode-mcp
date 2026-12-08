@@ -1,0 +1,239 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "proxy",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 2,
+  "completed_runs": 2,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "time-lookup",
+      "title": "What time is it in Tokyo?",
+      "shape": "1 tool call, tiny result",
+      "expectation": "none",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 3,
+        "tool_calls": 2,
+        "input_tokens": 3111,
+        "cached_tokens": 0,
+        "output_tokens": 189,
+        "total_tokens": 3300,
+        "cost_usd": 0.006084000000000001,
+        "seconds": 26.84
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    },
+    {
+      "scenario": "git-history",
+      "title": "Commit count and first commit",
+      "shape": "1 tool call, small result",
+      "expectation": "none",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 6,
+        "tool_calls": 5,
+        "input_tokens": 15541,
+        "cached_tokens": 528,
+        "output_tokens": 1377,
+        "total_tokens": 16918,
+        "cost_usd": 0.0328866,
+        "seconds": 127.43
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "time-lookup",
+      "mode": "proxy",
+      "answer": "02:24",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3111,
+      "output_tokens": 189,
+      "seconds": 26.84,
+      "cached_tokens": 0,
+      "total_tokens": 3300,
+      "cost_usd": 0.006084000000000001,
+      "correct": true,
+      "truth": "02:24",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "time.get_current_time"
+          },
+          "output": "```python\nclass time:\n    async def get_current_time(*, timezone: str = 'Asia/Kolkata') -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}:\n        \"\"\"Get current time in a specific timezone\n        Args:\n          timezone: IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await time.get_current_time(timezone='Asia/Tokyo')\nres"
+          },
+          "output": "{\"timezone\": \"Asia/Tokyo\", \"datetime\": \"2026-12-09T02:24:14+09:00\", \"day_of_week\": \"Wednesday\", \"is_dst\": false}"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "git-history",
+      "mode": "proxy",
+      "answer": "On the current branch (`bench/gemini-4`):\n\n- **Total commits:** **14**\n- **Subject line of the first (oldest) commit (`cc985785f5f3b9d36247e30dd90b345be30aa111`):**\n  `codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring`",
+      "turns": 6,
+      "tool_calls": 5,
+      "input_tokens": 15541,
+      "output_tokens": 1377,
+      "seconds": 127.43,
+      "cached_tokens": 528,
+      "total_tokens": 16918,
+      "cost_usd": 0.0328866,
+      "correct": true,
+      "truth": {
+        "commits": 14,
+        "oldest_subject": "codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring"
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_log git.git_status git.git_branch filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass git:\n    async def git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None) -> Any:\n        \"\"\"Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.\n        Args:\n          repo_path: The path to the Git repository.\n          max_count: Maximum number of commits to show. Must be at least 1.\n          start_timestamp: Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute date…\n          end_timestamp: Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dat…\n        \"\"\"\n\n    async def git_status(repo_path: str) -> Any:\n        \"\"\"Shows the working tree status\n        Args:\n          repo_path: The path to the Git repository.\n        \"\"\"\n\n    async def git_branch(repo_path: str, branch_type: str, *, contains: str | None = None, not_contains: str | None = None) -> Any:\n        \"\"\"List Git branches\n        Args:\n          repo_path: The path to the Git repository.\n          branch_type: Whether "
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(\"Allowed dirs:\", dirs)\n# Try parsing or using the path\nrepo_path = \".\"\nif isinstance(dirs, dict) and 'content' in dirs:\n    lines = [l.strip() for l in dirs['content'].splitlines() if l.strip() and not l.startswith(\"Allowed\")]\n    if lines:\n        repo_path = lines[0]\nelif isinstance(dirs, str):\n    lines = [l.strip() for l in dirs.splitlines() if l.strip() and not l.startswith(\"Allowed\")]\n    if lines:\n        repo_path = lines[0]\n\nprint(\"Using repo_path:\", repo_path)\nstatus = await git.git_status(repo_path=repo_path)\nprint(\"Status:\", str(status)[:500])\n\nlog = await git.git_log(repo_path=repo_path, max_count=100000)\nprint(\"Type of log:\", type(log))\nprint(\"Log sample:\", str(log)[:500])\nprint(\"Log end:\", str(log)[-500:])\n"
+          },
+          "output": "Allowed dirs: {'content': 'Allowed directories:\\n<repo>'}\nUsing repo_path: <repo>\nStatus: Repository status:\nOn branch bench/gemini-4\nYour branch is up to date with '<git user>/main'.\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tbenchmarks/results/google-gemini-4-hydrogen-a.json\n\tbenchmarks/results/google-gemini-4-hydrogen-b.json\n\tbenchmarks/results/google-gemini-4-hydrogen-c.json\n\tbenchmarks/results/google-gemini-4-hydrogen-d.json\n\tbenchmarks/results/google-gemini-4-hydrogen-p1.json\n\tbenchmarks/results/google-gemini-4-hydrogen-p2.json\n\tbenchmar\nType of log: <class 'str'>\nLog sample: Commit history:\nCommit: ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\nAuthor: SHIVAM KUMAR RAI\nDate: 2026-12-05 01:28:33+05:30\nMessage: Merge pull request #4 from <git user>/release/0.3.1\n\nRelease 0.3.1\n\nCommit: 04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\nAuthor: <git user>\nDate: 2026-12-05 01:27:31+05:30\nMessage: Release 0.3.1: package metadata points at the project's current home\n\nNo code changes. 0.3.0 was published with repository and issue links, and an\nauthor name, from the repository this one was\nLog end: ze line endings\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: cc985785f5f3b9d36247e30dd90b345be30aa111\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:15+05:30\nMessage: codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring\n\nSandboxed run_cod"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_show"
+          },
+          "output": "```python\nclass git:\n    async def git_show(repo_path: str, revision: str) -> Any:\n        \"\"\"Shows the contents of a commit, or of a file or directory given as <revision>:<path>\n        Args:\n          repo_path: The path to the Git repository.\n          revision: The commit to show: a branch, tag, commit SHA or relative revision (HEAD~1). <revision>:<path> shows a file's contents or a directory's listing at that revision\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import re\n\nrepo_path = \"<repo>\"\nlog = await git.git_log(repo_path=repo_path, max_count=100000)\n\ncommits = re.findall(r'^Commit:\\s+([0-9a-f]{40})\\nAuthor:\\s+.*?\\nDate:\\s+.*?\\nMessage:\\s+(.*)', log, re.MULTILINE)\nprint(\"Total commits parsed:\", len(commits))\nprint(\"Newest commit:\", commits[0])\nprint(\"Oldest commit:\", commits[-1])\n\n# Verify oldest commit has no parent by trying git_show on parent\noldest_sha = commits[-1][0]\ntry:\n    parent = await git.git_show(repo_path=repo_path, revision=f\"{oldest_sha}~1\")\n    print(\"Unexpected parent found:\", str(parent)[:200])\nexcept Exception as e:\n    print(\"No parent (confirmed root commit):\", type(e).__name__, str(e)[:200])\n"
+          },
+          "output": "Total commits parsed: 14\nNewest commit: ('ee571fb3b86e4c19ebfc185c9824cfefeea5ba82', 'Merge pull request #4 from <git user>/release/0.3.1')\nOldest commit: ('cc985785f5f3b9d36247e30dd90b345be30aa111', 'codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring')\nNo parent (confirmed root commit): ToolError git.git_show: Error executing tool git_show: Ref 'Invalid revision spec 'cc985785f5f3b9d36247e30dd90b345be30aa111~1' - not enough parent commits to reach '~1'' did not resolve to an object"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import re\n\nrepo_path = \"<repo>\"\nlog = await git.git_log(repo_path=repo_path, max_count=100)\ncommit_lines = re.findall(r'^Commit:\\s+([0-9a-f]+)', log, re.MULTILINE)\nprint(\"Count of Commit: lines:\", len(commit_lines))\nfor i, sha in enumerate(commit_lines, 1):\n    print(f\"{i}: {sha}\")\n"
+          },
+          "output": "Count of Commit: lines: 14\n1: ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\n2: 04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\n3: 6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e\n4: 9b4d49c61bd421f2b1cf9a934c5bcd9f16071880\n5: 16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03\n6: 4f24b54fe89fa850f8e41fa7542759dab7110ad0\n7: 395817fa528357783823cbbba8eeb947b4cf21f5\n8: 76c589b711ba91b7319f484d72056990ce95441d\n9: 96a4827f89282b2422b61fcf9ec754ae5729e810\n10: 3ab6fbccb04348ab2efc90a773e443245075d398\n11: 6321f21273f57aa5d3414330736abf6ac086282a\n12: 227bffccb7faa50e1e70ab7e71611c57e412f6cd\n13: be824d35b3ccf07703442fee169b4ace6c79f5c6\n14: cc985785f5f3b9d36247e30dd90b345be30aa111"
+        }
+      ],
+      "rep": 1
+    }
+  ]
+}

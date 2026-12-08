@@ -1,0 +1,284 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "unseen",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 4,
+  "completed_runs": 4,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "count-functions",
+      "title": "Count function definitions per file",
+      "shape": "read 4 files (about 440 lines) and count matching lines",
+      "expectation": "large",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 4,
+        "failed": 0,
+        "correct": 4,
+        "turns": 5.0,
+        "tool_calls": 4.0,
+        "input_tokens": 8387.5,
+        "cached_tokens": 0.0,
+        "output_tokens": 968.0,
+        "total_tokens": 9263.0,
+        "cost_usd": 0.0191475,
+        "seconds": 81.585
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "count-functions",
+      "mode": "proxy",
+      "answer": "Among the Python files directly inside `examples/`, **`examples/oauth_server.py`** contains the most function definitions, with **14** definitions.\n\nCounts across all Python files directly in `examples/`:\n- `oauth_server.py`: 14 (`__init__`, `get_client`, `register_client`, `authorize`, `load_authorization_code`, `_issue`, `exchange_authorization_code`, `load_refresh_token`, `exchange_refresh_token`, `load_access_token`, `revoke_token`, `exchange_identity_assertion`, `build`, `secret_note`)\n- `demo_server.py`: 8\n- `big_server.py`: 3\n- `benchmark.py`: 2",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 9448,
+      "output_tokens": 998,
+      "seconds": 131.04,
+      "cached_tokens": 0,
+      "total_tokens": 10446,
+      "cost_usd": 0.021657000000000003,
+      "correct": true,
+      "truth": [
+        "oauth_server.py",
+        14
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_allowed_directories filesystem.list_directory filesystem.read_multiple_files filesystem.read_text_file filesystem.search_files"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n\n    async def read_multiple_files(paths: list[str]) -> {content: str}:\n        \"\"\"Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories.\n        Args:\n          paths: Array of file paths to read. Each path must be a string pointing to a valid file within allowed directories.\n        \"\"\"\n\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles va"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "allowed = await filesystem.list_allowed_directories()\nprint(\"Allowed:\", allowed)\n"
+          },
+          "output": "Allowed: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nroot = '<repo>'\nroot_list = await filesystem.list_directory(path=root)\nprint(\"Root:\\n\", root_list['content'])\n\nexamples_dir = root + '/examples'\nex_list = await filesystem.list_directory(path=examples_dir)\nprint(\"Examples:\\n\", ex_list['content'])\n\npy_files = []\nfor line in ex_list['content'].splitlines():\n    line = line.strip()\n    if line.startswith('[FILE] ') and line.endswith('.py'):\n        fname = line[len('[FILE] '):]\n        py_files.append((fname, f\"{examples_dir}/{fname}\"))\n\ncontents = await asyncio.gather(*(filesystem.read_text_file(path=p) for _, p in py_files))\n\ncounts = []\nfor (fname, path), res in zip(py_files, contents):\n    text = res['content']\n    n = 0\n    for ln in text.splitlines():\n        s = ln.lstrip(' ')\n        if s.startswith('def ') or s.startswith('async def '):\n            n += 1\n    counts.append((n, fname))\n\ncounts.sort(reverse=True)\nprint(\"Counts:\", counts)\n"
+          },
+          "output": "Root:\n [DIR] .claude\n[FILE] .dockerignore\n[FILE] .env.local\n[DIR] .git\n[FILE] .gitattributes\n[DIR] .github\n[FILE] .gitignore\n[DIR] .pytest_cache\n[FILE] .python-version\n[DIR] .ruff_cache\n[DIR] .venv\n[FILE] .vercelignore\n[FILE] CHANGELOG.md\n[FILE] CONTRIBUTING.md\n[FILE] Dockerfile\n[FILE] LICENSE\n[FILE] README.md\n[FILE] SECURITY.md\n[DIR] benchmarks\n[DIR] build\n[DIR] dist\n[DIR] docs\n[DIR] examples\n[FILE] mkdocs.yml\n[DIR] overrides\n[FILE] pyproject.toml\n[DIR] scripts\n[DIR] site\n[DIR] src\n[DIR] tests\n[FILE] uv.lock\n[FILE] vercel.json\nExamples:\n [FILE] benchmark.py\n[FILE] big_server.py\n[FILE] demo_server.py\n[FILE] mcp.big.json\n[FILE] mcp.json\n[FILE] oauth_server.py\nCounts: [(14, 'oauth_server.py'), (8, 'demo_server.py'), (3, 'big_server.py'), (2, 'benchmark.py')]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nexamples_dir = '<repo>/examples'\nfiles = ['benchmark.py', 'big_server.py', 'demo_server.py', 'oauth_server.py']\ncontents = await asyncio.gather(*(filesystem.read_text_file(path=f\"{examples_dir}/{f}\") for f in files))\n\nfor f, res in zip(files, contents):\n    text = res['content']\n    lines_space = [ (i+1, ln) for i, ln in enumerate(text.splitlines()) if ln.lstrip(' ').startswith(('def ', 'async def ')) ]\n    lines_ws = [ (i+1, ln) for i, ln in enumerate(text.splitlines()) if ln.lstrip().startswith(('def ', 'async def ')) ]\n    print(f, len(lines_space), len(lines_ws))\n    if f == 'oauth_server.py':\n        for num, ln in lines_space:\n            print(f\"  {num}: {ln}\")\n"
+          },
+          "output": "benchmark.py 2 2\nbig_server.py 3 3\ndemo_server.py 8 8\noauth_server.py 14 14\n  29:     def __init__(self) -> None:\n  36:     async def get_client(self, client_id: str) -> OAuthClientInformationFull | None:\n  39:     async def register_client(self, client_info: OAuthClientInformationFull) -> None:\n  43:     async def authorize(self, client: OAuthClientInformationFull, params: AuthorizationParams) -> str:\n  58:     async def load_authorization_code(self, client: OAuthClientInformationFull, authorization_code: str):\n  61:     def _issue(self, client_id: str, scopes: list[str], resource: str | None) -> OAuthToken:\n  75:     async def exchange_authorization_code(\n  81:     async def load_refresh_token(self, client: OAuthClientInformationFull, refresh_token: str):\n  84:     async def exchange_refresh_token(\n  90:     async def load_access_token(self, token: str):\n  96:     async def revoke_token(self, token) -> None:\n  100:     async def exchange_identity_assertion(self, client, params):  # pragma: no cover\n  104: def build(port: int) -> tuple[MCPServer, DemoAuthProvider]:\n  118:     def secret_note() -> str:"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "count-functions",
+      "mode": "proxy",
+      "answer": "Among the Python files directly inside the `examples` directory (`benchmark.py`, `big_server.py`, `demo_server.py`, and `oauth_server.py`), **`examples/oauth_server.py`** contains the most function definitions, with **14** lines starting with `def ` or `async def ` (ignoring leading spaces).\n\nFor comparison, the counts across all four files are:\n- `oauth_server.py`: **14**\n- `demo_server.py`: **8**\n- `big_server.py`: **3**\n- `benchmark.py`: **2**",
+      "turns": 4,
+      "tool_calls": 3,
+      "input_tokens": 6837,
+      "output_tokens": 1072,
+      "seconds": 32.13,
+      "cached_tokens": 0,
+      "total_tokens": 7909,
+      "cost_usd": 0.0182955,
+      "correct": true,
+      "truth": [
+        "oauth_server.py",
+        14
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_allowed_directories filesystem.list_directory filesystem.read_text_file filesystem.read_multiple_files"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n\n    async"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "allowed = await filesystem.list_allowed_directories()\nprint(\"Allowed:\", allowed)\n\n# Let's check what's in the allowed directory\n# Often allowed returns a dict with 'content' or a string\nallowed_text = allowed['content'] if isinstance(allowed, dict) else str(allowed)\nprint(\"Allowed text:\", allowed_text)\n"
+          },
+          "output": "Allowed: {'content': 'Allowed directories:\\n<repo>'}\nAllowed text: Allowed directories:\n<repo>"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nroot_dir = \"<repo>\"\nlisting = await filesystem.list_directory(path=root_dir)\nprint(\"Root listing:\\n\", listing['content'])\n\nexamples_dir = f\"{root_dir}/examples\"\nex_listing = await filesystem.list_directory(path=examples_dir)\nprint(\"\\nExamples listing:\\n\", ex_listing['content'])\n\npy_files = []\nfor line in ex_listing['content'].splitlines():\n    line = line.strip()\n    if line.startswith(\"[FILE] \"):\n        fname = line[len(\"[FILE] \"):].strip()\n        if fname.endswith(\".py\"):\n            py_files.append(fname)\n\nprint(\"\\nPython files directly inside examples:\", py_files)\n\nasync def count_defs(fname):\n    path = f\"{examples_dir}/{fname}\"\n    res = await filesystem.read_text_file(path=path)\n    text = res['content']\n    count = 0\n    matched_lines = []\n    for l in text.splitlines():\n        stripped = l.lstrip(' \\t')\n        if stripped.startswith(\"def \") or stripped.startswith(\"async def \"):\n            count += 1\n            matched_lines.append(stripped)\n    return fname, count, matched_lines\n\nresults = await asyncio.gather(*[count_defs(f) for f in py_files])\nresults.sort(key=lambda x: x[1], reverse=True)\nfor fname, count, lines in results:\n    print(f\"{fname}: {count}\")\n    for l in lines:\n        print(f\"   {l}\")\n"
+          },
+          "output": "Root listing:\n [DIR] .claude\n[FILE] .dockerignore\n[FILE] .env.local\n[DIR] .git\n[FILE] .gitattributes\n[DIR] .github\n[FILE] .gitignore\n[DIR] .pytest_cache\n[FILE] .python-version\n[DIR] .ruff_cache\n[DIR] .venv\n[FILE] .vercelignore\n[FILE] CHANGELOG.md\n[FILE] CONTRIBUTING.md\n[FILE] Dockerfile\n[FILE] LICENSE\n[FILE] README.md\n[FILE] SECURITY.md\n[DIR] benchmarks\n[DIR] build\n[DIR] dist\n[DIR] docs\n[DIR] examples\n[FILE] mkdocs.yml\n[DIR] overrides\n[FILE] pyproject.toml\n[DIR] scripts\n[DIR] site\n[DIR] src\n[DIR] tests\n[FILE] uv.lock\n[FILE] vercel.json\n\nExamples listing:\n [FILE] benchmark.py\n[FILE] big_server.py\n[FILE] demo_server.py\n[FILE] mcp.big.json\n[FILE] mcp.json\n[FILE] oauth_server.py\n\nPython files directly inside examples: ['benchmark.py', 'big_server.py', 'demo_server.py', 'oauth_server.py']\noauth_server.py: 14\n   def __init__(self) -> None:\n   async def get_client(self, client_id: str) -> OAuthClientInformationFull | None:\n   async def register_client(self, client_info: OAuthClientInformationFull) -> None:\n   async def authorize(self, client: OAuthClientInformationFull, params: AuthorizationParams) -> str:\n   async def load_authorization_code(self, client: OAuthClientInformationFull, authorization_code: str):\n   def _issue(self, client_id: str, scopes: list[str], resource: str | None) -> OAuthToken:\n   async def exchange_authorization_code(\n   async def load_refresh_token(self, client: OAuthClientInformationFull, refresh_token: str):\n   async def exchange_refresh_token(\n   async def"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "count-functions",
+      "mode": "proxy",
+      "answer": "Among the Python files directly inside the `examples` directory, **`oauth_server.py`** contains the most function definitions, with **14** lines starting with `def ` or `async def ` (ignoring leading spaces).\n\nFor comparison across all Python files directly in `examples`:\n- `oauth_server.py`: 14\n- `demo_server.py`: 8\n- `big_server.py`: 3\n- `benchmark.py`: 2",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 8314,
+      "output_tokens": 938,
+      "seconds": 209.88,
+      "cached_tokens": 0,
+      "total_tokens": 9252,
+      "cost_usd": 0.019506000000000003,
+      "correct": true,
+      "truth": [
+        "oauth_server.py",
+        14
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_allowed_directories filesystem.list_directory filesystem.read_multiple_files filesystem.read_text_file"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n\n    async def read_multiple_files(paths: list[str]) -> {content: str}:\n        \"\"\"Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories.\n        Args:\n          paths: Array of file paths to read. Each path must be a string pointing to a valid file within allowed directories.\n        \"\"\"\n\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles va"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "allowed = await filesystem.list_allowed_directories()\nprint(allowed)\n"
+          },
+          "output": "{'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "root = '<repo>'\nexamples_dir = f'{root}/examples'\nlisting = await filesystem.list_directory(path=examples_dir)\nprint(listing['content'])\n"
+          },
+          "output": "[FILE] benchmark.py\n[FILE] big_server.py\n[FILE] demo_server.py\n[FILE] mcp.big.json\n[FILE] mcp.json\n[FILE] oauth_server.py"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nexamples_dir = '<repo>/examples'\npy_files = ['benchmark.py', 'big_server.py', 'demo_server.py', 'oauth_server.py']\n\nresults = await asyncio.gather(*[\n    filesystem.read_text_file(path=f'{examples_dir}/{name}')\n    for name in py_files\n])\n\ncounts = {}\nfor name, res in zip(py_files, results):\n    text = res['content']\n    lines = text.splitlines()\n    space_matches = [\n        (i + 1, line)\n        for i, line in enumerate(lines)\n        if line.lstrip(' ').startswith(('def ', 'async def '))\n    ]\n    ws_matches = [\n        (i + 1, line)\n        for i, line in enumerate(lines)\n        if line.lstrip().startswith(('def ', 'async def '))\n    ]\n    counts[name] = {\n        'lstrip_spaces': len(space_matches),\n        'lstrip_all_ws': len(ws_matches),\n        'sample_matches': [f'{ln}: {l.strip()[:60]}' for ln, l in space_matches[:10]],\n        'diff': len(ws_matches) - len(space_matches),\n    }\n\ncounts\n"
+          },
+          "output": "{\"benchmark.py\": {\"lstrip_spaces\": 2, \"lstrip_all_ws\": 2, \"sample_matches\": [\"42: async def replay(cm: CodeMode) -> None:\", \"73: async def main() -> None:\"], \"diff\": 0}, \"big_server.py\": {\"lstrip_spaces\": 3, \"lstrip_all_ws\": 3, \"sample_matches\": [\"56: def make_tool(action: str, resource: str):\", \"57: def tool(\", \"80: def build(n: int) -> MCPServer:\"], \"diff\": 0}, \"demo_server.py\": {\"lstrip_spaces\": 8, \"lstrip_all_ws\": 8, \"sample_matches\": [\"68: def list_customers(country: str | None = None, tier: Literal\", \"76: def get_orders(customer_id: int) -> list[dict]:\", \"84: def get_product(product_id: int) -> str:\", \"93: def send_email(to: str, subject: str, body: str) -> str:\", \"100: def sent_email_count() -> int:\", \"106: def delete_customer(customer_id: int) -> str:\", \"112: def refund_policy() -> str:\", \"117: def customer_report(country: str) -> str:\"], \"diff\": 0}, \"oauth_server.py\": {\"lstrip_spaces\": 14, \"lstrip_all_ws\": 14, \"sample_matches\": [\"29: def __init__(self) -> None:\", \"36: async def get_client(self, client_id: str) -> OAuthClientInf\", \"39: async def register_client(self, client_info: OAuthClientInfo\", \"43: async def authorize(self, client: OAuthClientInformationFull\", \"58: async def load_authorization_code(self, client: OAuthClientI\", \"61: def _issue(self, client_id: str, scopes: list[str], resource\", \"75: async def exchange_authorization_code(\", \"81: async def load_refresh_token(self, client: OAuthClientInform\", \"84: async def exchange_refresh_token(\", \"90: async def loa"
+        }
+      ],
+      "rep": 3
+    },
+    {
+      "scenario": "count-functions",
+      "mode": "proxy",
+      "answer": "Among the Python files directly inside the `examples` directory (`benchmark.py`, `big_server.py`, `demo_server.py`, and `oauth_server.py`), **`oauth_server.py`** contains the most function definitions, with **14** (`def ` or `async def `, ignoring leading spaces).\n\nFor comparison, the counts across all Python files in `examples/` are:\n- `oauth_server.py`: 14\n- `demo_server.py`: 8\n- `big_server.py`: 3\n- `benchmark.py`: 2",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 8461,
+      "output_tokens": 813,
+      "seconds": 15.86,
+      "cached_tokens": 0,
+      "total_tokens": 9274,
+      "cost_usd": 0.018789,
+      "correct": true,
+      "truth": [
+        "oauth_server.py",
+        14
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_allowed_directories filesystem.list_directory filesystem.read_multiple_files filesystem.read_file"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n\n    async def read_multiple_files(paths: list[str]) -> {content: str}:\n        \"\"\"Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories.\n        Args:\n          paths: Array of file paths to read. Each path must be a string pointing to a valid file within allowed directories.\n        \"\"\"\n\n    async def read_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file as text. DEPRECATED: Use read_text_file inste"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.read_text_file filesystem.search_files"
+          },
+          "output": "```python\nclass filesystem:\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n\n    async def search_files(path: str, pattern: str, *, excludePatterns: list[str] = []) -> {content: str}:\n        \"\"\"Recursively search for files and directories matching a pattern. The patterns should be glob-style patterns that match paths relative to the working directory. Use pattern like '*.ext' to match files in current directory, and '**/*.ext' to match files in all subdirectories. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nallowed = await filesystem.list_allowed_directories()\nprint(\"Allowed:\", allowed)\n"
+          },
+          "output": "Allowed: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nbase = \"<repo>\"\nroot_list = await filesystem.list_directory(path=base)\nprint(\"Root:\", root_list)\n\nex_path = f\"{base}/examples\"\nex_list = await filesystem.list_directory(path=ex_path)\nprint(\"Examples:\", ex_list)\n\npy_files = []\nfor line in ex_list[\"content\"].splitlines():\n    line = line.strip()\n    if line.startswith(\"[FILE] \") and line.endswith(\".py\"):\n        fname = line[len(\"[FILE] \"):]\n        py_files.append((fname, f\"{ex_path}/{fname}\"))\n\ncontents = await asyncio.gather(*[filesystem.read_text_file(path=p) for _, p in py_files])\n\nresults = []\nfor (fname, path), res in zip(py_files, contents):\n    text = res[\"content\"]\n    count = 0\n    for line in text.splitlines():\n        stripped = line.lstrip(\" \\t\") # ignoring leading spaces (or lstrip(' '))\n        if stripped.startswith(\"def \") or stripped.startswith(\"async def \"):\n            count += 1\n    # Also check lstrip(\" \") specifically in case tabs matter\n    count_spaces_only = sum(1 for line in text.splitlines() if line.lstrip(\" \").startswith(\"def \") or line.lstrip(\" \").startswith(\"async def \"))\n    results.append((count, count_spaces_only, fname))\n\nresults.sort(reverse=True)\nprint(\"Results:\", results)\n"
+          },
+          "output": "Root: {'content': '[DIR] .claude\\n[FILE] .dockerignore\\n[FILE] .env.local\\n[DIR] .git\\n[FILE] .gitattributes\\n[DIR] .github\\n[FILE] .gitignore\\n[DIR] .pytest_cache\\n[FILE] .python-version\\n[DIR] .ruff_cache\\n[DIR] .venv\\n[FILE] .vercelignore\\n[FILE] CHANGELOG.md\\n[FILE] CONTRIBUTING.md\\n[FILE] Dockerfile\\n[FILE] LICENSE\\n[FILE] README.md\\n[FILE] SECURITY.md\\n[DIR] benchmarks\\n[DIR] build\\n[DIR] dist\\n[DIR] docs\\n[DIR] examples\\n[FILE] mkdocs.yml\\n[DIR] overrides\\n[FILE] pyproject.toml\\n[DIR] scripts\\n[DIR] site\\n[DIR] src\\n[DIR] tests\\n[FILE] uv.lock\\n[FILE] vercel.json'}\nExamples: {'content': '[FILE] benchmark.py\\n[FILE] big_server.py\\n[FILE] demo_server.py\\n[FILE] mcp.big.json\\n[FILE] mcp.json\\n[FILE] oauth_server.py'}\nResults: [(14, 14, 'oauth_server.py'), (8, 8, 'demo_server.py'), (3, 3, 'big_server.py'), (2, 2, 'benchmark.py')]"
+        }
+      ],
+      "rep": 4
+    }
+  ]
+}

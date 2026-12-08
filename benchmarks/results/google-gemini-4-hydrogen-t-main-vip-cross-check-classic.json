@@ -1,0 +1,196 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "main",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 4,
+  "completed_runs": 4,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "vip-cross-check",
+      "title": "Join a file against the database",
+      "shape": "2 servers; a 40-line file joined with SQL results",
+      "expectation": "some",
+      "classic": {
+        "runs": 4,
+        "failed": 0,
+        "correct": 4,
+        "turns": 6.0,
+        "tool_calls": 12.0,
+        "input_tokens": 52699.5,
+        "cached_tokens": 36283.0,
+        "output_tokens": 4801.0,
+        "total_tokens": 57330.0,
+        "cost_usd": 0.0618612375,
+        "seconds": 67.32
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "vip-cross-check",
+      "mode": "classic",
+      "answer": "Based on `benchmarks/data/vip_emails.txt` (40 emails total) and the shop SQLite database:\n\n1. **Combined total value of all paid orders:** **280,453.03** (`280453.03`), across 209 orders with `status = 'paid'` belonging to the 35 matched customers.\n\n2. **Emails with no customer record in `customers` (5 emails):**\n   - `emma.garcia11@example.org`\n   - `liam.kowalski69@example.org`\n   - `emma.rossi56@example.org`\n   - `yuki.sato85@example.org`\n   - `dev.haddad29@example.org`",
+      "turns": 6,
+      "tool_calls": 13,
+      "input_tokens": 55785,
+      "output_tokens": 5357,
+      "seconds": 130.77,
+      "cached_tokens": 31496,
+      "total_tokens": 61142,
+      "cost_usd": 0.0789732,
+      "correct": true,
+      "truth": {
+        "total": 280453.03,
+        "missing": [
+          "dev.haddad29@example.org",
+          "emma.garcia11@example.org",
+          "emma.rossi56@example.org",
+          "liam.kowalski69@example.org",
+          "yuki.sato85@example.org"
+        ]
+      },
+      "error": null,
+      "rep": 1
+    },
+    {
+      "scenario": "vip-cross-check",
+      "mode": "classic",
+      "answer": "Based on `benchmarks/data/vip_emails.txt` (40 emails total) and the shop SQLite database:\n\n1. **Combined total value of all paid orders:** **280,453.03** (across 209 `paid` orders from the 35 matched customers, computed as `SUM(order_items.quantity * order_items.unit_price)`).\n\n2. **Emails with no customer record in `customers` (5 emails):**\n   - `emma.garcia11@example.org`\n   - `liam.kowalski69@example.org`\n   - `emma.rossi56@example.org`\n   - `yuki.sato85@example.org`\n   - `dev.haddad29@example.org`",
+      "turns": 6,
+      "tool_calls": 12,
+      "input_tokens": 52555,
+      "output_tokens": 4301,
+      "seconds": 61.48,
+      "cached_tokens": 35643,
+      "total_tokens": 56856,
+      "cost_usd": 0.060298725000000004,
+      "correct": true,
+      "truth": {
+        "total": 280453.03,
+        "missing": [
+          "dev.haddad29@example.org",
+          "emma.garcia11@example.org",
+          "emma.rossi56@example.org",
+          "liam.kowalski69@example.org",
+          "yuki.sato85@example.org"
+        ]
+      },
+      "error": null,
+      "rep": 2
+    },
+    {
+      "scenario": "vip-cross-check",
+      "mode": "classic",
+      "answer": "Based on `benchmarks/data/vip_emails.txt` (40 emails) and the shop SQLite database (`customers`, `orders`, and `order_items` tables):\n\n1. **Combined total value of all paid orders:** **$280,453.03** (`280453.03` across 209 `paid` orders from the 35 matched customers).\n\n2. **Emails on the list with no customer record in `customers` (5 emails):**\n   - `emma.garcia11@example.org`\n   - `liam.kowalski69@example.org`\n   - `emma.rossi56@example.org`\n   - `yuki.sato85@example.org`\n   - `dev.haddad29@example.org`",
+      "turns": 6,
+      "tool_calls": 12,
+      "input_tokens": 52168,
+      "output_tokens": 4642,
+      "seconds": 56.67,
+      "cached_tokens": 36923,
+      "total_tokens": 56810,
+      "cost_usd": 0.060451725,
+      "correct": true,
+      "truth": {
+        "total": 280453.03,
+        "missing": [
+          "dev.haddad29@example.org",
+          "emma.garcia11@example.org",
+          "emma.rossi56@example.org",
+          "liam.kowalski69@example.org",
+          "yuki.sato85@example.org"
+        ]
+      },
+      "error": null,
+      "rep": 3
+    },
+    {
+      "scenario": "vip-cross-check",
+      "mode": "classic",
+      "answer": "Based on `benchmarks/data/vip_emails.txt` (40 emails) and the shop SQLite database:\n\n### 1. Combined Total Value of Paid Orders\n* **Total value:** **$280,453.03** (`280453.03`)\n* *(Computed across the 35 matched customers and their 209 orders with `status = 'paid'`, summing `quantity * unit_price` over `order_items`.)*\n\n### 2. Emails With No Customer Record\nThe following **5** emails from `benchmarks/data/vip_emails.txt` have no matching record in the `customers` table:\n* `emma.garcia11@example.org`\n* `liam.kowalski69@example.org`\n* `emma.rossi56@example.org`\n* `yuki.sato85@example.org`\n* `dev.haddad29@example.org`",
+      "turns": 6,
+      "tool_calls": 10,
+      "input_tokens": 52844,
+      "output_tokens": 4960,
+      "seconds": 73.16,
+      "cached_tokens": 37330,
+      "total_tokens": 57804,
+      "cost_usd": 0.06327075,
+      "correct": true,
+      "truth": {
+        "total": 280453.03,
+        "missing": [
+          "dev.haddad29@example.org",
+          "emma.garcia11@example.org",
+          "emma.rossi56@example.org",
+          "liam.kowalski69@example.org",
+          "yuki.sato85@example.org"
+        ]
+      },
+      "error": null,
+      "rep": 4
+    }
+  ],
+  "note": "Hydrogen was run at 4 repetitions per task and style to keep the whole run under $10, so each figure rests on 4 runs, not 20. One odd run moves a median of four a long way."
+}

@@ -1,0 +1,203 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "proxy",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 2,
+  "completed_runs": 2,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "vip-cross-check",
+      "title": "Join a file against the database",
+      "shape": "2 servers; a 40-line file joined with SQL results",
+      "expectation": "some",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 2,
+        "failed": 0,
+        "correct": 2,
+        "turns": 5.0,
+        "tool_calls": 4.0,
+        "input_tokens": 10744.5,
+        "cached_tokens": 724.5,
+        "output_tokens": 1643.0,
+        "total_tokens": 12387.5,
+        "cost_usd": 0.0274068375,
+        "seconds": 196.99
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "vip-cross-check",
+      "mode": "proxy",
+      "answer": "Using `benchmarks/data/vip_emails.txt` (40 unique emails) and the shop SQLite database (`customers`, `orders`, and `order_items` tables):\n\n1. **Combined total value of all paid orders:** **$280,453.03**  \n   (Calculated across 35 matched customers, 209 orders with `status = 'paid'`, and 513 order items using `SUM(quantity * unit_price)`.)\n\n2. **Emails on the list with no customer record (5 emails):**\n   - `emma.garcia11@example.org`\n   - `liam.kowalski69@example.org`\n   - `emma.rossi56@example.org`\n   - `yuki.sato85@example.org`\n   - `dev.haddad29@example.org`",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 10795,
+      "output_tokens": 1619,
+      "seconds": 49.28,
+      "cached_tokens": 1449,
+      "total_tokens": 12414,
+      "cost_usd": 0.026270175,
+      "correct": true,
+      "truth": {
+        "total": 280453.03,
+        "missing": [
+          "dev.haddad29@example.org",
+          "emma.garcia11@example.org",
+          "emma.rossi56@example.org",
+          "liam.kowalski69@example.org",
+          "yuki.sato85@example.org"
+        ]
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.read_text_file sqlite.list_tables sqlite.describe_table sqlite.read_query"
+          },
+          "output": "```python\nclass filesystem:\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n\nclass sqlite:\n    async def list_tables() -> Any:\n        \"\"\"List all tables in the SQLite database\"\"\"\n\n    async def describe_table(table_name: str) -> Any:\n        \"\"\"Get the schema information for a specific table\n        Args:\n          table_name: Name of the table to describe\n        \"\"\"\n\n    async def read_query(query: str) -> Any:\n        \"\"\"Execute a SELECT query on the SQLite database\n        Args:\n          query: SELECT SQL query to execute\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nvip_res, tables_res = await asyncio.gather(\n    filesystem.read_text_file(path=\"benchmarks/data/vip_emails.txt\"),\n    sqlite.list_tables()\n)\n\nprint(\"VIP file:\", repr(vip_res))\nprint(\"Tables:\", tables_res)\n"
+          },
+          "output": "VIP file: {'content': 'rohan.novak@example.com\\nvikram.fischer@example.com\\nolivia.khalil@example.com\\nkenji.garcia@example.com\\nsofia.khalil@example.com\\nlayla.torres@example.com\\nlucas.tanaka@example.com\\nemma.garcia11@example.org\\nyuki.conti@example.com\\nclara.brown@example.com\\nethan.tanaka@example.com\\nisha.fischer@example.com\\ndev.gupta@example.com\\nliam.kowalski69@example.org\\namir.torres@example.com\\nzoe.haddad@example.com\\nemma.rossi56@example.org\\nsofia.novak@example.com\\nchloe.gupta@example.com\\nemma.gupta@example.com\\nyuki.sato85@example.org\\nananya.wilson@example.com\\nmeera.gupta@example.com\\naarav.taylor@example.com\\nzoe.wilson@example.com\\ndev.haddad29@example.org\\ndiego.martin@example.com\\ndiego.kowalski@example.com\\nvikram.garcia@example.com\\nsakura.fischer@example.com\\narjun.novak@example.com\\nhugo.reddy@example.com\\nzoe.suzuki@example.com\\nrohan.iyer@example.com\\nhiro.rossi@example.com\\nhugo.wilson@example.com\\nkavya.taylor@example.com\\nhugo.torres@example.com\\nlena.smith@example.com\\npriya.khalil@example.com\\n'}\nTables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'temp_vip'}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nschemas = await asyncio.gather(\n    sqlite.describe_table(table_name=\"customers\"),\n    sqlite.describe_table(table_name=\"orders\"),\n    sqlite.describe_table(table_name=\"order_items\"),\n    filesystem.read_text_file(path=\"benchmarks/data/vip_emails.txt\"),\n)\n\nfor name, sch in zip([\"customers\", \"orders\", \"order_items\"], schemas[:3]):\n    print(name, sch)\n\nraw_emails = [line.strip() for line in schemas[3][\"content\"].splitlines() if line.strip()]\nprint(\"Total lines:\", len(raw_emails), \"Unique lines:\", len(set(raw_emails)), \"Lower unique:\", len(set(e.lower() for e in raw_emails)))\n"
+          },
+          "output": "customers [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\norders [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\norder_items [{'cid': 0, 'name': 'order_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 1, 'name': 'product_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'quantity', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'unit_price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nTotal lines: 40 Unique lines: 40 Lower unique: 40"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "from decimal import Decimal\nimport asyncio\n\nvip_res = await filesystem.read_text_file(path=\"benchmarks/data/vip_emails.txt\")\nemails = [line.strip() for line in vip_res[\"content\"].splitlines() if line.strip()]\n\nplaceholders = \",\".join(f\"'{e}'\" for e in emails)\n\nq_customers = f\"\"\"\nSELECT id, name, email\nFROM customers\nWHERE LOWER(email) IN ({\",\".join(f\"LOWER('{e}')\" for e in emails)})\n\"\"\"\n\nq_paid_items = f\"\"\"\nSELECT c.id AS customer_id, c.email, o.id AS order_id, o.status, oi.quantity, oi.unit_price\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nJOIN order_items oi ON oi.order_id = o.id\nWHERE LOWER(c.email) IN ({\",\".join(f\"LOWER('{e}')\" for e in emails)})\n  AND o.status = 'paid'\n\"\"\"\n\nq_sql_total = f\"\"\"\nSELECT SUM(oi.quantity * oi.unit_price) AS total_value,\n       COUNT(DISTINCT o.id) AS paid_order_count,\n       COUNT(*) AS item_count\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nJOIN order_items oi ON oi.order_id = o.id\nWHERE LOWER(c.email) IN ({\",\".join(f\"LOWER('{e}')\" for e in emails)})\n  AND o.status = 'paid'\n\"\"\"\n\nq_statuses = \"\"\"\nSELECT DISTINCT status FROM orders\n\"\"\"\n\ncust_rows, item_rows, total_rows, status_rows = await asyncio.gather(\n    sqlite.read_query(query=q_customers),\n    sqlite.read_query(query=q_paid_items),\n    sqlite.read_query(query=q_sql_total),\n    sqlite.read_query(query=q_statuses),\n)\n\nfound_emails_lower = {r[\"email\"].lower(): r for r in cust_rows}\nmissing_emails = [e for e in emails if e.lower() not in found_emails_lower]\n\nexact_missing = [e for e in emails if e not in {r[\"email\"] for r in cust_rows}]\n\ndec_total = sum(Decimal(str(r[\"quantity\"])) * Decimal(str(r[\"unit_price\"])) for r in item_rows)\nfloat_total = sum(r[\"quantity\"] * r[\"unit_price\"] for r in item_rows)\n\nprint(\"Order statuses in DB:\", status_rows)\nprint(\"Matched customers:\", len(cust_rows))\nprint(\"Paid order items:\", len(item_rows))\nprint(\"SQL total:\", total_rows)\nprint(\"Decimal total:\", dec_total)\nprint(\"Float total:\", float_total)\nprint(\"Missing emails (case-insensitive):\", missing_emails)\nprint(\"Missing emails (exact):\", exact_missing)\n"
+          },
+          "output": "Order statuses in DB: [{'status': 'paid'}, {'status': 'cancelled'}, {'status': 'pending'}, {'status': 'refunded'}]\nMatched customers: 35\nPaid order items: 513\nSQL total: [{'total_value': 280453.03, 'paid_order_count': 209, 'item_count': 513}]\nDecimal total: 280453.03\nFloat total: 280453.03\nMissing emails (case-insensitive): ['emma.garcia11@example.org', 'liam.kowalski69@example.org', 'emma.rossi56@example.org', 'yuki.sato85@example.org', 'dev.haddad29@example.org']\nMissing emails (exact): ['emma.garcia11@example.org', 'liam.kowalski69@example.org', 'emma.rossi56@example.org', 'yuki.sato85@example.org', 'dev.haddad29@example.org']"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "vip-cross-check",
+      "mode": "proxy",
+      "answer": "Based on `benchmarks/data/vip_emails.txt` (40 unique emails) and the shop SQLite database (`customers`, `orders`, and `order_items` tables):\n\n1. **Combined total value of all paid orders:** **280,453.03** (across 209 `paid` orders / 513 order items for the 35 matched customers).\n2. **Emails with no customer record at all (5 emails):**\n   - `emma.garcia11@example.org`\n   - `liam.kowalski69@example.org`\n   - `emma.rossi56@example.org`\n   - `yuki.sato85@example.org`\n   - `dev.haddad29@example.org`",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 10694,
+      "output_tokens": 1667,
+      "seconds": 344.7,
+      "cached_tokens": 0,
+      "total_tokens": 12361,
+      "cost_usd": 0.0285435,
+      "correct": true,
+      "truth": {
+        "total": 280453.03,
+        "missing": [
+          "dev.haddad29@example.org",
+          "emma.garcia11@example.org",
+          "emma.rossi56@example.org",
+          "liam.kowalski69@example.org",
+          "yuki.sato85@example.org"
+        ]
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.read_text_file sqlite.list_tables sqlite.describe_table sqlite.read_query"
+          },
+          "output": "```python\nclass filesystem:\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n\nclass sqlite:\n    async def list_tables() -> Any:\n        \"\"\"List all tables in the SQLite database\"\"\"\n\n    async def describe_table(table_name: str) -> Any:\n        \"\"\"Get the schema information for a specific table\n        Args:\n          table_name: Name of the table to describe\n        \"\"\"\n\n    async def read_query(query: str) -> Any:\n        \"\"\"Execute a SELECT query on the SQLite database\n        Args:\n          query: SELECT SQL query to execute\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nfile_res, tables_res = await asyncio.gather(\n    filesystem.read_text_file(path=\"benchmarks/data/vip_emails.txt\"),\n    sqlite.list_tables()\n)\n\nprint(\"VIP emails raw:\", repr(file_res))\nprint(\"Tables:\", tables_res)\n"
+          },
+          "output": "VIP emails raw: {'content': 'rohan.novak@example.com\\nvikram.fischer@example.com\\nolivia.khalil@example.com\\nkenji.garcia@example.com\\nsofia.khalil@example.com\\nlayla.torres@example.com\\nlucas.tanaka@example.com\\nemma.garcia11@example.org\\nyuki.conti@example.com\\nclara.brown@example.com\\nethan.tanaka@example.com\\nisha.fischer@example.com\\ndev.gupta@example.com\\nliam.kowalski69@example.org\\namir.torres@example.com\\nzoe.haddad@example.com\\nemma.rossi56@example.org\\nsofia.novak@example.com\\nchloe.gupta@example.com\\nemma.gupta@example.com\\nyuki.sato85@example.org\\nananya.wilson@example.com\\nmeera.gupta@example.com\\naarav.taylor@example.com\\nzoe.wilson@example.com\\ndev.haddad29@example.org\\ndiego.martin@example.com\\ndiego.kowalski@example.com\\nvikram.garcia@example.com\\nsakura.fischer@example.com\\narjun.novak@example.com\\nhugo.reddy@example.com\\nzoe.suzuki@example.com\\nrohan.iyer@example.com\\nhiro.rossi@example.com\\nhugo.wilson@example.com\\nkavya.taylor@example.com\\nhugo.torres@example.com\\nlena.smith@example.com\\npriya.khalil@example.com\\n'}\nTables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'temp_vip'}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nschemas = await asyncio.gather(\n    sqlite.describe_table(table_name=\"customers\"),\n    sqlite.describe_table(table_name=\"orders\"),\n    sqlite.describe_table(table_name=\"order_items\"),\n)\nfor name, s in zip([\"customers\", \"orders\", \"order_items\"], schemas):\n    print(name, s)\n"
+          },
+          "output": "customers [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\norders [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\norder_items [{'cid': 0, 'name': 'order_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 1, 'name': 'product_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'quantity', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'unit_price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "from decimal import Decimal\n\nfile_res = await filesystem.read_text_file(path=\"benchmarks/data/vip_emails.txt\")\nemails = [line.strip() for line in file_res[\"content\"].splitlines() if line.strip()]\nprint(f\"Total emails in file: {len(emails)}, unique: {len(set(emails))}\")\n\n# Safe SQL string list (emails don't contain quotes, verify first)\nassert all(\"'\" not in e for e in emails)\nin_clause = \", \".join(f\"'{e}'\" for e in emails)\n\n# Check customers matching (exact and case-insensitive)\ncust_rows = await sqlite.read_query(\n    query=f\"SELECT id, name, email FROM customers WHERE LOWER(email) IN ({', '.join(f'LOWER(\\x27{e}\\x27)' for e in emails)})\"\n)\nprint(f\"Matching customer rows: {len(cust_rows)}\")\n\nfound_emails_exact = {r[\"email\"] for r in cust_rows}\nfound_emails_lower = {r[\"email\"].lower() for r in cust_rows}\n\nmissing_exact = [e for e in emails if e not in found_emails_exact]\nmissing_lower = [e for e in emails if e.lower() not in found_emails_lower]\nprint(\"Missing (exact):\", missing_exact)\nprint(\"Missing (case-insensitive):\", missing_lower)\n\n# Check if there are multiple customer records per email\nfrom collections import Counter\nemail_counts = Counter(r[\"email\"].lower() for r in cust_rows)\ndups = {k: v for k, v in email_counts.items() if v > 1}\nprint(\"Duplicate customer emails:\", dups)\n\n# Query all paid order items for those customers\ncust_ids = [r[\"id\"] for r in cust_rows]\nid_clause = \", \".join(str(cid) for cid in cust_ids)\n\nsql_total = await sqlite.read_query(\n    query=f\"\"\"\n    SELECT\n        COUNT(DISTINCT o.id) AS paid_order_count,\n        SUM(oi.quantity * oi.unit_price) AS total_value,\n        SUM(ROUND(oi.quantity * oi.unit_price, 2)) AS total_value_rounded_items\n    FROM orders o\n    JOIN order_items oi ON oi.order_id = o.id\n    WHERE o.customer_id IN ({id_clause})\n      AND o.status = 'paid'\n    \"\"\"\n)\nprint(\"SQL summary:\", sql_total)\n\n# Fetch individual items to compute exact Decimal sum\nitems = await sqlite.read_query(\n    query=f\"\"\"\n    SELECT o.id AS order_id, o.customer_id, oi.quantity, oi.unit_price\n    FROM orders o\n    JOIN order_items oi ON oi.order_id = o.id\n    WHERE o.customer_id IN ({id_clause})\n      AND o.status = 'paid'\n    \"\"\"\n)\ndec_total = sum(Decimal(str(it[\"quantity\"])) * Decimal(str(it[\"unit_price\"])) for it in items)\nprint(f\"Exact Decimal total: {dec_total}, items count: {len(items)}\")\n\n# Also check if any paid orders have 0 items\npaid_orders = await sqlite.read_query(\n    query=f\"SELECT id FROM orders WHERE customer_id IN ({id_clause}) AND status = 'paid'\"\n)\nprint(f\"Paid orders count in orders table: {len(paid_orders)}\")\n"
+          },
+          "output": "Total emails in file: 40, unique: 40\nMatching customer rows: 35\nMissing (exact): ['emma.garcia11@example.org', 'liam.kowalski69@example.org', 'emma.rossi56@example.org', 'yuki.sato85@example.org', 'dev.haddad29@example.org']\nMissing (case-insensitive): ['emma.garcia11@example.org', 'liam.kowalski69@example.org', 'emma.rossi56@example.org', 'yuki.sato85@example.org', 'dev.haddad29@example.org']\nDuplicate customer emails: {}\nSQL summary: [{'paid_order_count': 209, 'total_value': 280453.03, 'total_value_rounded_items': 280453.03}]\nExact Decimal total: 280453.03, items count: 513\nPaid orders count in orders table: 209"
+        }
+      ],
+      "rep": 2
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "main",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 2,
+  "completed_runs": 2,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "time-lookup",
+      "title": "What time is it in Tokyo?",
+      "shape": "1 tool call, tiny result",
+      "expectation": "none",
+      "classic": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 2,
+        "tool_calls": 1,
+        "input_tokens": 12248,
+        "cached_tokens": 7994,
+        "output_tokens": 133,
+        "total_tokens": 12381,
+        "cost_usd": 0.00797805,
+        "seconds": 93.06
+      },
+      "codemode": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 3,
+        "tool_calls": 2,
+        "input_tokens": 3418,
+        "cached_tokens": 0,
+        "output_tokens": 165,
+        "total_tokens": 3583,
+        "cost_usd": 0.0063645,
+        "seconds": 42.85
+      },
+      "proxy": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "time-lookup",
+      "mode": "classic",
+      "answer": "02:25",
+      "turns": 2,
+      "tool_calls": 1,
+      "input_tokens": 12248,
+      "output_tokens": 133,
+      "seconds": 93.06,
+      "cached_tokens": 7994,
+      "total_tokens": 12381,
+      "cost_usd": 0.00797805,
+      "correct": true,
+      "truth": "02:25",
+      "error": null,
+      "rep": 1
+    },
+    {
+      "scenario": "time-lookup",
+      "mode": "codemode",
+      "answer": "02:25",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3418,
+      "output_tokens": 165,
+      "seconds": 42.85,
+      "cached_tokens": 0,
+      "total_tokens": 3583,
+      "cost_usd": 0.0063645,
+      "correct": true,
+      "truth": "02:26",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "time.get_current_time"
+          },
+          "output": "```python\nclass time:\n    async def get_current_time(*, timezone: str = 'Asia/Kolkata') -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}:\n        \"\"\"Get current time in a specific timezone\n        Args:\n          timezone: IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await time.get_current_time(timezone='Asia/Tokyo')\nfrom datetime import datetime\ndt = datetime.fromisoformat(res['datetime'])\ndt.strftime('%H:%M')\n"
+          },
+          "output": "02:25"
+        }
+      ],
+      "rep": 1
+    }
+  ],
+  "note": "Hydrogen was run at 4 repetitions per task and style to keep the whole run under $10, so each figure rests on 4 runs, not 20. One odd run moves a median of four a long way."
+}

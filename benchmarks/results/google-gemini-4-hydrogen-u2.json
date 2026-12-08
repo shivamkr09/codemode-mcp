@@ -1,0 +1,345 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "unseen",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 6,
+  "completed_runs": 6,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "time-convert",
+      "title": "Convert a time between two cities",
+      "shape": "1 tool call, tiny result",
+      "expectation": "none",
+      "classic": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 2,
+        "tool_calls": 1,
+        "input_tokens": 12368,
+        "cached_tokens": 8262,
+        "output_tokens": 125,
+        "total_tokens": 12493,
+        "cost_usd": 0.007716150000000001,
+        "seconds": 109.37
+      },
+      "codemode": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 3,
+        "tool_calls": 2,
+        "input_tokens": 4115,
+        "cached_tokens": 0,
+        "output_tokens": 260,
+        "total_tokens": 4375,
+        "cost_usd": 0.0081225,
+        "seconds": 29.45
+      },
+      "proxy": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 3,
+        "tool_calls": 2,
+        "input_tokens": 3824,
+        "cached_tokens": 0,
+        "output_tokens": 249,
+        "total_tokens": 4073,
+        "cost_usd": 0.0076035,
+        "seconds": 20.8
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    },
+    {
+      "scenario": "category-revenue",
+      "title": "Best-selling product category",
+      "shape": "a few calls; the database does the aggregation",
+      "expectation": "none",
+      "classic": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 5,
+        "tool_calls": 7,
+        "input_tokens": 33653,
+        "cached_tokens": 22099,
+        "output_tokens": 674,
+        "total_tokens": 34327,
+        "cost_usd": 0.024043425,
+        "seconds": 12.01
+      },
+      "codemode": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 4,
+        "tool_calls": 3,
+        "input_tokens": 6948,
+        "cached_tokens": 0,
+        "output_tokens": 596,
+        "total_tokens": 7544,
+        "cost_usd": 0.014892,
+        "seconds": 26.07
+      },
+      "proxy": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 5,
+        "tool_calls": 4,
+        "input_tokens": 9377,
+        "cached_tokens": 0,
+        "output_tokens": 594,
+        "total_tokens": 9971,
+        "cost_usd": 0.0185205,
+        "seconds": 13.02
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "time-convert",
+      "mode": "classic",
+      "answer": "20:00",
+      "turns": 2,
+      "tool_calls": 1,
+      "input_tokens": 12368,
+      "output_tokens": 125,
+      "seconds": 109.37,
+      "cached_tokens": 8262,
+      "total_tokens": 12493,
+      "cost_usd": 0.007716150000000001,
+      "correct": true,
+      "truth": "20:00",
+      "error": null,
+      "rep": 1
+    },
+    {
+      "scenario": "time-convert",
+      "mode": "codemode",
+      "answer": "20:00",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 4115,
+      "output_tokens": 260,
+      "seconds": 29.45,
+      "cached_tokens": 0,
+      "total_tokens": 4375,
+      "cost_usd": 0.0081225,
+      "correct": true,
+      "truth": "20:00",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "time.convert_time time.get_current_time"
+          },
+          "output": "```python\nclass time:\n    async def convert_time(time: str, *, source_timezone: str = 'Asia/Kolkata', target_timezone: str = 'Asia/Kolkata') -> {source: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, target: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, time_difference: str, later_occurrence?: dict | None}:\n        \"\"\"Convert time between timezones\n        Args:\n          time: Time to convert in 24-hour format (HH:MM)\n          source_timezone: Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n          target_timezone: Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n\n    async def get_current_time(*, timezone: str = 'Asia/Kolkata') -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}:\n        \"\"\"Get current time in a specific timezone\n        Args:\n          timezone: IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await time.convert_time(time='09:30', source_timezone='America/New_York', target_timezone='Asia/Kolkata')\nres"
+          },
+          "output": "{\"source\": {\"timezone\": \"America/New_York\", \"datetime\": \"2026-12-08T09:30:00-05:00\", \"day_of_week\": \"Tuesday\", \"is_dst\": false}, \"target\": {\"timezone\": \"Asia/Kolkata\", \"datetime\": \"2026-12-08T20:00:00+05:30\", \"day_of_week\": \"Tuesday\", \"is_dst\": false}, \"time_difference\": \"+10.5h\", \"later_occurrence\": null}"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "time-convert",
+      "mode": "proxy",
+      "answer": "20:00",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3824,
+      "output_tokens": 249,
+      "seconds": 20.8,
+      "cached_tokens": 0,
+      "total_tokens": 4073,
+      "cost_usd": 0.0076035,
+      "correct": true,
+      "truth": "20:00",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "time.get_current_time time.convert_time"
+          },
+          "output": "```python\nclass time:\n    async def get_current_time(*, timezone: str = 'Asia/Kolkata') -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}:\n        \"\"\"Get current time in a specific timezone\n        Args:\n          timezone: IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n\n    async def convert_time(time: str, *, source_timezone: str = 'Asia/Kolkata', target_timezone: str = 'Asia/Kolkata') -> {source: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, target: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, time_difference: str, later_occurrence?: dict | None}:\n        \"\"\"Convert time between timezones\n        Args:\n          time: Time to convert in 24-hour format (HH:MM)\n          source_timezone: Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n          target_timezone: Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await time.convert_time(time=\"09:30\", source_timezone=\"America/New_York\", target_timezone=\"Asia/Kolkata\")\ncur = await time.get_current_time(timezone=\"America/New_York\")\n{\"converted\": res, \"current_ny\": cur}\n"
+          },
+          "output": "{\"converted\": {\"source\": {\"timezone\": \"America/New_York\", \"datetime\": \"2026-12-08T09:30:00-05:00\", \"day_of_week\": \"Tuesday\", \"is_dst\": false}, \"target\": {\"timezone\": \"Asia/Kolkata\", \"datetime\": \"2026-12-08T20:00:00+05:30\", \"day_of_week\": \"Tuesday\", \"is_dst\": false}, \"time_difference\": \"+10.5h\", \"later_occurrence\": null}, \"current_ny\": {\"timezone\": \"America/New_York\", \"datetime\": \"2026-12-08T12:26:26-05:00\", \"day_of_week\": \"Tuesday\", \"is_dst\": false}}"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "category-revenue",
+      "mode": "classic",
+      "answer": "The product category that brought in the most revenue from paid orders is **Chairs**, with a total revenue of **$1,178,848.28** (`1178848.28`).\n\n### Query Summary\nJoining `order_items`, `orders`, and `products` where `orders.status = 'paid'` and summing `quantity * unit_price` by `products.category` gives the top categories:\n1. **Chairs**: `1,178,848.28`\n2. **Monitors**: `1,003,988.91`\n3. **Desks**: `896,478.02`",
+      "turns": 5,
+      "tool_calls": 7,
+      "input_tokens": 33653,
+      "output_tokens": 674,
+      "seconds": 12.01,
+      "cached_tokens": 22099,
+      "total_tokens": 34327,
+      "cost_usd": 0.024043425,
+      "correct": true,
+      "truth": [
+        "Chairs",
+        1178848.28
+      ],
+      "error": null,
+      "rep": 1
+    },
+    {
+      "scenario": "category-revenue",
+      "mode": "codemode",
+      "answer": "In the shop SQLite database, **Chairs** brought in the most revenue from paid orders, totaling **1,178,848.28**.\n\nBreakdown by category (`status = 'paid'`, `SUM(quantity * unit_price)`):\n- **Chairs**: 1,178,848.28\n- **Monitors**: 1,003,988.91\n- **Desks**: 896,478.02\n- **Audio**: 451,135.77\n- **Storage**: 307,071.58\n- **Keyboards**: 198,083.88\n- **Lighting**: 148,271.46\n- **Cables**: 39,323.16",
+      "turns": 4,
+      "tool_calls": 3,
+      "input_tokens": 6948,
+      "output_tokens": 596,
+      "seconds": 26.07,
+      "cached_tokens": 0,
+      "total_tokens": 7544,
+      "cost_usd": 0.014892,
+      "correct": true,
+      "truth": [
+        "Chairs",
+        1178848.28
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "sqlite.list_tables sqlite.describe_table sqlite.read_query"
+          },
+          "output": "```python\nclass sqlite:\n    async def list_tables() -> Any:\n        \"\"\"List all tables in the SQLite database\"\"\"\n\n    async def describe_table(table_name: str) -> Any:\n        \"\"\"Get the schema information for a specific table\n        Args:\n          table_name: Name of the table to describe\n        \"\"\"\n\n    async def read_query(query: str) -> Any:\n        \"\"\"Execute a SELECT query on the SQLite database\n        Args:\n          query: SELECT SQL query to execute\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nprint(\"Tables:\", tables)\nif isinstance(tables, list):\n    for t in tables:\n        name = t if isinstance(t, str) else t.get('name', str(t))\n        desc = await sqlite.describe_table(table_name=name)\n        print(f\"Schema {name}:\", desc)\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'temp_vip'}]\nSchema customers: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema products: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'category', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema orders: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema order_items: [{'cid': 0, 'name': 'order_id', 'type': 'INTEGER', '"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "query = \"\"\"\nSELECT p.category,\n       SUM(oi.quantity * oi.unit_price) AS revenue,\n       ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue_rounded\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.id\nJOIN products p ON oi.product_id = p.id\nWHERE o.status = 'paid'\nGROUP BY p.category\nORDER BY revenue DESC;\n\"\"\"\nres = await sqlite.read_query(query=query)\nres\n"
+          },
+          "output": "[{\"category\": \"Chairs\", \"revenue\": 1178848.28, \"revenue_rounded\": 1178848.28}, {\"category\": \"Monitors\", \"revenue\": 1003988.91, \"revenue_rounded\": 1003988.91}, {\"category\": \"Desks\", \"revenue\": 896478.02, \"revenue_rounded\": 896478.02}, {\"category\": \"Audio\", \"revenue\": 451135.77, \"revenue_rounded\": 451135.77}, {\"category\": \"Storage\", \"revenue\": 307071.58, \"revenue_rounded\": 307071.58}, {\"category\": \"Keyboards\", \"revenue\": 198083.88, \"revenue_rounded\": 198083.88}, {\"category\": \"Lighting\", \"revenue\": 148271.46, \"revenue_rounded\": 148271.46}, {\"category\": \"Cables\", \"revenue\": 39323.159999999996, \"revenue_rounded\": 39323.16}]"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "category-revenue",
+      "mode": "proxy",
+      "answer": "In the shop SQLite database, the **Chairs** category brought in the most revenue from paid orders, totaling **1,178,848.28** (`1178848.28`).",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 9377,
+      "output_tokens": 594,
+      "seconds": 13.02,
+      "cached_tokens": 0,
+      "total_tokens": 9971,
+      "cost_usd": 0.0185205,
+      "correct": true,
+      "truth": [
+        "Chairs",
+        1178848.28
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "sqlite.list_tables sqlite.describe_table sqlite.read_query"
+          },
+          "output": "```python\nclass sqlite:\n    async def list_tables() -> Any:\n        \"\"\"List all tables in the SQLite database\"\"\"\n\n    async def describe_table(table_name: str) -> Any:\n        \"\"\"Get the schema information for a specific table\n        Args:\n          table_name: Name of the table to describe\n        \"\"\"\n\n    async def read_query(query: str) -> Any:\n        \"\"\"Execute a SELECT query on the SQLite database\n        Args:\n          query: SELECT SQL query to execute\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nprint(\"Tables:\", tables)\nif isinstance(tables, list):\n    for t in tables:\n        name = t if isinstance(t, str) else t.get('name', str(t))\n        desc = await sqlite.describe_table(table_name=name)\n        print(f\"Schema for {name}:\", desc)\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'temp_vip'}]\nSchema for customers: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for products: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'category', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for orders: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for order_items: [{'cid': 0, 'name': 'order_id', 'typ"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "query = \"\"\"\nSELECT p.category, SUM(oi.quantity * oi.unit_price) AS revenue\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.id\nJOIN products p ON oi.product_id = p.id\nWHERE o.status = 'paid'\nGROUP BY p.category\nORDER BY revenue DESC\n\"\"\"\nres = await sqlite.read_query(query=query)\nprint(\"Revenue by category:\", res)\nres\n"
+          },
+          "output": "Revenue by category: [{'category': 'Chairs', 'revenue': 1178848.28}, {'category': 'Monitors', 'revenue': 1003988.91}, {'category': 'Desks', 'revenue': 896478.02}, {'category': 'Audio', 'revenue': 451135.77}, {'category': 'Storage', 'revenue': 307071.58}, {'category': 'Keyboards', 'revenue': 198083.88}, {'category': 'Lighting', 'revenue': 148271.46}, {'category': 'Cables', 'revenue': 39323.159999999996}]\n[{\"category\": \"Chairs\", \"revenue\": 1178848.28}, {\"category\": \"Monitors\", \"revenue\": 1003988.91}, {\"category\": \"Desks\", \"revenue\": 896478.02}, {\"category\": \"Audio\", \"revenue\": 451135.77}, {\"category\": \"Storage\", \"revenue\": 307071.58}, {\"category\": \"Keyboards\", \"revenue\": 198083.88}, {\"category\": \"Lighting\", \"revenue\": 148271.46}, {\"category\": \"Cables\", \"revenue\": 39323.159999999996}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "query = \"\"\"\nSELECT p.category,\n       SUM(oi.quantity * CAST(ROUND(oi.unit_price * 100) AS INTEGER)) AS revenue_cents\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.id\nJOIN products p ON oi.product_id = p.id\nWHERE o.status = 'paid'\nGROUP BY p.category\nORDER BY revenue_cents DESC\n\"\"\"\nres = await sqlite.read_query(query=query)\nfor row in res:\n    print(row['category'], row['revenue_cents'] / 100)\n"
+          },
+          "output": "Chairs 1178848.28\nMonitors 1003988.91\nDesks 896478.02\nAudio 451135.77\nStorage 307071.58\nKeyboards 198083.88\nLighting 148271.46\nCables 39323.16"
+        }
+      ],
+      "rep": 1
+    }
+  ]
+}

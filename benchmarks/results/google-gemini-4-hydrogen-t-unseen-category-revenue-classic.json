@@ -1,0 +1,111 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "unseen",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 1,
+  "completed_runs": 1,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "category-revenue",
+      "title": "Best-selling product category",
+      "shape": "a few calls; the database does the aggregation",
+      "expectation": "none",
+      "classic": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 5,
+        "tool_calls": 7,
+        "input_tokens": 33597,
+        "cached_tokens": 17999,
+        "output_tokens": 685,
+        "total_tokens": 34282,
+        "cost_usd": 0.029884425,
+        "seconds": 131.3
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "category-revenue",
+      "mode": "classic",
+      "answer": "In the shop SQLite database, the **Chairs** product category brought in the most revenue from paid orders, with a total revenue of **$1,178,848.28** (`1178848.28`).\n\nFor comparison, the top categories by paid-order revenue (`SUM(quantity * unit_price)` where `orders.status = 'paid'`) are:\n- **Chairs**: 1,178,848.28\n- **Monitors**: 1,003,988.91\n- **Desks**: 896,478.02\n- **Audio**: 451,135.77\n- **Storage**: 307,071.58\n- **Keyboards**: 198,083.88\n- **Lighting**: 148,271.46\n- **Cables**: 39,323.16",
+      "turns": 5,
+      "tool_calls": 7,
+      "input_tokens": 33597,
+      "output_tokens": 685,
+      "seconds": 131.3,
+      "cached_tokens": 17999,
+      "total_tokens": 34282,
+      "cost_usd": 0.029884425,
+      "correct": true,
+      "truth": [
+        "Chairs",
+        1178848.28
+      ],
+      "error": null,
+      "rep": 1
+    }
+  ]
+}

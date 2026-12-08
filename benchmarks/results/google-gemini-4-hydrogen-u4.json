@@ -1,0 +1,174 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "unseen",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 3,
+  "completed_runs": 3,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "time-convert",
+      "title": "Convert a time between two cities",
+      "shape": "1 tool call, tiny result",
+      "expectation": "none",
+      "classic": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 2,
+        "tool_calls": 1,
+        "input_tokens": 12368,
+        "cached_tokens": 4145,
+        "output_tokens": 146,
+        "total_tokens": 12514,
+        "cost_usd": 0.013740375,
+        "seconds": 104.42
+      },
+      "codemode": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 3,
+        "tool_calls": 2,
+        "input_tokens": 4098,
+        "cached_tokens": 0,
+        "output_tokens": 266,
+        "total_tokens": 4364,
+        "cost_usd": 0.008142,
+        "seconds": 42.98
+      },
+      "proxy": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 3,
+        "tool_calls": 2,
+        "input_tokens": 3763,
+        "cached_tokens": 0,
+        "output_tokens": 351,
+        "total_tokens": 4114,
+        "cost_usd": 0.008277,
+        "seconds": 42.42
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "time-convert",
+      "mode": "classic",
+      "answer": "20:00",
+      "turns": 2,
+      "tool_calls": 1,
+      "input_tokens": 12368,
+      "output_tokens": 146,
+      "seconds": 104.42,
+      "cached_tokens": 4145,
+      "total_tokens": 12514,
+      "cost_usd": 0.013740375,
+      "correct": true,
+      "truth": "20:00",
+      "error": null,
+      "rep": 1
+    },
+    {
+      "scenario": "time-convert",
+      "mode": "codemode",
+      "answer": "20:00",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 4098,
+      "output_tokens": 266,
+      "seconds": 42.98,
+      "cached_tokens": 0,
+      "total_tokens": 4364,
+      "cost_usd": 0.008142,
+      "correct": true,
+      "truth": "20:00",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "time.convert_time time.get_current_time"
+          },
+          "output": "```python\nclass time:\n    async def convert_time(time: str, *, source_timezone: str = 'Asia/Kolkata', target_timezone: str = 'Asia/Kolkata') -> {source: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, target: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, time_difference: str, later_occurrence?: dict | None}:\n        \"\"\"Convert time between timezones\n        Args:\n          time: Time to convert in 24-hour format (HH:MM)\n          source_timezone: Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n          target_timezone: Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n\n    async def get_current_time(*, timezone: str = 'Asia/Kolkata') -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}:\n        \"\"\"Get current time in a specific timezone\n        Args:\n          timezone: IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await time.convert_time(\n    time=\"09:30\",\n    source_timezone=\"America/New_York\",\n    target_timezone=\"Asia/Kolkata\",\n)\nres\n"
+          },
+          "output": "{\"source\": {\"timezone\": \"America/New_York\", \"datetime\": \"2026-12-08T09:30:00-05:00\", \"day_of_week\": \"Tuesday\", \"is_dst\": false}, \"target\": {\"timezone\": \"Asia/Kolkata\", \"datetime\": \"2026-12-08T20:00:00+05:30\", \"day_of_week\": \"Tuesday\", \"is_dst\": false}, \"time_difference\": \"+10.5h\", \"later_occurrence\": null}"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "time-convert",
+      "mode": "proxy",
+      "answer": "20:00",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3763,
+      "output_tokens": 351,
+      "seconds": 42.42,
+      "cached_tokens": 0,
+      "total_tokens": 4114,
+      "cost_usd": 0.008277,
+      "correct": true,
+      "truth": "20:00",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "time.get_current_time time.convert_time"
+          },
+          "output": "```python\nclass time:\n    async def get_current_time(*, timezone: str = 'Asia/Kolkata') -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}:\n        \"\"\"Get current time in a specific timezone\n        Args:\n          timezone: IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n\n    async def convert_time(time: str, *, source_timezone: str = 'Asia/Kolkata', target_timezone: str = 'Asia/Kolkata') -> {source: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, target: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, time_difference: str, later_occurrence?: dict | None}:\n        \"\"\"Convert time between timezones\n        Args:\n          time: Time to convert in 24-hour format (HH:MM)\n          source_timezone: Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n          target_timezone: Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await time.convert_time(time=\"09:30\", source_timezone=\"America/New_York\", target_timezone=\"Asia/Kolkata\")\nres"
+          },
+          "output": "{\"source\": {\"timezone\": \"America/New_York\", \"datetime\": \"2026-12-08T09:30:00-05:00\", \"day_of_week\": \"Tuesday\", \"is_dst\": false}, \"target\": {\"timezone\": \"Asia/Kolkata\", \"datetime\": \"2026-12-08T20:00:00+05:30\", \"day_of_week\": \"Tuesday\", \"is_dst\": false}, \"time_difference\": \"+10.5h\", \"later_occurrence\": null}"
+        }
+      ],
+      "rep": 1
+    }
+  ]
+}

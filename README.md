@@ -50,6 +50,9 @@ times in each style on two Gemini models through Google Cloud Vertex AI:
 |---|---|---|---|
 | `gemini-3.5-flash-lite` | 100/120 → 118/120 | 6.9M → 2.6M (**−62%**) | $0.75 → $0.83 (+11%) |
 | `gemini-3.8-flash` | 119/120 → 120/120 | 32.0M → 3.0M (**−91%**) | $12.85 → $2.79 (**−78%**) |
+| `gemini-4-hydrogen`¹ | 24/24 → 24/24 | 1.9M → 0.3M (**−84%**) | $2.08 → $0.54 (**−74%**) |
+
+¹ 4 repetitions per task instead of 20, to keep that run under $10.
 
 Two further checks, on the same models:
 

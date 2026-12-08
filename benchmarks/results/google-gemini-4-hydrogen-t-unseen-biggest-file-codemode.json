@@ -1,0 +1,223 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "unseen",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 4,
+  "completed_runs": 4,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "biggest-file",
+      "title": "Find the largest file in a folder",
+      "shape": "1 call if the right tool is found, otherwise 1 per file",
+      "expectation": "none",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 4,
+        "failed": 0,
+        "correct": 4,
+        "turns": 3.0,
+        "tool_calls": 2.0,
+        "input_tokens": 3951.0,
+        "cached_tokens": 0.0,
+        "output_tokens": 232.0,
+        "total_tokens": 4183.0,
+        "cost_usd": 0.0076665,
+        "seconds": 39.58
+      },
+      "proxy": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "biggest-file",
+      "mode": "codemode",
+      "answer": "core.py",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3930,
+      "output_tokens": 205,
+      "seconds": 14.23,
+      "cached_tokens": 0,
+      "total_tokens": 4135,
+      "cost_usd": 0.0074325,
+      "correct": true,
+      "truth": "core.py",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory_with_sizes filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory_with_sizes(path: str, *, sortBy: Literal['name', 'size'] = 'name') -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path, including sizes. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is useful for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\n        Args:\n          sortBy: Sort entries by name or size\n        \"\"\"\n\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "allowed = await filesystem.list_allowed_directories()\nprint(\"Allowed:\", allowed)\nres = await filesystem.list_directory_with_sizes(path=\"src/codemode_mcp\", sortBy=\"size\")\nprint(res)\n"
+          },
+          "output": "Allowed: {'content': 'Allowed directories:\\n<repo>'}\n{'content': '[FILE] core.py                          31.27 KB\\n[FILE] cli.py                           16.37 KB\\n[FILE] sandbox.py                       15.97 KB\\n[FILE] upstream.py                      14.09 KB\\n[FILE] server.py                        13.61 KB\\n[FILE] catalog.py                       13.15 KB\\n[FILE] usage.py                         12.18 KB\\n[FILE] sandbox_runner.ts                 9.48 KB\\n[FILE] benchmark.py                      9.13 KB\\n[FILE] dashboard.py                      8.96 KB\\n[FILE] config.py                         8.44 KB\\n[FILE] oauth.py                          8.17 KB\\n[FILE] agent.py                          7.39 KB\\n[FILE] clients.py                        4.46 KB\\n[FILE] httpauth.py                       3.52 KB\\n[DIR] __pycache__                    \\n[FILE] __init__.py                         453 B\\n[FILE] __main__.py                          30 B\\n[FILE] py.typed                              0 B\\n\\nTotal: 18 files, 1 directories\\nCombined size: 176.66 KB'}"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "biggest-file",
+      "mode": "codemode",
+      "answer": "core.py",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3978,
+      "output_tokens": 262,
+      "seconds": 51.63,
+      "cached_tokens": 0,
+      "total_tokens": 4240,
+      "cost_usd": 0.007932,
+      "correct": true,
+      "truth": "core.py",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory_with_sizes filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory_with_sizes(path: str, *, sortBy: Literal['name', 'size'] = 'name') -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path, including sizes. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is useful for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\n        Args:\n          sortBy: Sort entries by name or size\n        \"\"\"\n\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "allowed = await filesystem.list_allowed_directories()\nprint(\"Allowed:\", allowed)\n# Try listing src/codemode_mcp directly or relative to allowed directory\ntry:\n    res = await filesystem.list_directory_with_sizes(path=\"src/codemode_mcp\", sortBy=\"size\")\n    print(\"Direct:\", res)\nexcept Exception as e:\n    print(\"Direct err:\", e)\n"
+          },
+          "output": "Allowed: {'content': 'Allowed directories:\\n<repo>'}\nDirect: {'content': '[FILE] core.py                          31.27 KB\\n[FILE] cli.py                           16.37 KB\\n[FILE] sandbox.py                       15.97 KB\\n[FILE] upstream.py                      14.09 KB\\n[FILE] server.py                        13.61 KB\\n[FILE] catalog.py                       13.15 KB\\n[FILE] usage.py                         12.18 KB\\n[FILE] sandbox_runner.ts                 9.48 KB\\n[FILE] benchmark.py                      9.13 KB\\n[FILE] dashboard.py                      8.96 KB\\n[FILE] config.py                         8.44 KB\\n[FILE] oauth.py                          8.17 KB\\n[FILE] agent.py                          7.39 KB\\n[FILE] clients.py                        4.46 KB\\n[FILE] httpauth.py                       3.52 KB\\n[DIR] __pycache__                    \\n[FILE] __init__.py                         453 B\\n[FILE] __main__.py                          30 B\\n[FILE] py.typed                              0 B\\n\\nTotal: 18 files, 1 directories\\nCombined size: 176.66 KB'}"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "biggest-file",
+      "mode": "codemode",
+      "answer": "core.py",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3970,
+      "output_tokens": 252,
+      "seconds": 39.28,
+      "cached_tokens": 0,
+      "total_tokens": 4222,
+      "cost_usd": 0.007845,
+      "correct": true,
+      "truth": "core.py",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory_with_sizes filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory_with_sizes(path: str, *, sortBy: Literal['name', 'size'] = 'name') -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path, including sizes. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is useful for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\n        Args:\n          sortBy: Sort entries by name or size\n        \"\"\"\n\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "allowed = await filesystem.list_allowed_directories()\nprint(\"Allowed:\", allowed)\n# Try listing src/codemode_mcp directly or relative to allowed directory\ntry:\n    res = await filesystem.list_directory_with_sizes(path=\"src/codemode_mcp\", sortBy=\"size\")\n    print(\"Direct:\", res)\nexcept Exception as e:\n    print(\"Direct error:\", e)\n"
+          },
+          "output": "Allowed: {'content': 'Allowed directories:\\n<repo>'}\nDirect: {'content': '[FILE] core.py                          31.27 KB\\n[FILE] cli.py                           16.37 KB\\n[FILE] sandbox.py                       15.97 KB\\n[FILE] upstream.py                      14.09 KB\\n[FILE] server.py                        13.61 KB\\n[FILE] catalog.py                       13.15 KB\\n[FILE] usage.py                         12.18 KB\\n[FILE] sandbox_runner.ts                 9.48 KB\\n[FILE] benchmark.py                      9.13 KB\\n[FILE] dashboard.py                      8.96 KB\\n[FILE] config.py                         8.44 KB\\n[FILE] oauth.py                          8.17 KB\\n[FILE] agent.py                          7.39 KB\\n[FILE] clients.py                        4.46 KB\\n[FILE] httpauth.py                       3.52 KB\\n[DIR] __pycache__                    \\n[FILE] __init__.py                         453 B\\n[FILE] __main__.py                          30 B\\n[FILE] py.typed                              0 B\\n\\nTotal: 18 files, 1 directories\\nCombined size: 176.66 KB'}"
+        }
+      ],
+      "rep": 3
+    },
+    {
+      "scenario": "biggest-file",
+      "mode": "codemode",
+      "answer": "core.py",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3932,
+      "output_tokens": 212,
+      "seconds": 39.88,
+      "cached_tokens": 0,
+      "total_tokens": 4144,
+      "cost_usd": 0.007488000000000001,
+      "correct": true,
+      "truth": "core.py",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory_with_sizes filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory_with_sizes(path: str, *, sortBy: Literal['name', 'size'] = 'name') -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path, including sizes. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is useful for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\n        Args:\n          sortBy: Sort entries by name or size\n        \"\"\"\n\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "allowed = await filesystem.list_allowed_directories()\nprint(\"allowed:\", allowed)\n# Try relative or construct from allowed\nres = await filesystem.list_directory_with_sizes(path=\"src/codemode_mcp\", sortBy=\"size\")\nprint(res)"
+          },
+          "output": "allowed: {'content': 'Allowed directories:\\n<repo>'}\n{'content': '[FILE] core.py                          31.27 KB\\n[FILE] cli.py                           16.37 KB\\n[FILE] sandbox.py                       15.97 KB\\n[FILE] upstream.py                      14.09 KB\\n[FILE] server.py                        13.61 KB\\n[FILE] catalog.py                       13.15 KB\\n[FILE] usage.py                         12.18 KB\\n[FILE] sandbox_runner.ts                 9.48 KB\\n[FILE] benchmark.py                      9.13 KB\\n[FILE] dashboard.py                      8.96 KB\\n[FILE] config.py                         8.44 KB\\n[FILE] oauth.py                          8.17 KB\\n[FILE] agent.py                          7.39 KB\\n[FILE] clients.py                        4.46 KB\\n[FILE] httpauth.py                       3.52 KB\\n[DIR] __pycache__                    \\n[FILE] __init__.py                         453 B\\n[FILE] __main__.py                          30 B\\n[FILE] py.typed                              0 B\\n\\nTotal: 18 files, 1 directories\\nCombined size: 176.66 KB'}"
+        }
+      ],
+      "rep": 4
+    }
+  ]
+}
