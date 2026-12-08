@@ -1,0 +1,481 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "proxy",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 4,
+  "completed_runs": 4,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "commit-sizes",
+      "title": "Which recent commit changed the most files?",
+      "shape": "1 call per commit, each returning a full diff",
+      "expectation": "large",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 4,
+        "failed": 0,
+        "correct": 4,
+        "turns": 7.5,
+        "tool_calls": 6.5,
+        "input_tokens": 27996.5,
+        "cached_tokens": 9493.0,
+        "output_tokens": 2647.0,
+        "total_tokens": 30569.0,
+        "cost_usd": 0.046264725,
+        "seconds": 135.58
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "commit-sizes",
+      "mode": "proxy",
+      "answer": "Here are the 5 most recent commits in the repository and how many files each changed (as reported by `git_show` / diff against the first parent):\n\n1. **`ee571fb`** — `Merge pull request #4 from <git user>/release/0.3.1`: **5 files** (`CHANGELOG.md`, `mkdocs.yml`, `pyproject.toml`, `src/codemode_mcp/__init__.py`, `uv.lock`)\n2. **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home`: **5 files** (`CHANGELOG.md`, `mkdocs.yml`, `pyproject.toml`, `src/codemode_mcp/__init__.py`, `uv.lock`)\n3. **`6d3c0b8`** — `Merge pull request #3 from <git user>/update-author`: **1 file** (`pyproject.toml`)\n4. **`9b4d49c`** — `Name <git user> as the package author`: **1 file** (`pyproject.toml`)\n5. **`16bdff3`** — `Merge pull request #2 from <git user>/update-repo-links`: **5 files** (`CONTRIBUTING.md`, `README.md`, `docs/benchmarks.md`, `mkdocs.yml`, `pyproject.toml`)\n\n### Commit(s) that changed the most files\nThree commits are tied for the most files changed (**5 files** each):\n- **`ee571fb`** — `Merge pull request #4 from <git user>/release/0.3.1`\n- **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home`\n- **`16bdff3`** — `Merge pull request #2 from <git user>/update-repo-links`\n\n*(Note: If you exclude merge commits and look only at non-merge commits, **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home` changed the most files at 5.)*",
+      "turns": 7,
+      "tool_calls": 6,
+      "input_tokens": 28400,
+      "output_tokens": 2413,
+      "seconds": 151.93,
+      "cached_tokens": 11648,
+      "total_tokens": 30813,
+      "cost_usd": 0.0440991,
+      "correct": true,
+      "truth": {
+        "commits": [
+          {
+            "sha": "ee571fb3b86e4c19ebfc185c9824cfefeea5ba82",
+            "subject": "Merge pull request #4 from <git user>/release/0.3.1",
+            "files": 0
+          },
+          {
+            "sha": "04d7f9a4f086ee1c1165510476fdbe62c4cc7ece",
+            "subject": "Release 0.3.1: package metadata points at the project's current home",
+            "files": 5
+          },
+          {
+            "sha": "6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e",
+            "subject": "Merge pull request #3 from <git user>/update-author",
+            "files": 0
+          },
+          {
+            "sha": "9b4d49c61bd421f2b1cf9a934c5bcd9f16071880",
+            "subject": "Name <git user> as the package author",
+            "files": 1
+          },
+          {
+            "sha": "16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03",
+            "subject": "Merge pull request #2 from <git user>/update-repo-links",
+            "files": 0
+          }
+        ],
+        "largest": {
+          "sha": "04d7f9a4f086ee1c1165510476fdbe62c4cc7ece",
+          "subject": "Release 0.3.1: package metadata points at the project's current home",
+          "files": 5
+        }
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_log git.git_show filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass git:\n    async def git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None) -> Any:\n        \"\"\"Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.\n        Args:\n          repo_path: The path to the Git repository.\n          max_count: Maximum number of commits to show. Must be at least 1.\n          start_timestamp: Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute date…\n          end_timestamp: Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dat…\n        \"\"\"\n\n    async def git_show(repo_path: str, revision: str) -> Any:\n        \"\"\"Shows the contents of a commit, or of a file or directory given as <revision>:<path>\n        Args:\n          repo_path: The path to the Git repository.\n          revision: The commit to show: a branch, tag, commit SHA or relative revision (HEAD~1). <revision>:<path> shows a file's contents or a directory's listing at that revision\n        \"\"\"\n\nclass file"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(\"Allowed dirs:\", dirs)\nrepo_path = \".\"\ntry:\n    log = await git.git_log(repo_path=repo_path, max_count=5)\n    print(\"Log with '.':\", str(log)[:1000])\nexcept Exception as e:\n    print(\"Error with '.':\", e)\n"
+          },
+          "output": "Allowed dirs: {'content': 'Allowed directories:\\n<repo>'}\nLog with '.': Commit history:\nCommit: ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\nAuthor: SHIVAM KUMAR RAI\nDate: 2026-12-05 01:28:33+05:30\nMessage: Merge pull request #4 from <git user>/release/0.3.1\n\nRelease 0.3.1\n\nCommit: 04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\nAuthor: <git user>\nDate: 2026-12-05 01:27:31+05:30\nMessage: Release 0.3.1: package metadata points at the project's current home\n\nNo code changes. 0.3.0 was published with repository and issue links, and an\nauthor name, from the repository this one was copied from. PyPI does not allow\na version to be uploaded twice, so the corrected metadata goes out as 0.3.1.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n\n\nCommit: 6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e\nAuthor: SHIVAM KUMAR RAI\nDate: 2026-12-05 01:25:57+05:30\nMessage: Merge pull request #3 from <git user>/update-author\n\nName <git user> as the package author\n\nCommit: 9b4d49c61bd421f2b1cf9a934c5bcd9f16071880\nAuthor: <git user>\nDate: 2026-12-05 01:25:09+05:30\nMessage: Name shivamkr"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_diff"
+          },
+          "output": "```python\nclass git:\n    async def git_diff(repo_path: str, target: str, *, context_lines: int = 3) -> Any:\n        \"\"\"Shows differences between branches or commits, or across a revision range (main..feature, main...feature)\n        Args:\n          repo_path: The path to the Git repository.\n          target: A branch, tag, commit SHA or relative revision (HEAD~1) to diff the working tree against, or a revision range (main..feature, main...feature) to diff between\n          context_lines: Number of context lines to show around each change. Defaults to 3.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import re, asyncio\n\nrepo_path = \"<repo>\"\nlog = await git.git_log(repo_path=repo_path, max_count=5)\nprint(\"=== FULL LOG ===\")\nprint(log)\n\ncommits = re.findall(r\"Commit:\\s+([0-9a-f]{40})\", log)\nprint(\"\\nCommits found:\", commits)\n\nshows = await asyncio.gather(*[git.git_show(repo_path=repo_path, revision=c) for c in commits])\nfor c, s in zip(commits, shows):\n    print(f\"\\n=== git_show {c[:7]} (len={len(str(s))}) ===\")\n    print(str(s)[:2000])\n"
+          },
+          "output": "=== FULL LOG ===\nCommit history:\nCommit: ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\nAuthor: SHIVAM KUMAR RAI\nDate: 2026-12-05 01:28:33+05:30\nMessage: Merge pull request #4 from <git user>/release/0.3.1\n\nRelease 0.3.1\n\nCommit: 04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\nAuthor: <git user>\nDate: 2026-12-05 01:27:31+05:30\nMessage: Release 0.3.1: package metadata points at the project's current home\n\nNo code changes. 0.3.0 was published with repository and issue links, and an\nauthor name, from the repository this one was copied from. PyPI does not allow\na version to be uploaded twice, so the corrected metadata goes out as 0.3.1.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n\n\nCommit: 6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e\nAuthor: SHIVAM KUMAR RAI\nDate: 2026-12-05 01:25:57+05:30\nMessage: Merge pull request #3 from <git user>/update-author\n\nName <git user> as the package author\n\nCommit: 9b4d49c61bd421f2b1cf9a934c5bcd9f16071880\nAuthor: <git user>\nDate: 2026-12-05 01:25:09+05:30\nMessage: Name <git user> as the package author\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n\n\nCommit: 16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03\nAuthor: SHIVAM KUMAR RAI\nDate: 2026-12-05 01:23:18+05:30\nMessage: Merge pull request #2 from <git user>/update-repo-links\n\nPoint repository links at this repository\n\n\nCommits found: ['ee571fb3b86e4c19ebfc185c9824cfefeea5ba82', '04d7f9a4f086ee1c1165510476fdbe62c4cc7ece', '6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e', '9b4d49c61bd421f2b1cf9a934c5bcd9f1"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import re, asyncio\n\nrepo_path = \"<repo>\"\nlog = await git.git_log(repo_path=repo_path, max_count=5)\ncommits = re.findall(r\"Commit:\\s+([0-9a-f]{40})\", log)\n\nshows = await asyncio.gather(*[git.git_show(repo_path=repo_path, revision=c) for c in commits])\ndiffs = await asyncio.gather(*[git.git_diff(repo_path=repo_path, target=f\"{c}^1..{c}\") for c in commits])\n\nfor c, s, d in zip(commits, shows, diffs):\n    # extract subject from git_show\n    lines = str(s).splitlines()\n    subject = \"\"\n    for line in lines:\n        if line.startswith(\"    \") and line.strip():\n            subject = line.strip()\n            break\n    files_show = re.findall(r\"^--- a/(.+)$\", str(s), re.MULTILINE)\n    files_show_b = re.findall(r\"^\\+\\+\\+ b/(.+)$\", str(s), re.MULTILINE)\n    files_diff = re.findall(r\"^diff --git a/(.+?) b/(.+?)$\", str(d), re.MULTILINE)\n    print(f\"{c[:7]} | {subject}\")\n    print(f\"  git_show --- a/: {len(files_show)} {files_show}\")\n    print(f\"  git_show +++ b/: {len(files_show_b)} {files_show_b}\")\n    print(f\"  git_diff ^1..c : {len(files_diff)} {[b for a,b in files_diff]}\")\n"
+          },
+          "output": "ee571fb | Merge pull request #4 from <git user>/release/0.3.1\n  git_show --- a/: 5 ['CHANGELOG.md', 'mkdocs.yml', 'pyproject.toml', 'src/codemode_mcp/__init__.py', 'uv.lock']\n  git_show +++ b/: 5 ['CHANGELOG.md', 'mkdocs.yml', 'pyproject.toml', 'src/codemode_mcp/__init__.py', 'uv.lock']\n  git_diff ^1..c : 5 ['CHANGELOG.md', 'mkdocs.yml', 'pyproject.toml', 'src/codemode_mcp/__init__.py', 'uv.lock']\n04d7f9a | Release 0.3.1: package metadata points at the project's current home\n  git_show --- a/: 5 ['CHANGELOG.md', 'mkdocs.yml', 'pyproject.toml', 'src/codemode_mcp/__init__.py', 'uv.lock']\n  git_show +++ b/: 5 ['CHANGELOG.md', 'mkdocs.yml', 'pyproject.toml', 'src/codemode_mcp/__init__.py', 'uv.lock']\n  git_diff ^1..c : 5 ['CHANGELOG.md', 'mkdocs.yml', 'pyproject.toml', 'src/codemode_mcp/__init__.py', 'uv.lock']\n6d3c0b8 | Merge pull request #3 from <git user>/update-author\n  git_show --- a/: 1 ['pyproject.toml']\n  git_show +++ b/: 1 ['pyproject.toml']\n  git_diff ^1..c : 1 ['pyproject.toml']\n9b4d49c | Name <git user> as the package author\n  git_show --- a/: 1 ['pyproject.toml']\n  git_show +++ b/: 1 ['pyproject.toml']\n  git_diff ^1..c : 1 ['pyproject.toml']\n16bdff3 | Merge pull request #2 from <git user>/update-repo-links\n  git_show --- a/: 5 ['CONTRIBUTING.md', 'README.md', 'docs/benchmarks.md', 'mkdocs.yml', 'pyproject.toml']\n  git_show +++ b/: 5 ['CONTRIBUTING.md', 'README.md', 'docs/benchmarks.md', 'mkdocs.yml', 'pyproject.toml']\n  git_diff ^1..c : 5 ['CONTRIBUTING.md', 'README."
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\nrepo_path = \"<repo>\"\nfor c in ['ee571fb3b86e4c19ebfc185c9824cfefeea5ba82', '6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e', '16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03']:\n    d2 = await git.git_diff(repo_path=repo_path, target=f\"{c}^2..{c}\")\n    print(c[:7], \"diff ^2..c:\", repr(str(d2)[:200]))\n"
+          },
+          "output": "ee571fb diff ^2..c: 'Diff with ee571fb3b86e4c19ebfc185c9824cfefeea5ba82^2..ee571fb3b86e4c19ebfc185c9824cfefeea5ba82:\\n'\n6d3c0b8 diff ^2..c: 'Diff with 6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e^2..6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e:\\n'\n16bdff3 diff ^2..c: 'Diff with 16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03^2..16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03:\\n'"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "commit-sizes",
+      "mode": "proxy",
+      "answer": "Here are the 5 most recent commits in `<repo>` and the number of files each changed (compared against its first parent):\n\n1. **`ee571fb`** — `Merge pull request #4 from <git user>/release/0.3.1` *(merge commit)*: **5 files**\n   - `CHANGELOG.md`, `mkdocs.yml`, `pyproject.toml`, `src/codemode_mcp/__init__.py`, `uv.lock`\n2. **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home`: **5 files**\n   - `CHANGELOG.md`, `mkdocs.yml`, `pyproject.toml`, `src/codemode_mcp/__init__.py`, `uv.lock`\n3. **`6d3c0b8`** — `Merge pull request #3 from <git user>/update-author` *(merge commit)*: **1 file**\n   - `pyproject.toml`\n4. **`9b4d49c`** — `Name <git user> as the package author`: **1 file**\n   - `pyproject.toml`\n5. **`16bdff3`** — `Merge pull request #2 from <git user>/update-repo-links` *(merge commit)*: **5 files**\n   - `CONTRIBUTING.md`, `README.md`, `docs/benchmarks.md`, `mkdocs.yml`, `pyproject.toml`\n\n### Which commit changed the most files?\nThere is a **3-way tie at 5 files** when counting changes against each commit's first parent:\n- **`ee571fb`** — `Merge pull request #4 from <git user>/release/0.3.1`\n- **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home`\n- **`16bdff3`** — `Merge pull request #2 from <git user>/update-repo-links`\n\n*(Note: `ee571fb` and `16bdff3` are merge commits; if considering only non-merge commits, **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home` — changed the most files at 5.)*",
+      "turns": 8,
+      "tool_calls": 7,
+      "input_tokens": 30172,
+      "output_tokens": 3262,
+      "seconds": 281.15,
+      "cached_tokens": 9522,
+      "total_tokens": 33434,
+      "cost_usd": 0.05615415,
+      "correct": true,
+      "truth": {
+        "commits": [
+          {
+            "sha": "ee571fb3b86e4c19ebfc185c9824cfefeea5ba82",
+            "subject": "Merge pull request #4 from <git user>/release/0.3.1",
+            "files": 0
+          },
+          {
+            "sha": "04d7f9a4f086ee1c1165510476fdbe62c4cc7ece",
+            "subject": "Release 0.3.1: package metadata points at the project's current home",
+            "files": 5
+          },
+          {
+            "sha": "6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e",
+            "subject": "Merge pull request #3 from <git user>/update-author",
+            "files": 0
+          },
+          {
+            "sha": "9b4d49c61bd421f2b1cf9a934c5bcd9f16071880",
+            "subject": "Name <git user> as the package author",
+            "files": 1
+          },
+          {
+            "sha": "16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03",
+            "subject": "Merge pull request #2 from <git user>/update-repo-links",
+            "files": 0
+          }
+        ],
+        "largest": {
+          "sha": "04d7f9a4f086ee1c1165510476fdbe62c4cc7ece",
+          "subject": "Release 0.3.1: package metadata points at the project's current home",
+          "files": 5
+        }
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_log git.git_show filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass git:\n    async def git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None) -> Any:\n        \"\"\"Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.\n        Args:\n          repo_path: The path to the Git repository.\n          max_count: Maximum number of commits to show. Must be at least 1.\n          start_timestamp: Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute date…\n          end_timestamp: Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dat…\n        \"\"\"\n\n    async def git_show(repo_path: str, revision: str) -> Any:\n        \"\"\"Shows the contents of a commit, or of a file or directory given as <revision>:<path>\n        Args:\n          repo_path: The path to the Git repository.\n          revision: The commit to show: a branch, tag, commit SHA or relative revision (HEAD~1). <revision>:<path> shows a file's contents or a directory's listing at that revision\n        \"\"\"\n\nclass file"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(\"Allowed dirs:\", dirs)\n"
+          },
+          "output": "Allowed dirs: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo = \"<repo>\"\nlog = await git.git_log(repo_path=repo, max_count=5)\nprint(type(log))\nprint(repr(log)[:2000])\n"
+          },
+          "output": "<class 'str'>\n\"Commit history:\\nCommit: ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\\nAuthor: SHIVAM KUMAR RAI\\nDate: 2026-12-05 01:28:33+05:30\\nMessage: Merge pull request #4 from <git user>/release/0.3.1\\n\\nRelease 0.3.1\\n\\nCommit: 04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\\nAuthor: <git user>\\nDate: 2026-12-05 01:27:31+05:30\\nMessage: Release 0.3.1: package metadata points at the project's current home\\n\\nNo code changes. 0.3.0 was published with repository and issue links, and an\\nauthor name, from the repository this one was copied from. PyPI does not allow\\na version to be uploaded twice, so the corrected metadata goes out as 0.3.1.\\n\\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\\n\\n\\nCommit: 6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e\\nAuthor: SHIVAM KUMAR RAI\\nDate: 2026-12-05 01:25:57+05:30\\nMessage: Merge pull request #3 from <git user>/update-author\\n\\nName <git user> as the package author\\n\\nCommit: 9b4d49c61bd421f2b1cf9a934c5bcd9f16071880\\nAuthor: <git user>\\nDate: 2026-12-05 01:25:09+05:30\\nMessage: Name <git user> as the package author\\n\\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\\n\\n\\nCommit: 16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03\\nAuthor: SHIVAM KUMAR RAI\\nDate: 2026-12-05 01:23:18+05:30\\nMessage: Merge pull request #2 from <git user>/update-repo-links\\n\\nPoint repository links at this repository\\n\""
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_diff"
+          },
+          "output": "```python\nclass git:\n    async def git_diff(repo_path: str, target: str, *, context_lines: int = 3) -> Any:\n        \"\"\"Shows differences between branches or commits, or across a revision range (main..feature, main...feature)\n        Args:\n          repo_path: The path to the Git repository.\n          target: A branch, tag, commit SHA or relative revision (HEAD~1) to diff the working tree against, or a revision range (main..feature, main...feature) to diff between\n          context_lines: Number of context lines to show around each change. Defaults to 3.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nrepo = \"<repo>\"\nshas = [\n    \"ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\",\n    \"04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\",\n    \"6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e\",\n    \"9b4d49c61bd421f2b1cf9a934c5bcd9f16071880\",\n    \"16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03\",\n]\n\nshows = await asyncio.gather(*(git.git_show(repo_path=repo, revision=s) for s in shas))\nfor s, res in zip(shas, shows):\n    print(\"===\", s[:7], \"===\")\n    print(repr(res)[:1500])\n"
+          },
+          "output": "=== ee571fb ===\n'commit ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\\nAuthor: SHIVAM KUMAR RAI <90586668+<git user>@users.noreply.github.com>\\nDate:   2026-12-05 01:28:33 +0530\\n\\n    Merge pull request #4 from <git user>/release/0.3.1\\n    \\n    Release 0.3.1\\n\\n--- a/CHANGELOG.md\\n+++ b/CHANGELOG.md\\n@@ -1,5 +1,12 @@\\n # Changelog\\n \\n+## 0.3.1\\n+\\n+No code changes. The package metadata now points at the project\\'s current home:\\n+\\n+- Repository and issue links go to `github.com/<git user>/codemode-mcp`.\\n+- The author field names `<git user>`.\\n+\\n ## 0.3.0\\n \\n Measured for the first time against real models, 0.2.0 turned out not to work with small\\n\\n--- a/mkdocs.yml\\n+++ b/mkdocs.yml\\n@@ -50,7 +50,7 @@ extra_css:\\n   - stylesheets/theme.css\\n \\n extra:\\n-  release: \"0.3.0\"\\n+  release: \"0.3.1\"\\n   header_links:\\n     - name: Guides\\n       url: guides/mcp-clients/\\n\\n--- a/pyproject.toml\\n+++ b/pyproject.toml\\n@@ -1,6 +1,6 @@\\n [project]\\n name = \"codemode-mcp\"\\n-version = \"0.3.0\"\\n+version = \"0.3.1\"\\n description = \"Code Mode for MCP: give LLMs every tool of every MCP server as a sandboxed Python API, for a fraction of the tokens.\"\\n readme = \"README.md\"\\n requires-python = \">=3.11\"\\n\\n--- a/src/codemode_mcp/__init__.py\\n+++ b/src/codemode_mcp/__init__.py\\n@@ -16,4 +16,4 @@ __all__ = [\\n     \"UsageEvent\",\\n     \"UsageStore\",\\n ]\\n-__version__ = \"0.3.0\"\\n+__version__ = \"0.3.1\"\\n\\n--- a/uv.lock\\n+++ b/uv.lock\\n@@ -348,7 +348,7 @@ wheels = [\\n \\n [[package]]\\n name = \"codemo"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio, re\n\nrepo = \"<repo>\"\nshas = [\n    \"ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\",\n    \"04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\",\n    \"6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e\",\n    \"9b4d49c61bd421f2b1cf9a934c5bcd9f16071880\",\n    \"16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03\",\n]\n\nshows, diffs = await asyncio.gather(\n    asyncio.gather(*(git.git_show(repo_path=repo, revision=s) for s in shas)),\n    asyncio.gather(*(git.git_diff(repo_path=repo, target=f\"{s}~1..{s}\") for s in shas)),\n)\n\nfor s, show_txt, diff_txt in zip(shas, shows, diffs):\n    # Extract lines starting with --- or +++ or diff --git or Binary\n    show_headers = [line for line in show_txt.splitlines() if line.startswith((\"--- \", \"+++ \", \"diff \", \"Binary \"))]\n    diff_headers = [line for line in diff_txt.splitlines() if line.startswith((\"--- \", \"+++ \", \"diff \", \"Binary \"))]\n    # Also get subject from show_txt (first non-empty indented line after Date:)\n    lines = show_txt.splitlines()\n    subject = \"\"\n    for i, l in enumerate(lines):\n        if l.startswith(\"Date:\"):\n            for j in range(i+1, len(lines)):\n                if lines[j].strip():\n                    subject = lines[j].strip()\n                    break\n            break\n    print(f\"{s[:7]} | {subject}\")\n    print(\"  show headers:\", show_headers)\n    print(\"  diff headers:\", diff_headers)\n"
+          },
+          "output": "ee571fb | Merge pull request #4 from <git user>/release/0.3.1\n  show headers: ['--- a/CHANGELOG.md', '+++ b/CHANGELOG.md', '--- a/mkdocs.yml', '+++ b/mkdocs.yml', '--- a/pyproject.toml', '+++ b/pyproject.toml', '--- a/src/codemode_mcp/__init__.py', '+++ b/src/codemode_mcp/__init__.py', '--- a/uv.lock', '+++ b/uv.lock']\n  diff headers: ['diff --git a/CHANGELOG.md b/CHANGELOG.md', '--- a/CHANGELOG.md', '+++ b/CHANGELOG.md', 'diff --git a/mkdocs.yml b/mkdocs.yml', '--- a/mkdocs.yml', '+++ b/mkdocs.yml', 'diff --git a/pyproject.toml b/pyproject.toml', '--- a/pyproject.toml', '+++ b/pyproject.toml', 'diff --git a/src/codemode_mcp/__init__.py b/src/codemode_mcp/__init__.py', '--- a/src/codemode_mcp/__init__.py', '+++ b/src/codemode_mcp/__init__.py', 'diff --git a/uv.lock b/uv.lock', '--- a/uv.lock', '+++ b/uv.lock']\n04d7f9a | Release 0.3.1: package metadata points at the project's current home\n  show headers: ['--- a/CHANGELOG.md', '+++ b/CHANGELOG.md', '--- a/mkdocs.yml', '+++ b/mkdocs.yml', '--- a/pyproject.toml', '+++ b/pyproject.toml', '--- a/src/codemode_mcp/__init__.py', '+++ b/src/codemode_mcp/__init__.py', '--- a/uv.lock', '+++ b/uv.lock']\n  diff headers: ['diff --git a/CHANGELOG.md b/CHANGELOG.md', '--- a/CHANGELOG.md', '+++ b/CHANGELOG.md', 'diff --git a/mkdocs.yml b/mkdocs.yml', '--- a/mkdocs.yml', '+++ b/mkdocs.yml', 'diff --git a/pyproject.toml b/pyproject.toml', '--- a/pyproject.toml', '+++ b/pyproject.toml', 'diff --git a/src/codemode_mcp/__init__.py b/src/codemode_m"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nrepo = \"<repo>\"\nshas = [\n    \"ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\",\n    \"04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\",\n    \"6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e\",\n    \"9b4d49c61bd421f2b1cf9a934c5bcd9f16071880\",\n    \"16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03\",\n]\n\ndiffs = await asyncio.gather(*(git.git_diff(repo_path=repo, target=f\"{s}~1..{s}\") for s in shas))\nfor s, d in zip(shas, diffs):\n    files = [l.split()[2][2:] for l in d.splitlines() if l.startswith(\"diff --git \")]\n    print(s[:7], len(d), len(files), files)\n"
+          },
+          "output": "ee571fb 1771 5 ['CHANGELOG.md', 'mkdocs.yml', 'pyproject.toml', 'src/codemode_mcp/__init__.py', 'uv.lock']\n04d7f9a 1771 5 ['CHANGELOG.md', 'mkdocs.yml', 'pyproject.toml', 'src/codemode_mcp/__init__.py', 'uv.lock']\n6d3c0b8 569 1 ['pyproject.toml']\n9b4d49c 569 1 ['pyproject.toml']\n16bdff3 4273 5 ['CONTRIBUTING.md', 'README.md', 'docs/benchmarks.md', 'mkdocs.yml', 'pyproject.toml']"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "commit-sizes",
+      "mode": "proxy",
+      "answer": "Here are the 5 most recent commits in `<repo>` and the number of files each changed:\n\n1. **`ee571fb`** — *Merge pull request #4 from <git user>/release/0.3.1*\n   - **Files changed:** 5 (`CHANGELOG.md`, `mkdocs.yml`, `pyproject.toml`, `src/codemode_mcp/__init__.py`, `uv.lock`)\n2. **`04d7f9a`** — *Release 0.3.1: package metadata points at the project's current home*\n   - **Files changed:** 5 (`CHANGELOG.md`, `mkdocs.yml`, `pyproject.toml`, `src/codemode_mcp/__init__.py`, `uv.lock`)\n3. **`6d3c0b8`** — *Merge pull request #3 from <git user>/update-author*\n   - **Files changed:** 1 (`pyproject.toml`)\n4. **`9b4d49c`** — *Name <git user> as the package author*\n   - **Files changed:** 1 (`pyproject.toml`)\n5. **`16bdff3`** — *Merge pull request #2 from <git user>/update-repo-links*\n   - **Files changed:** 5 (`CONTRIBUTING.md`, `README.md`, `docs/benchmarks.md`, `mkdocs.yml`, `pyproject.toml`)\n\n### Commit that changed the most files\nThere is a **three-way tie** at **5 files** changed:\n- **`ee571fb`** — `Merge pull request #4 from <git user>/release/0.3.1`\n- **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home`\n- **`16bdff3`** — `Merge pull request #2 from <git user>/update-repo-links`",
+      "turns": 8,
+      "tool_calls": 7,
+      "input_tokens": 25434,
+      "output_tokens": 2562,
+      "seconds": 111.71,
+      "cached_tokens": 9464,
+      "total_tokens": 27996,
+      "cost_usd": 0.0438798,
+      "correct": true,
+      "truth": {
+        "commits": [
+          {
+            "sha": "ee571fb3b86e4c19ebfc185c9824cfefeea5ba82",
+            "subject": "Merge pull request #4 from <git user>/release/0.3.1",
+            "files": 0
+          },
+          {
+            "sha": "04d7f9a4f086ee1c1165510476fdbe62c4cc7ece",
+            "subject": "Release 0.3.1: package metadata points at the project's current home",
+            "files": 5
+          },
+          {
+            "sha": "6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e",
+            "subject": "Merge pull request #3 from <git user>/update-author",
+            "files": 0
+          },
+          {
+            "sha": "9b4d49c61bd421f2b1cf9a934c5bcd9f16071880",
+            "subject": "Name <git user> as the package author",
+            "files": 1
+          },
+          {
+            "sha": "16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03",
+            "subject": "Merge pull request #2 from <git user>/update-repo-links",
+            "files": 0
+          }
+        ],
+        "largest": {
+          "sha": "04d7f9a4f086ee1c1165510476fdbe62c4cc7ece",
+          "subject": "Release 0.3.1: package metadata points at the project's current home",
+          "files": 5
+        }
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_log git.git_show filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass git:\n    async def git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None) -> Any:\n        \"\"\"Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.\n        Args:\n          repo_path: The path to the Git repository.\n          max_count: Maximum number of commits to show. Must be at least 1.\n          start_timestamp: Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute date…\n          end_timestamp: Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dat…\n        \"\"\"\n\n    async def git_show(repo_path: str, revision: str) -> Any:\n        \"\"\"Shows the contents of a commit, or of a file or directory given as <revision>:<path>\n        Args:\n          repo_path: The path to the Git repository.\n          revision: The commit to show: a branch, tag, commit SHA or relative revision (HEAD~1). <revision>:<path> shows a file's contents or a directory's listing at that revision\n        \"\"\"\n\nclass file"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(\"dirs:\", dirs)\n"
+          },
+          "output": "dirs: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo = \"<repo>\"\nlog = await git.git_log(repo_path=repo, max_count=5)\nprint(repr(log)[:2000])\n"
+          },
+          "output": "\"Commit history:\\nCommit: ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\\nAuthor: SHIVAM KUMAR RAI\\nDate: 2026-12-05 01:28:33+05:30\\nMessage: Merge pull request #4 from <git user>/release/0.3.1\\n\\nRelease 0.3.1\\n\\nCommit: 04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\\nAuthor: <git user>\\nDate: 2026-12-05 01:27:31+05:30\\nMessage: Release 0.3.1: package metadata points at the project's current home\\n\\nNo code changes. 0.3.0 was published with repository and issue links, and an\\nauthor name, from the repository this one was copied from. PyPI does not allow\\na version to be uploaded twice, so the corrected metadata goes out as 0.3.1.\\n\\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\\n\\n\\nCommit: 6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e\\nAuthor: SHIVAM KUMAR RAI\\nDate: 2026-12-05 01:25:57+05:30\\nMessage: Merge pull request #3 from <git user>/update-author\\n\\nName <git user> as the package author\\n\\nCommit: 9b4d49c61bd421f2b1cf9a934c5bcd9f16071880\\nAuthor: <git user>\\nDate: 2026-12-05 01:25:09+05:30\\nMessage: Name <git user> as the package author\\n\\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\\n\\n\\nCommit: 16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03\\nAuthor: SHIVAM KUMAR RAI\\nDate: 2026-12-05 01:23:18+05:30\\nMessage: Merge pull request #2 from <git user>/update-repo-links\\n\\nPoint repository links at this repository\\n\""
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_diff"
+          },
+          "output": "```python\nclass git:\n    async def git_diff(repo_path: str, target: str, *, context_lines: int = 3) -> Any:\n        \"\"\"Shows differences between branches or commits, or across a revision range (main..feature, main...feature)\n        Args:\n          repo_path: The path to the Git repository.\n          target: A branch, tag, commit SHA or relative revision (HEAD~1) to diff the working tree against, or a revision range (main..feature, main...feature) to diff between\n          context_lines: Number of context lines to show around each change. Defaults to 3.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio, re\n\nrepo = \"<repo>\"\ncommits = [\n    (\"ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\", \"Merge pull request #4 from <git user>/release/0.3.1\"),\n    (\"04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\", \"Release 0.3.1: package metadata points at the project's current home\"),\n    (\"6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e\", \"Merge pull request #3 from <git user>/update-author\"),\n    (\"9b4d49c61bd421f2b1cf9a934c5bcd9f16071880\", \"Name <git user> as the package author\"),\n    (\"16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03\", \"Merge pull request #2 from <git user>/update-repo-links\"),\n]\n\nshows = await asyncio.gather(*(git.git_show(repo_path=repo, revision=sha) for sha, _ in commits))\ndiffs = await asyncio.gather(*(git.git_diff(repo_path=repo, target=f\"{sha}^1..{sha}\") for sha, _ in commits))\n\nfor (sha, subj), s, d in zip(commits, shows, diffs):\n    show_files = re.findall(r'^diff --git a/(.*?) b/(.*?)$', s, re.M)\n    diff_files = re.findall(r'^diff --git a/(.*?) b/(.*?)$', d, re.M)\n    print(f\"=== {sha[:7]} | {subj} ===\")\n    print(\"  git_show header/sample:\", repr(s[:300]))\n    print(\"  git_show files:\", len(show_files), show_files)\n    print(\"  git_diff(^1..sha) files:\", len(diff_files), diff_files)\n"
+          },
+          "output": "=== ee571fb | Merge pull request #4 from <git user>/release/0.3.1 ===\n  git_show header/sample: 'commit ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\\nAuthor: SHIVAM KUMAR RAI <90586668+<git user>@users.noreply.github.com>\\nDate:   2026-12-05 01:28:33 +0530\\n\\n    Merge pull request #4 from <git user>/release/0.3.1\\n    \\n    Release 0.3.1\\n\\n--- a/CHANGELOG.md\\n+++ b/CHANGELOG.md\\n@@ -1,5 +1,12 @@\\n # Changel'\n  git_show files: 0 []\n  git_diff(^1..sha) files: 5 [('CHANGELOG.md', 'CHANGELOG.md'), ('mkdocs.yml', 'mkdocs.yml'), ('pyproject.toml', 'pyproject.toml'), ('src/codemode_mcp/__init__.py', 'src/codemode_mcp/__init__.py'), ('uv.lock', 'uv.lock')]\n=== 04d7f9a | Release 0.3.1: package metadata points at the project's current home ===\n  git_show header/sample: \"commit 04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\\nAuthor: <git user> <90586668+<git user>@users.noreply.github.com>\\nDate:   2026-12-05 01:27:31 +0530\\n\\n    Release 0.3.1: package metadata points at the project's current home\\n    \\n    No code changes. 0.3.0 was published with repository and issue links,\"\n  git_show files: 0 []\n  git_diff(^1..sha) files: 5 [('CHANGELOG.md', 'CHANGELOG.md'), ('mkdocs.yml', 'mkdocs.yml'), ('pyproject.toml', 'pyproject.toml'), ('src/codemode_mcp/__init__.py', 'src/codemode_mcp/__init__.py'), ('uv.lock', 'uv.lock')]\n=== 6d3c0b8 | Merge pull request #3 from <git user>/update-author ===\n  git_show header/sample: 'commit 6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e\\nAuthor: SHIVAM KUMAR RAI <905866"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio, re\n\nrepo = \"<repo>\"\ncommits = [\n    (\"ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\", \"Merge pull request #4 from <git user>/release/0.3.1\"),\n    (\"04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\", \"Release 0.3.1: package metadata points at the project's current home\"),\n    (\"6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e\", \"Merge pull request #3 from <git user>/update-author\"),\n    (\"9b4d49c61bd421f2b1cf9a934c5bcd9f16071880\", \"Name <git user> as the package author\"),\n    (\"16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03\", \"Merge pull request #2 from <git user>/update-repo-links\"),\n]\n\nshows = await asyncio.gather(*(git.git_show(repo_path=repo, revision=sha) for sha, _ in commits))\n\nfor (sha, subj), s in zip(commits, shows):\n    files = re.findall(r'^--- (?:a/)?(.*?)\\n\\+\\+\\+ (?:b/)?(.*?)$', s, re.M)\n    print(f\"=== {sha[:7]} | {subj} ===\")\n    print(f\"  git_show file count: {len(files)} -> {files}\")\n"
+          },
+          "output": "=== ee571fb | Merge pull request #4 from <git user>/release/0.3.1 ===\n  git_show file count: 5 -> [('CHANGELOG.md', 'CHANGELOG.md'), ('mkdocs.yml', 'mkdocs.yml'), ('pyproject.toml', 'pyproject.toml'), ('src/codemode_mcp/__init__.py', 'src/codemode_mcp/__init__.py'), ('uv.lock', 'uv.lock')]\n=== 04d7f9a | Release 0.3.1: package metadata points at the project's current home ===\n  git_show file count: 5 -> [('CHANGELOG.md', 'CHANGELOG.md'), ('mkdocs.yml', 'mkdocs.yml'), ('pyproject.toml', 'pyproject.toml'), ('src/codemode_mcp/__init__.py', 'src/codemode_mcp/__init__.py'), ('uv.lock', 'uv.lock')]\n=== 6d3c0b8 | Merge pull request #3 from <git user>/update-author ===\n  git_show file count: 1 -> [('pyproject.toml', 'pyproject.toml')]\n=== 9b4d49c | Name <git user> as the package author ===\n  git_show file count: 1 -> [('pyproject.toml', 'pyproject.toml')]\n=== 16bdff3 | Merge pull request #2 from <git user>/update-repo-links ===\n  git_show file count: 5 -> [('CONTRIBUTING.md', 'CONTRIBUTING.md'), ('README.md', 'README.md'), ('docs/benchmarks.md', 'docs/benchmarks.md'), ('mkdocs.yml', 'mkdocs.yml'), ('pyproject.toml', 'pyproject.toml')]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nrepo = \"<repo>\"\ncommits = [\n    \"ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\",\n    \"04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\",\n    \"6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e\",\n    \"9b4d49c61bd421f2b1cf9a934c5bcd9f16071880\",\n    \"16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03\",\n]\n\ndiffs = await asyncio.gather(*(git.git_diff(repo_path=repo, target=f\"{sha}^1..{sha}\") for sha in commits))\nfor sha, d in zip(commits, diffs):\n    lines = [l for l in d.splitlines() if l.startswith((\"diff --git\", \"Binary\", \"rename\", \"new file\", \"deleted file\", \"--- \", \"+++ \"))]\n    print(f\"=== {sha[:7]} ===\")\n    for l in lines:\n        print(\" \", l)\n"
+          },
+          "output": "=== ee571fb ===\n  diff --git a/CHANGELOG.md b/CHANGELOG.md\n  --- a/CHANGELOG.md\n  +++ b/CHANGELOG.md\n  diff --git a/mkdocs.yml b/mkdocs.yml\n  --- a/mkdocs.yml\n  +++ b/mkdocs.yml\n  diff --git a/pyproject.toml b/pyproject.toml\n  --- a/pyproject.toml\n  +++ b/pyproject.toml\n  diff --git a/src/codemode_mcp/__init__.py b/src/codemode_mcp/__init__.py\n  --- a/src/codemode_mcp/__init__.py\n  +++ b/src/codemode_mcp/__init__.py\n  diff --git a/uv.lock b/uv.lock\n  --- a/uv.lock\n  +++ b/uv.lock\n=== 04d7f9a ===\n  diff --git a/CHANGELOG.md b/CHANGELOG.md\n  --- a/CHANGELOG.md\n  +++ b/CHANGELOG.md\n  diff --git a/mkdocs.yml b/mkdocs.yml\n  --- a/mkdocs.yml\n  +++ b/mkdocs.yml\n  diff --git a/pyproject.toml b/pyproject.toml\n  --- a/pyproject.toml\n  +++ b/pyproject.toml\n  diff --git a/src/codemode_mcp/__init__.py b/src/codemode_mcp/__init__.py\n  --- a/src/codemode_mcp/__init__.py\n  +++ b/src/codemode_mcp/__init__.py\n  diff --git a/uv.lock b/uv.lock\n  --- a/uv.lock\n  +++ b/uv.lock\n=== 6d3c0b8 ===\n  diff --git a/pyproject.toml b/pyproject.toml\n  --- a/pyproject.toml\n  +++ b/pyproject.toml\n=== 9b4d49c ===\n  diff --git a/pyproject.toml b/pyproject.toml\n  --- a/pyproject.toml\n  +++ b/pyproject.toml\n=== 16bdff3 ===\n  diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md\n  --- a/CONTRIBUTING.md\n  +++ b/CONTRIBUTING.md\n  diff --git a/README.md b/README.md\n  --- a/README.md\n  +++ b/README.md\n  diff --git a/docs/benchmarks.md b/docs/benchmarks.md\n  --- a/docs/benchmarks.md\n  +++ b/docs/benchmarks.md\n  diff --git a/mk"
+        }
+      ],
+      "rep": 3
+    },
+    {
+      "scenario": "commit-sizes",
+      "mode": "proxy",
+      "answer": "Here are the 5 most recent commits in the repository and the number of files each changed:\n\n1. **`ee571fb`** — `Merge pull request #4 from <git user>/release/0.3.1` — **5 files** (`CHANGELOG.md`, `mkdocs.yml`, `pyproject.toml`, `src/codemode_mcp/__init__.py`, `uv.lock`)\n2. **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home` — **5 files** (`CHANGELOG.md`, `mkdocs.yml`, `pyproject.toml`, `src/codemode_mcp/__init__.py`, `uv.lock`)\n3. **`6d3c0b8`** — `Merge pull request #3 from <git user>/update-author` — **1 file** (`pyproject.toml`)\n4. **`9b4d49c`** — `Name <git user> as the package author` — **1 file** (`pyproject.toml`)\n5. **`16bdff3`** — `Merge pull request #2 from <git user>/update-repo-links` — **5 files** (`CONTRIBUTING.md`, `README.md`, `docs/benchmarks.md`, `mkdocs.yml`, `pyproject.toml`)\n\n### Commit(s) that changed the most files\nThere is a **3-way tie** at **5 files** changed:\n- **`ee571fb`** — `Merge pull request #4 from <git user>/release/0.3.1`\n- **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home` (the only non-merge commit among the three)\n- **`16bdff3`** — `Merge pull request #2 from <git user>/update-repo-links`",
+      "turns": 7,
+      "tool_calls": 6,
+      "input_tokens": 27593,
+      "output_tokens": 2732,
+      "seconds": 119.23,
+      "cached_tokens": 9438,
+      "total_tokens": 30325,
+      "cost_usd": 0.04843035,
+      "correct": true,
+      "truth": {
+        "commits": [
+          {
+            "sha": "ee571fb3b86e4c19ebfc185c9824cfefeea5ba82",
+            "subject": "Merge pull request #4 from <git user>/release/0.3.1",
+            "files": 0
+          },
+          {
+            "sha": "04d7f9a4f086ee1c1165510476fdbe62c4cc7ece",
+            "subject": "Release 0.3.1: package metadata points at the project's current home",
+            "files": 5
+          },
+          {
+            "sha": "6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e",
+            "subject": "Merge pull request #3 from <git user>/update-author",
+            "files": 0
+          },
+          {
+            "sha": "9b4d49c61bd421f2b1cf9a934c5bcd9f16071880",
+            "subject": "Name <git user> as the package author",
+            "files": 1
+          },
+          {
+            "sha": "16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03",
+            "subject": "Merge pull request #2 from <git user>/update-repo-links",
+            "files": 0
+          }
+        ],
+        "largest": {
+          "sha": "04d7f9a4f086ee1c1165510476fdbe62c4cc7ece",
+          "subject": "Release 0.3.1: package metadata points at the project's current home",
+          "files": 5
+        }
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_log git.git_show filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass git:\n    async def git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None) -> Any:\n        \"\"\"Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.\n        Args:\n          repo_path: The path to the Git repository.\n          max_count: Maximum number of commits to show. Must be at least 1.\n          start_timestamp: Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute date…\n          end_timestamp: Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dat…\n        \"\"\"\n\n    async def git_show(repo_path: str, revision: str) -> Any:\n        \"\"\"Shows the contents of a commit, or of a file or directory given as <revision>:<path>\n        Args:\n          repo_path: The path to the Git repository.\n          revision: The commit to show: a branch, tag, commit SHA or relative revision (HEAD~1). <revision>:<path> shows a file's contents or a directory's listing at that revision\n        \"\"\"\n\nclass file"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(\"Allowed dirs:\", dirs)\nrepo_path = \".\"\nlog = await git.git_log(repo_path=repo_path, max_count=5)\nprint(\"Log type:\", type(log))\nprint(\"Log sample:\", str(log)[:1000])\n"
+          },
+          "output": "Allowed dirs: {'content': 'Allowed directories:\\n<repo>'}\nLog type: <class 'str'>\nLog sample: Commit history:\nCommit: ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\nAuthor: SHIVAM KUMAR RAI\nDate: 2026-12-05 01:28:33+05:30\nMessage: Merge pull request #4 from <git user>/release/0.3.1\n\nRelease 0.3.1\n\nCommit: 04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\nAuthor: <git user>\nDate: 2026-12-05 01:27:31+05:30\nMessage: Release 0.3.1: package metadata points at the project's current home\n\nNo code changes. 0.3.0 was published with repository and issue links, and an\nauthor name, from the repository this one was copied from. PyPI does not allow\na version to be uploaded twice, so the corrected metadata goes out as 0.3.1.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n\n\nCommit: 6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e\nAuthor: SHIVAM KUMAR RAI\nDate: 2026-12-05 01:25:57+05:30\nMessage: Merge pull request #3 from <git user>/update-author\n\nName <git user> as the package author\n\nCommit: 9b4d49c61bd421f2b1cf9a934c5bcd9f16071880\nAuthor: <git user>\nDate: 2026-12-05 01:25:09+05:30\nMessage: Name shivamkr"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_diff"
+          },
+          "output": "```python\nclass git:\n    async def git_diff(repo_path: str, target: str, *, context_lines: int = 3) -> Any:\n        \"\"\"Shows differences between branches or commits, or across a revision range (main..feature, main...feature)\n        Args:\n          repo_path: The path to the Git repository.\n          target: A branch, tag, commit SHA or relative revision (HEAD~1) to diff the working tree against, or a revision range (main..feature, main...feature) to diff between\n          context_lines: Number of context lines to show around each change. Defaults to 3.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio, re\n\nrepo_path = \"<repo>\"\nlog = await git.git_log(repo_path=repo_path, max_count=5)\nprint(\"=== FULL LOG ===\")\nprint(log)\n\ncommits = re.findall(r\"Commit:\\s*([0-9a-f]{40})\", log)\nprint(\"Commits:\", commits)\n\nshows = await asyncio.gather(*(git.git_show(repo_path=repo_path, revision=c) for c in commits))\nfor c, s in zip(commits, shows):\n    print(f\"\\n=== SHOW {c[:7]} (len={len(s)}) ===\")\n    print(s[:1200])\n"
+          },
+          "output": "=== FULL LOG ===\nCommit history:\nCommit: ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\nAuthor: SHIVAM KUMAR RAI\nDate: 2026-12-05 01:28:33+05:30\nMessage: Merge pull request #4 from <git user>/release/0.3.1\n\nRelease 0.3.1\n\nCommit: 04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\nAuthor: <git user>\nDate: 2026-12-05 01:27:31+05:30\nMessage: Release 0.3.1: package metadata points at the project's current home\n\nNo code changes. 0.3.0 was published with repository and issue links, and an\nauthor name, from the repository this one was copied from. PyPI does not allow\na version to be uploaded twice, so the corrected metadata goes out as 0.3.1.\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n\n\nCommit: 6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e\nAuthor: SHIVAM KUMAR RAI\nDate: 2026-12-05 01:25:57+05:30\nMessage: Merge pull request #3 from <git user>/update-author\n\nName <git user> as the package author\n\nCommit: 9b4d49c61bd421f2b1cf9a934c5bcd9f16071880\nAuthor: <git user>\nDate: 2026-12-05 01:25:09+05:30\nMessage: Name <git user> as the package author\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\n\n\nCommit: 16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03\nAuthor: SHIVAM KUMAR RAI\nDate: 2026-12-05 01:23:18+05:30\nMessage: Merge pull request #2 from <git user>/update-repo-links\n\nPoint repository links at this repository\n\nCommits: ['ee571fb3b86e4c19ebfc185c9824cfefeea5ba82', '04d7f9a4f086ee1c1165510476fdbe62c4cc7ece', '6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e', '9b4d49c61bd421f2b1cf9a934c5bcd9f16071880"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio, re\n\nrepo_path = \"<repo>\"\nlog = await git.git_log(repo_path=repo_path, max_count=5)\ncommits = re.findall(r\"Commit:\\s*([0-9a-f]{40})\", log)\n\nshows = await asyncio.gather(*(git.git_show(repo_path=repo_path, revision=c) for c in commits))\ndiffs = await asyncio.gather(*(git.git_diff(repo_path=repo_path, target=f\"{c}^1..{c}\") for c in commits))\n\nfor c, s, d in zip(commits, shows, diffs):\n    print(f\"=== {c[:7]} ===\")\n    # Extract subject from show\n    lines = s.splitlines()\n    subject = next((l.strip() for l in lines if l.startswith(\"    \") and l.strip()), \"\")\n    show_files = re.findall(r\"^(?:--- a/|--- /dev/null|\\+\\+\\+ b/|diff --git a/(.+?) b/)\", s, re.M)\n    # Better: print all lines starting with --- or +++ or diff or Binary or rename\n    headers_show = [l for l in s.splitlines() if l.startswith((\"diff --git\", \"--- \", \"+++ \", \"Binary \", \"rename \"))]\n    headers_diff = [l for l in d.splitlines() if l.startswith((\"diff --git\", \"--- \", \"+++ \", \"Binary \", \"rename \"))]\n    print(\"Subject:\", subject)\n    print(\"Show headers:\", headers_show)\n    print(\"Diff headers:\", headers_diff)\n"
+          },
+          "output": "=== ee571fb ===\nSubject: Merge pull request #4 from <git user>/release/0.3.1\nShow headers: ['--- a/CHANGELOG.md', '+++ b/CHANGELOG.md', '--- a/mkdocs.yml', '+++ b/mkdocs.yml', '--- a/pyproject.toml', '+++ b/pyproject.toml', '--- a/src/codemode_mcp/__init__.py', '+++ b/src/codemode_mcp/__init__.py', '--- a/uv.lock', '+++ b/uv.lock']\nDiff headers: ['diff --git a/CHANGELOG.md b/CHANGELOG.md', '--- a/CHANGELOG.md', '+++ b/CHANGELOG.md', 'diff --git a/mkdocs.yml b/mkdocs.yml', '--- a/mkdocs.yml', '+++ b/mkdocs.yml', 'diff --git a/pyproject.toml b/pyproject.toml', '--- a/pyproject.toml', '+++ b/pyproject.toml', 'diff --git a/src/codemode_mcp/__init__.py b/src/codemode_mcp/__init__.py', '--- a/src/codemode_mcp/__init__.py', '+++ b/src/codemode_mcp/__init__.py', 'diff --git a/uv.lock b/uv.lock', '--- a/uv.lock', '+++ b/uv.lock']\n=== 04d7f9a ===\nSubject: Release 0.3.1: package metadata points at the project's current home\nShow headers: ['--- a/CHANGELOG.md', '+++ b/CHANGELOG.md', '--- a/mkdocs.yml', '+++ b/mkdocs.yml', '--- a/pyproject.toml', '+++ b/pyproject.toml', '--- a/src/codemode_mcp/__init__.py', '+++ b/src/codemode_mcp/__init__.py', '--- a/uv.lock', '+++ b/uv.lock']\nDiff headers: ['diff --git a/CHANGELOG.md b/CHANGELOG.md', '--- a/CHANGELOG.md', '+++ b/CHANGELOG.md', 'diff --git a/mkdocs.yml b/mkdocs.yml', '--- a/mkdocs.yml', '+++ b/mkdocs.yml', 'diff --git a/pyproject.toml b/pyproject.toml', '--- a/pyproject.toml', '+++ b/pyproject.toml', 'diff --git a/src/codemode_mcp/__init"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio, re\n\nrepo_path = \"<repo>\"\ncommits = [\n    'ee571fb3b86e4c19ebfc185c9824cfefeea5ba82',\n    '04d7f9a4f086ee1c1165510476fdbe62c4cc7ece',\n    '6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e',\n    '9b4d49c61bd421f2b1cf9a934c5bcd9f16071880',\n    '16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03',\n]\n\ndiffs = await asyncio.gather(*(git.git_diff(repo_path=repo_path, target=f\"{c}^1..{c}\") for c in commits))\nfor c, d in zip(commits, diffs):\n    files = re.findall(r\"^diff --git a/(.+?) b/(.+?)$\", d, re.M)\n    print(c[:7], len(d), len(files), [a for a, b in files])\n"
+          },
+          "output": "ee571fb 1771 5 ['CHANGELOG.md', 'mkdocs.yml', 'pyproject.toml', 'src/codemode_mcp/__init__.py', 'uv.lock']\n04d7f9a 1771 5 ['CHANGELOG.md', 'mkdocs.yml', 'pyproject.toml', 'src/codemode_mcp/__init__.py', 'uv.lock']\n6d3c0b8 569 1 ['pyproject.toml']\n9b4d49c 569 1 ['pyproject.toml']\n16bdff3 4273 5 ['CONTRIBUTING.md', 'README.md', 'docs/benchmarks.md', 'mkdocs.yml', 'pyproject.toml']"
+        }
+      ],
+      "rep": 4
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "proxy",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 2,
+  "completed_runs": 2,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "sql-top-customers",
+      "title": "Top 5 customers by paid order value",
+      "shape": "a few calls; the database does the aggregation",
+      "expectation": "some",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 2,
+        "failed": 0,
+        "correct": 2,
+        "turns": 5.0,
+        "tool_calls": 4.0,
+        "input_tokens": 10637.0,
+        "cached_tokens": 0.0,
+        "output_tokens": 1018.0,
+        "total_tokens": 11655.0,
+        "cost_usd": 0.0235905,
+        "seconds": 41.955
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "sql-top-customers",
+      "mode": "proxy",
+      "answer": "The 5 customers with the highest total value of paid orders placed in 2025 are:\n\n1. **Jonas Jensen** — 20,022.44\n2. **Arjun Conti** — 18,030.45\n3. **Arjun Garcia** — 17,669.63\n4. **Ethan Lindqvist** — 14,178.62\n5. **Zoe Suzuki** — 13,381.58",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 10587,
+      "output_tokens": 922,
+      "seconds": 63.37,
+      "cached_tokens": 0,
+      "total_tokens": 11509,
+      "cost_usd": 0.0227955,
+      "correct": true,
+      "truth": [
+        [
+          "Jonas Jensen",
+          20022.44
+        ],
+        [
+          "Arjun Conti",
+          18030.45
+        ],
+        [
+          "Arjun Garcia",
+          17669.63
+        ],
+        [
+          "Ethan Lindqvist",
+          14178.62
+        ],
+        [
+          "Zoe Suzuki",
+          13381.58
+        ]
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "sqlite.list_tables sqlite.describe_table sqlite.read_query"
+          },
+          "output": "```python\nclass sqlite:\n    async def list_tables() -> Any:\n        \"\"\"List all tables in the SQLite database\"\"\"\n\n    async def describe_table(table_name: str) -> Any:\n        \"\"\"Get the schema information for a specific table\n        Args:\n          table_name: Name of the table to describe\n        \"\"\"\n\n    async def read_query(query: str) -> Any:\n        \"\"\"Execute a SELECT query on the SQLite database\n        Args:\n          query: SELECT SQL query to execute\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nprint(\"Tables:\", tables)\nschemas = {}\nif isinstance(tables, list):\n    for t in tables:\n        name = t['name'] if isinstance(t, dict) and 'name' in t else str(t)\n        schemas[name] = await sqlite.describe_table(table_name=name)\nelif isinstance(tables, dict) and 'tables' in tables:\n    for t in tables['tables']:\n        schemas[t] = await sqlite.describe_table(table_name=t)\nschemas\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'temp_vip'}]\n{\"customers\": [{\"cid\": 0, \"name\": \"id\", \"type\": \"INTEGER\", \"notnull\": 0, \"dflt_value\": null, \"pk\": 1}, {\"cid\": 1, \"name\": \"name\", \"type\": \"TEXT\", \"notnull\": 1, \"dflt_value\": null, \"pk\": 0}, {\"cid\": 2, \"name\": \"email\", \"type\": \"TEXT\", \"notnull\": 1, \"dflt_value\": null, \"pk\": 0}, {\"cid\": 3, \"name\": \"country\", \"type\": \"TEXT\", \"notnull\": 1, \"dflt_value\": null, \"pk\": 0}, {\"cid\": 4, \"name\": \"tier\", \"type\": \"TEXT\", \"notnull\": 1, \"dflt_value\": null, \"pk\": 0}, {\"cid\": 5, \"name\": \"created_at\", \"type\": \"TEXT\", \"notnull\": 1, \"dflt_value\": null, \"pk\": 0}], \"products\": [{\"cid\": 0, \"name\": \"id\", \"type\": \"INTEGER\", \"notnull\": 0, \"dflt_value\": null, \"pk\": 1}, {\"cid\": 1, \"name\": \"name\", \"type\": \"TEXT\", \"notnull\": 1, \"dflt_value\": null, \"pk\": 0}, {\"cid\": 2, \"name\": \"category\", \"type\": \"TEXT\", \"notnull\": 1, \"dflt_value\": null, \"pk\": 0}, {\"cid\": 3, \"name\": \"price\", \"type\": \"REAL\", \"notnull\": 1, \"dflt_value\": null, \"pk\": 0}], \"orders\": [{\"cid\": 0, \"name\": \"id\", \"type\": \"INTEGER\", \"notnull\": 0, \"dflt_value\": null, \"pk\": 1}, {\"cid\": 1, \"name\": \"customer_id\", \"type\": \"INTEGER\", \"notnull\": 1, \"dflt_value\": null, \"pk\": 0}, {\"cid\": 2, \"name\": \"status\", \"type\": \"TEXT\", \"notnull\": 1, \"dflt_value\": null, \"pk\": 0}, {\"cid\": 3, \"name\": \"created_at\", \"type\": \"TEXT\", \"notnull\": 1, \"dflt_value\": null, \"pk\": 0}], \"order_items\": [{\"cid\": 0, \"name\": \"order_id\", \"type\": \"INTEGER\", \"notnull\": 1, \"df"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "sample_orders = await sqlite.read_query(query=\"SELECT DISTINCT status FROM orders;\")\ndate_samples = await sqlite.read_query(query=\"SELECT MIN(created_at) as min_d, MAX(created_at) as max_d FROM orders;\")\ndate_formats = await sqlite.read_query(query=\"SELECT created_at FROM orders LIMIT 5;\")\n\ntop_customers = await sqlite.read_query(query=\"\"\"\nSELECT c.id, c.name, ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_value, SUM(oi.quantity * oi.unit_price) AS exact_total\nFROM customers c\nJOIN orders o ON c.id = o.customer_id\nJOIN order_items oi ON o.id = oi.order_id\nWHERE o.status = 'paid'\n  AND o.created_at >= '2025-01-01'\n  AND o.created_at < '2026-01-01'\nGROUP BY c.id, c.name\nORDER BY exact_total DESC\nLIMIT 10;\n\"\"\")\n\nprint(\"Statuses:\", sample_orders)\nprint(\"Date range:\", date_samples)\nprint(\"Date samples:\", date_formats)\nprint(\"Top 10:\", top_customers)\n"
+          },
+          "output": "Statuses: [{'status': 'paid'}, {'status': 'cancelled'}, {'status': 'pending'}, {'status': 'refunded'}]\nDate range: [{'min_d': '2024-01-01T00:37', 'max_d': '2025-12-30T17:36'}]\nDate samples: [{'created_at': '2024-09-10T18:38'}, {'created_at': '2025-07-29T10:29'}, {'created_at': '2024-10-24T09:12'}, {'created_at': '2025-08-08T22:42'}, {'created_at': '2024-02-20T07:59'}]\nTop 10: [{'id': 238, 'name': 'Jonas Jensen', 'total_value': 20022.44, 'exact_total': 20022.440000000002}, {'id': 390, 'name': 'Arjun Conti', 'total_value': 18030.45, 'exact_total': 18030.45}, {'id': 398, 'name': 'Arjun Garcia', 'total_value': 17669.63, 'exact_total': 17669.63}, {'id': 379, 'name': 'Ethan Lindqvist', 'total_value': 14178.62, 'exact_total': 14178.62}, {'id': 459, 'name': 'Zoe Suzuki', 'total_value': 13381.58, 'exact_total': 13381.580000000002}, {'id': 293, 'name': 'Felix Suzuki', 'total_value': 13263.6, 'exact_total': 13263.6}, {'id': 68, 'name': 'Vikram Lopez', 'total_value': 12698.6, 'exact_total': 12698.6}, {'id': 267, 'name': 'Layla Novak', 'total_value': 12098.57, 'exact_total': 12098.57}, {'id': 185, 'name': 'Rohan Sato', 'total_value': 11492.7, 'exact_total': 11492.7}, {'id': 72, 'name': 'Yuki Lopez', 'total_value': 11034.63, 'exact_total': 11034.630000000001}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "weird_dates = await sqlite.read_query(query=\"SELECT COUNT(*) AS cnt FROM orders WHERE created_at NOT LIKE '2024-%' AND created_at NOT LIKE '2025-%';\")\nprint(\"Weird dates count:\", weird_dates)\n"
+          },
+          "output": "Weird dates count: [{'cnt': 0}]"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "sql-top-customers",
+      "mode": "proxy",
+      "answer": "The 5 customers with the highest total value of paid orders placed in 2025 are:\n\n1. **Jonas Jensen** — `20,022.44`\n2. **Arjun Conti** — `18,030.45`\n3. **Arjun Garcia** — `17,669.63`\n4. **Ethan Lindqvist** — `14,178.62`\n5. **Zoe Suzuki** — `13,381.58`",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 10687,
+      "output_tokens": 1114,
+      "seconds": 20.54,
+      "cached_tokens": 0,
+      "total_tokens": 11801,
+      "cost_usd": 0.024385499999999997,
+      "correct": true,
+      "truth": [
+        [
+          "Jonas Jensen",
+          20022.44
+        ],
+        [
+          "Arjun Conti",
+          18030.45
+        ],
+        [
+          "Arjun Garcia",
+          17669.63
+        ],
+        [
+          "Ethan Lindqvist",
+          14178.62
+        ],
+        [
+          "Zoe Suzuki",
+          13381.58
+        ]
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "sqlite.list_tables sqlite.describe_table sqlite.read_query"
+          },
+          "output": "```python\nclass sqlite:\n    async def list_tables() -> Any:\n        \"\"\"List all tables in the SQLite database\"\"\"\n\n    async def describe_table(table_name: str) -> Any:\n        \"\"\"Get the schema information for a specific table\n        Args:\n          table_name: Name of the table to describe\n        \"\"\"\n\n    async def read_query(query: str) -> Any:\n        \"\"\"Execute a SELECT query on the SQLite database\n        Args:\n          query: SELECT SQL query to execute\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nprint(\"Tables:\", tables)\nif isinstance(tables, list):\n    for t in tables:\n        name = t['name'] if isinstance(t, dict) else t\n        desc = await sqlite.describe_table(table_name=name)\n        print(f\"Schema for {name}:\", desc)\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'temp_vip'}]\nSchema for customers: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for products: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'category', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for orders: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for order_items: [{'cid': 0, 'name': 'order_id', 'typ"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "sample_orders = await sqlite.read_query(query=\"SELECT DISTINCT status FROM orders\")\nprint(\"Statuses:\", sample_orders)\nsample_dates = await sqlite.read_query(query=\"SELECT created_at FROM orders LIMIT 5\")\nprint(\"Sample created_at:\", sample_dates)\n\ntop_customers = await sqlite.read_query(query=\"\"\"\nSELECT c.id, c.name, ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_value, SUM(oi.quantity * oi.unit_price) AS raw_total\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nJOIN order_items oi ON oi.order_id = o.id\nWHERE o.status = 'paid'\n  AND o.created_at >= '2025-01-01'\n  AND o.created_at < '2026-01-01'\nGROUP BY c.id, c.name\nORDER BY raw_total DESC\nLIMIT 10\n\"\"\")\nfor row in top_customers:\n    print(row)\n"
+          },
+          "output": "Statuses: [{'status': 'paid'}, {'status': 'cancelled'}, {'status': 'pending'}, {'status': 'refunded'}]\nSample created_at: [{'created_at': '2024-09-10T18:38'}, {'created_at': '2025-07-29T10:29'}, {'created_at': '2024-10-24T09:12'}, {'created_at': '2025-08-08T22:42'}, {'created_at': '2024-02-20T07:59'}]\n{'id': 238, 'name': 'Jonas Jensen', 'total_value': 20022.44, 'raw_total': 20022.440000000002}\n{'id': 390, 'name': 'Arjun Conti', 'total_value': 18030.45, 'raw_total': 18030.45}\n{'id': 398, 'name': 'Arjun Garcia', 'total_value': 17669.63, 'raw_total': 17669.63}\n{'id': 379, 'name': 'Ethan Lindqvist', 'total_value': 14178.62, 'raw_total': 14178.62}\n{'id': 459, 'name': 'Zoe Suzuki', 'total_value': 13381.58, 'raw_total': 13381.580000000002}\n{'id': 293, 'name': 'Felix Suzuki', 'total_value': 13263.6, 'raw_total': 13263.6}\n{'id': 68, 'name': 'Vikram Lopez', 'total_value': 12698.6, 'raw_total': 12698.6}\n{'id': 267, 'name': 'Layla Novak', 'total_value': 12098.57, 'raw_total': 12098.57}\n{'id': 185, 'name': 'Rohan Sato', 'total_value': 11492.7, 'raw_total': 11492.7}\n{'id': 72, 'name': 'Yuki Lopez', 'total_value': 11034.63, 'raw_total': 11034.630000000001}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "from decimal import Decimal\n\nbad_dates = await sqlite.read_query(query=\"\"\"\nSELECT COUNT(*) AS cnt FROM orders\nWHERE (created_at LIKE '2025%' AND NOT (created_at >= '2025-01-01' AND created_at < '2026-01-01'))\n   OR (NOT created_at LIKE '2025%' AND (created_at >= '2025-01-01' AND created_at < '2026-01-01'))\n\"\"\")\nprint(\"Date mismatch count:\", bad_dates)\n\nrows = await sqlite.read_query(query=\"\"\"\nSELECT c.id, c.name, oi.quantity, oi.unit_price\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nJOIN order_items oi ON oi.order_id = o.id\nWHERE o.status = 'paid'\n  AND o.created_at LIKE '2025-%'\n\"\"\")\n\ntotals = {}\nnames = {}\nfor r in rows:\n    cid = r['id']\n    names[cid] = r['name']\n    totals[cid] = totals.get(cid, Decimal('0')) + Decimal(str(r['quantity'])) * Decimal(str(r['unit_price']))\n\ntop5 = sorted(totals.items(), key=lambda x: x[1], reverse=True)[:5]\nfor cid, total in top5:\n    print(f\"{names[cid]} (id={cid}): {total:.2f}\")\n"
+          },
+          "output": "Date mismatch count: [{'cnt': 0}]\nJonas Jensen (id=238): 20022.44\nArjun Conti (id=390): 18030.45\nArjun Garcia (id=398): 17669.63\nEthan Lindqvist (id=379): 14178.62\nZoe Suzuki (id=459): 13381.58"
+        }
+      ],
+      "rep": 2
+    }
+  ]
+}

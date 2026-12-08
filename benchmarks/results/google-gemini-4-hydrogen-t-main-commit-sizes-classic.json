@@ -1,0 +1,292 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "main",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 4,
+  "completed_runs": 4,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "commit-sizes",
+      "title": "Which recent commit changed the most files?",
+      "shape": "1 call per commit, each returning a full diff",
+      "expectation": "large",
+      "classic": {
+        "runs": 4,
+        "failed": 0,
+        "correct": 4,
+        "turns": 5.0,
+        "tool_calls": 9.5,
+        "input_tokens": 43783.5,
+        "cached_tokens": 23747.0,
+        "output_tokens": 2398.0,
+        "total_tokens": 46230.5,
+        "cost_usd": 0.0498672375,
+        "seconds": 86.22999999999999
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "commit-sizes",
+      "mode": "classic",
+      "answer": "Here are the 5 most recent commits in `<repo>` and the number of files changed by each (for merge commits, counting the diff against the first parent):\n\n1. **`ee571fb`** — `Merge pull request #4 from <git user>/release/0.3.1` — **5 files** (`CHANGELOG.md`, `mkdocs.yml`, `pyproject.toml`, `src/codemode_mcp/__init__.py`, `uv.lock`)\n2. **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home` — **5 files** (`CHANGELOG.md`, `mkdocs.yml`, `pyproject.toml`, `src/codemode_mcp/__init__.py`, `uv.lock`)\n3. **`6d3c0b8`** — `Merge pull request #3 from <git user>/update-author` — **1 file** (`pyproject.toml`)\n4. **`9b4d49c`** — `Name <git user> as the package author` — **1 file** (`pyproject.toml`)\n5. **`16bdff3`** — `Merge pull request #2 from <git user>/update-repo-links` — **5 files** (`CONTRIBUTING.md`, `README.md`, `docs/benchmarks.md`, `mkdocs.yml`, `pyproject.toml`)\n\n### Commit(s) with the most files changed\nThere is a **3-way tie at 5 files changed**:\n- **`ee571fb`** — `Merge pull request #4 from <git user>/release/0.3.1` *(merge commit)*\n- **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home` *(the only non-merge commit of the three)*\n- **`16bdff3`** — `Merge pull request #2 from <git user>/update-repo-links` *(merge commit)*",
+      "turns": 5,
+      "tool_calls": 9,
+      "input_tokens": 43784,
+      "output_tokens": 2661,
+      "seconds": 91.39,
+      "cached_tokens": 21729,
+      "total_tokens": 46445,
+      "cost_usd": 0.054669675,
+      "correct": true,
+      "truth": {
+        "commits": [
+          {
+            "sha": "ee571fb3b86e4c19ebfc185c9824cfefeea5ba82",
+            "subject": "Merge pull request #4 from <git user>/release/0.3.1",
+            "files": 0
+          },
+          {
+            "sha": "04d7f9a4f086ee1c1165510476fdbe62c4cc7ece",
+            "subject": "Release 0.3.1: package metadata points at the project's current home",
+            "files": 5
+          },
+          {
+            "sha": "6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e",
+            "subject": "Merge pull request #3 from <git user>/update-author",
+            "files": 0
+          },
+          {
+            "sha": "9b4d49c61bd421f2b1cf9a934c5bcd9f16071880",
+            "subject": "Name <git user> as the package author",
+            "files": 1
+          },
+          {
+            "sha": "16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03",
+            "subject": "Merge pull request #2 from <git user>/update-repo-links",
+            "files": 0
+          }
+        ],
+        "largest": {
+          "sha": "04d7f9a4f086ee1c1165510476fdbe62c4cc7ece",
+          "subject": "Release 0.3.1: package metadata points at the project's current home",
+          "files": 5
+        }
+      },
+      "error": null,
+      "rep": 1
+    },
+    {
+      "scenario": "commit-sizes",
+      "mode": "classic",
+      "answer": "Here are the 5 most recent commits in `<repo>` and the number of files each changed:\n\n1. **`ee571fb`** — `Merge pull request #4 from <git user>/release/0.3.1` — **5 files**\n   - `CHANGELOG.md`, `mkdocs.yml`, `pyproject.toml`, `src/codemode_mcp/__init__.py`, `uv.lock`\n2. **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home` — **5 files**\n   - `CHANGELOG.md`, `mkdocs.yml`, `pyproject.toml`, `src/codemode_mcp/__init__.py`, `uv.lock`\n3. **`6d3c0b8`** — `Merge pull request #3 from <git user>/update-author` — **1 file**\n   - `pyproject.toml`\n4. **`9b4d49c`** — `Name <git user> as the package author` — **1 file**\n   - `pyproject.toml`\n5. **`16bdff3`** — `Merge pull request #2 from <git user>/update-repo-links` — **5 files**\n   - `CONTRIBUTING.md`, `README.md`, `docs/benchmarks.md`, `mkdocs.yml`, `pyproject.toml`\n\n### Commit(s) that changed the most files\nThere is a **three-way tie at 5 files changed** among the following commits (note that `ee571fb` is the merge commit for PR #4 containing `04d7f9a`):\n\n- **`ee571fb`** — `Merge pull request #4 from <git user>/release/0.3.1`\n- **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home`\n- **`16bdff3`** — `Merge pull request #2 from <git user>/update-repo-links`",
+      "turns": 6,
+      "tool_calls": 10,
+      "input_tokens": 58418,
+      "output_tokens": 2563,
+      "seconds": 155.81,
+      "cached_tokens": 37068,
+      "total_tokens": 60981,
+      "cost_usd": 0.054027599999999995,
+      "correct": true,
+      "truth": {
+        "commits": [
+          {
+            "sha": "ee571fb3b86e4c19ebfc185c9824cfefeea5ba82",
+            "subject": "Merge pull request #4 from <git user>/release/0.3.1",
+            "files": 0
+          },
+          {
+            "sha": "04d7f9a4f086ee1c1165510476fdbe62c4cc7ece",
+            "subject": "Release 0.3.1: package metadata points at the project's current home",
+            "files": 5
+          },
+          {
+            "sha": "6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e",
+            "subject": "Merge pull request #3 from <git user>/update-author",
+            "files": 0
+          },
+          {
+            "sha": "9b4d49c61bd421f2b1cf9a934c5bcd9f16071880",
+            "subject": "Name <git user> as the package author",
+            "files": 1
+          },
+          {
+            "sha": "16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03",
+            "subject": "Merge pull request #2 from <git user>/update-repo-links",
+            "files": 0
+          }
+        ],
+        "largest": {
+          "sha": "04d7f9a4f086ee1c1165510476fdbe62c4cc7ece",
+          "subject": "Release 0.3.1: package metadata points at the project's current home",
+          "files": 5
+        }
+      },
+      "error": null,
+      "rep": 2
+    },
+    {
+      "scenario": "commit-sizes",
+      "mode": "classic",
+      "answer": "Here are the 5 most recent commits in the repository and the number of files each changed:\n\n1. **`ee571fb`** — `Merge pull request #4 from <git user>/release/0.3.1`\n   - **Files changed:** 5 (`CHANGELOG.md`, `mkdocs.yml`, `pyproject.toml`, `src/codemode_mcp/__init__.py`, `uv.lock`)\n2. **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home`\n   - **Files changed:** 5 (`CHANGELOG.md`, `mkdocs.yml`, `pyproject.toml`, `src/codemode_mcp/__init__.py`, `uv.lock`)\n3. **`6d3c0b8`** — `Merge pull request #3 from <git user>/update-author`\n   - **Files changed:** 1 (`pyproject.toml`)\n4. **`9b4d49c`** — `Name <git user> as the package author`\n   - **Files changed:** 1 (`pyproject.toml`)\n5. **`16bdff3`** — `Merge pull request #2 from <git user>/update-repo-links`\n   - **Files changed:** 5 (`CONTRIBUTING.md`, `README.md`, `docs/benchmarks.md`, `mkdocs.yml`, `pyproject.toml`)\n\n### Commit(s) that changed the most files\nThere is a **three-way tie** at **5 files** each:\n- **`ee571fb`** — `Merge pull request #4 from <git user>/release/0.3.1` (most recent)\n- **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home` (non-merge commit)\n- **`16bdff3`** — `Merge pull request #2 from <git user>/update-repo-links`",
+      "turns": 4,
+      "tool_calls": 7,
+      "input_tokens": 29978,
+      "output_tokens": 1686,
+      "seconds": 56.56,
+      "cached_tokens": 15003,
+      "total_tokens": 31664,
+      "cost_usd": 0.036232725,
+      "correct": true,
+      "truth": {
+        "commits": [
+          {
+            "sha": "ee571fb3b86e4c19ebfc185c9824cfefeea5ba82",
+            "subject": "Merge pull request #4 from <git user>/release/0.3.1",
+            "files": 0
+          },
+          {
+            "sha": "04d7f9a4f086ee1c1165510476fdbe62c4cc7ece",
+            "subject": "Release 0.3.1: package metadata points at the project's current home",
+            "files": 5
+          },
+          {
+            "sha": "6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e",
+            "subject": "Merge pull request #3 from <git user>/update-author",
+            "files": 0
+          },
+          {
+            "sha": "9b4d49c61bd421f2b1cf9a934c5bcd9f16071880",
+            "subject": "Name <git user> as the package author",
+            "files": 1
+          },
+          {
+            "sha": "16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03",
+            "subject": "Merge pull request #2 from <git user>/update-repo-links",
+            "files": 0
+          }
+        ],
+        "largest": {
+          "sha": "04d7f9a4f086ee1c1165510476fdbe62c4cc7ece",
+          "subject": "Release 0.3.1: package metadata points at the project's current home",
+          "files": 5
+        }
+      },
+      "error": null,
+      "rep": 3
+    },
+    {
+      "scenario": "commit-sizes",
+      "mode": "classic",
+      "answer": "Here are the 5 most recent commits in `<repo>` and the number of files each changed:\n\n1. **`ee571fb`** — `Merge pull request #4 from <git user>/release/0.3.1` — **5 files**\n   - `CHANGELOG.md`, `mkdocs.yml`, `pyproject.toml`, `src/codemode_mcp/__init__.py`, `uv.lock`\n2. **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home` — **5 files**\n   - `CHANGELOG.md`, `mkdocs.yml`, `pyproject.toml`, `src/codemode_mcp/__init__.py`, `uv.lock`\n3. **`6d3c0b8`** — `Merge pull request #3 from <git user>/update-author` — **1 file**\n   - `pyproject.toml`\n4. **`9b4d49c`** — `Name <git user> as the package author` — **1 file**\n   - `pyproject.toml`\n5. **`16bdff3`** — `Merge pull request #2 from <git user>/update-repo-links` — **5 files**\n   - `CONTRIBUTING.md`, `README.md`, `docs/benchmarks.md`, `mkdocs.yml`, `pyproject.toml`\n\n### Most files changed\nThere is a three-way tie at **5 files** changed among:\n- **`ee571fb`** — `Merge pull request #4 from <git user>/release/0.3.1`\n- **`04d7f9a`** — `Release 0.3.1: package metadata points at the project's current home`\n- **`16bdff3`** — `Merge pull request #2 from <git user>/update-repo-links`",
+      "turns": 5,
+      "tool_calls": 10,
+      "input_tokens": 43783,
+      "output_tokens": 2233,
+      "seconds": 81.07,
+      "cached_tokens": 25765,
+      "total_tokens": 46016,
+      "cost_usd": 0.04570687500000001,
+      "correct": true,
+      "truth": {
+        "commits": [
+          {
+            "sha": "ee571fb3b86e4c19ebfc185c9824cfefeea5ba82",
+            "subject": "Merge pull request #4 from <git user>/release/0.3.1",
+            "files": 0
+          },
+          {
+            "sha": "04d7f9a4f086ee1c1165510476fdbe62c4cc7ece",
+            "subject": "Release 0.3.1: package metadata points at the project's current home",
+            "files": 5
+          },
+          {
+            "sha": "6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e",
+            "subject": "Merge pull request #3 from <git user>/update-author",
+            "files": 0
+          },
+          {
+            "sha": "9b4d49c61bd421f2b1cf9a934c5bcd9f16071880",
+            "subject": "Name <git user> as the package author",
+            "files": 1
+          },
+          {
+            "sha": "16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03",
+            "subject": "Merge pull request #2 from <git user>/update-repo-links",
+            "files": 0
+          }
+        ],
+        "largest": {
+          "sha": "04d7f9a4f086ee1c1165510476fdbe62c4cc7ece",
+          "subject": "Release 0.3.1: package metadata points at the project's current home",
+          "files": 5
+        }
+      },
+      "error": null,
+      "rep": 4
+    }
+  ],
+  "note": "Hydrogen was run at 4 repetitions per task and style to keep the whole run under $10, so each figure rests on 4 runs, not 20. One odd run moves a median of four a long way."
+}

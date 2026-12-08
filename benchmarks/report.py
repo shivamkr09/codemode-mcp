@@ -193,7 +193,7 @@ def load() -> dict[str, list[dict[str, Any]]]:
     return groups
 
 
-LABELS = {"Current version": "Version 0.3.0"}
+LABELS = {"Current version": "Version 0.3"}
 """Headings for labels stored in result files. The runs labelled "Current version" were made on the
 code that was then released as 0.3.0, apart from the safety fixes, which do not touch the model."""
 

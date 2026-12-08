@@ -1,0 +1,256 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "main",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 3,
+  "completed_runs": 3,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "git-history",
+      "title": "Commit count and first commit",
+      "shape": "1 tool call, small result",
+      "expectation": "none",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 3,
+        "failed": 0,
+        "correct": 3,
+        "turns": 6,
+        "tool_calls": 5,
+        "input_tokens": 13563,
+        "cached_tokens": 1896,
+        "output_tokens": 925,
+        "total_tokens": 14488,
+        "cost_usd": 0.0245802,
+        "seconds": 161.38
+      },
+      "proxy": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "git-history",
+      "mode": "codemode",
+      "answer": "On the current branch (`bench/gemini-4`), there are **14** commits in total.\n\nThe subject line of the very first (oldest) commit (`cc985785f5f3b9d36247e30dd90b345be30aa111`) is:\n`codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring`",
+      "turns": 6,
+      "tool_calls": 5,
+      "input_tokens": 13563,
+      "output_tokens": 925,
+      "seconds": 161.38,
+      "cached_tokens": 1896,
+      "total_tokens": 14488,
+      "cost_usd": 0.0245802,
+      "correct": true,
+      "truth": {
+        "commits": 14,
+        "oldest_subject": "codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring"
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_log git.git_status filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass git:\n    async def git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None) -> Any:\n        \"\"\"Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.\n        Args:\n          repo_path: The path to the Git repository.\n          max_count: Maximum number of commits to show. Must be at least 1.\n          start_timestamp: Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute date…\n          end_timestamp: Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dat…\n        \"\"\"\n\n    async def git_status(repo_path: str) -> Any:\n        \"\"\"Shows the working tree status\n        Args:\n          repo_path: The path to the Git repository.\n        \"\"\"\n\nclass filesystem:\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which d"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(\"Allowed dirs:\", dirs)\n"
+          },
+          "output": "Allowed dirs: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nstatus = await git.git_status(repo_path=repo_path)\nlog = await git.git_log(repo_path=repo_path, max_count=10000)\nprint(\"Status:\", str(status)[:500])\nprint(\"Log type:\", type(log))\nprint(\"Log sample:\", str(log)[:500])\n"
+          },
+          "output": "Status: Repository status:\nOn branch bench/gemini-4\nYour branch is up to date with '<git user>/main'.\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tbenchmarks/results/google-gemini-4-hydrogen-a.json\n\tbenchmarks/results/google-gemini-4-hydrogen-b.json\n\tbenchmarks/results/google-gemini-4-hydrogen-c.json\n\tbenchmarks/results/google-gemini-4-hydrogen-d.json\n\tbenchmarks/results/google-gemini-4-hydrogen-e.json\n\tbenchmarks/results/google-gemini-4-hydrogen-p1.json\n\tbenchmark\nLog type: <class 'str'>\nLog sample: Commit history:\nCommit: ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\nAuthor: SHIVAM KUMAR RAI\nDate: 2026-12-05 01:28:33+05:30\nMessage: Merge pull request #4 from <git user>/release/0.3.1\n\nRelease 0.3.1\n\nCommit: 04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\nAuthor: <git user>\nDate: 2026-12-05 01:27:31+05:30\nMessage: Release 0.3.1: package metadata points at the project's current home\n\nNo code changes. 0.3.0 was published with repository and issue links, and an\nauthor name, from the repository this one was"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import re\n\ncommits = re.findall(r'^Commit: ([0-9a-f]+)', log, re.MULTILINE)\nprint(\"Total commits found:\", len(commits))\nprint(\"Last 1500 chars of log:\\n\", log[-1500:])\n"
+          },
+          "output": "Total commits found: 14\nLast 1500 chars of log:\n oy-shivam164\nDate: 2026-12-04 15:33:54+05:30\nMessage: ruff: don't format code samples in docs\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 3ab6fbccb04348ab2efc90a773e443245075d398\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:45+05:30\nMessage: Add GitHub repository links and badges\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 6321f21273f57aa5d3414330736abf6ac086282a\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:18+05:30\nMessage: Release scripts: add per-user tool paths to PATH\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: 227bffccb7faa50e1e70ab7e71611c57e412f6cd\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:17+05:30\nMessage: Docs site (MkDocs Material + Vercel), PyPI release tooling\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: be824d35b3ccf07703442fee169b4ace6c79f5c6\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:16+05:30\nMessage: Normalize line endings\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: cc985785f5f3b9d36247e30dd90b345be30aa111\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:15+05:30\nMessage: codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring\n\nSandboxed run_code/search_tools over any MCP servers, usage tracking + dashboard + benchmarks, OAuth, approvals, hybrid tools, resources/prompts, CI, Docker.\n\nCo-authored-by: Copilot A"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "blocks = log.split(\"\\nCommit: \")\nprint(\"Number of blocks:\", len(blocks))\nfor i, b in enumerate(blocks):\n    lines = b.strip().splitlines()\n    first_line = lines[0] if lines else \"\"\n    msg_line = next((l for l in lines if l.startswith(\"Message: \")), \"\")\n    print(f\"{i}: {first_line[:12]} | {msg_line}\")\n"
+          },
+          "output": "Number of blocks: 15\n0: Commit histo | \n1: ee571fb3b86e | Message: Merge pull request #4 from <git user>/release/0.3.1\n2: 04d7f9a4f086 | Message: Release 0.3.1: package metadata points at the project's current home\n3: 6d3c0b84faf4 | Message: Merge pull request #3 from <git user>/update-author\n4: 9b4d49c61bd4 | Message: Name <git user> as the package author\n5: 16bdff336aa0 | Message: Merge pull request #2 from <git user>/update-repo-links\n6: 4f24b54fe89f | Message: Point repository links at <git user>/codemode-mcp\n7: 395817fa5283 | Message: Merge pull request #1 from <git user>/release/0.3.0\n8: 76c589b711ba | Message: Release 0.3.0: make Code Mode work with small models, measure it, close safety gaps\n9: 96a4827f8928 | Message: ruff: don't format code samples in docs\n10: 3ab6fbccb043 | Message: Add GitHub repository links and badges\n11: 6321f21273f5 | Message: Release scripts: add per-user tool paths to PATH\n12: 227bffccb7fa | Message: Docs site (MkDocs Material + Vercel), PyPI release tooling\n13: be824d35b3cc | Message: Normalize line endings\n14: cc985785f5f3 | Message: codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "git-history",
+      "mode": "codemode",
+      "answer": "On the current branch (`bench/gemini-4`), there are **14** commits in total.\n\nThe subject line of the very first (oldest) commit (`cc985785f5f3b9d36247e30dd90b345be30aa111`) is:\n> `codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring`",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 9673,
+      "output_tokens": 809,
+      "seconds": 72.42,
+      "cached_tokens": 948,
+      "total_tokens": 10482,
+      "cost_usd": 0.0192261,
+      "correct": true,
+      "truth": {
+        "commits": 14,
+        "oldest_subject": "codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring"
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_log git.git_status filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass git:\n    async def git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None) -> Any:\n        \"\"\"Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.\n        Args:\n          repo_path: The path to the Git repository.\n          max_count: Maximum number of commits to show. Must be at least 1.\n          start_timestamp: Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute date…\n          end_timestamp: Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dat…\n        \"\"\"\n\n    async def git_status(repo_path: str) -> Any:\n        \"\"\"Shows the working tree status\n        Args:\n          repo_path: The path to the Git repository.\n        \"\"\"\n\nclass filesystem:\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which d"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(\"Allowed dirs:\", dirs)\n"
+          },
+          "output": "Allowed dirs: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo = \"<repo>\"\nstatus = await git.git_status(repo_path=repo)\nprint(\"Status:\", str(status)[:300])\nlog = await git.git_log(repo_path=repo, max_count=10000)\nprint(\"Log type:\", type(log))\nprint(\"Log sample:\", str(log)[:600])\nprint(\"Log end:\", str(log)[-600:])\n"
+          },
+          "output": "Status: Repository status:\nOn branch bench/gemini-4\nYour branch is up to date with '<git user>/main'.\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tbenchmarks/results/google-gemini-4-hydrogen-a.json\n\tbenchmarks/results/google-gemini-4-hydrogen-b.json\n\tbenchmarks/results\nLog type: <class 'str'>\nLog sample: Commit history:\nCommit: ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\nAuthor: SHIVAM KUMAR RAI\nDate: 2026-12-05 01:28:33+05:30\nMessage: Merge pull request #4 from <git user>/release/0.3.1\n\nRelease 0.3.1\n\nCommit: 04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\nAuthor: <git user>\nDate: 2026-12-05 01:27:31+05:30\nMessage: Release 0.3.1: package metadata points at the project's current home\n\nNo code changes. 0.3.0 was published with repository and issue links, and an\nauthor name, from the repository this one was copied from. PyPI does not allow\na version to be uploaded twice, so the corrected metadata goes out\nLog end: cf07703442fee169b4ace6c79f5c6\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:16+05:30\nMessage: Normalize line endings\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: cc985785f5f3b9d36247e30dd90b345be30aa111\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:15+05:30\nMessage: codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring\n\nSandboxed run_code/search_tools over any MCP servers, usage tracking + dashboard + benchmarks, OAuth, approvals, hybrid tools, resources/prompts, CI, Docker.\n\nCo-authored-by: Cop"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import re\n\ncommits = re.findall(r'^Commit: ([0-9a-f]{40})$', log, flags=re.MULTILINE)\nprint(\"Total commits found:\", len(commits))\nprint(\"First (newest):\", commits[0])\nprint(\"Last (oldest):\", commits[-1])\n\n# Extract the oldest commit block\nlast_idx = log.rfind(f\"Commit: {commits[-1]}\")\noldest_block = log[last_idx:]\nprint(\"\\nOldest commit block:\\n\", oldest_block)\n"
+          },
+          "output": "Total commits found: 14\nFirst (newest): ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\nLast (oldest): cc985785f5f3b9d36247e30dd90b345be30aa111\n\nOldest commit block:\n Commit: cc985785f5f3b9d36247e30dd90b345be30aa111\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:15+05:30\nMessage: codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring\n\nSandboxed run_code/search_tools over any MCP servers, usage tracking + dashboard + benchmarks, OAuth, approvals, hybrid tools, resources/prompts, CI, Docker.\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "git-history",
+      "mode": "codemode",
+      "answer": "On the current branch (`bench/gemini-4`), there are **14** commits in total.\n\nThe subject line of the very first (oldest) commit (`cc985785f5f3b9d36247e30dd90b345be30aa111`) is:\n\n> `codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring`",
+      "turns": 6,
+      "tool_calls": 5,
+      "input_tokens": 16067,
+      "output_tokens": 982,
+      "seconds": 339.97,
+      "cached_tokens": 2769,
+      "total_tokens": 17049,
+      "cost_usd": 0.027519675,
+      "correct": true,
+      "truth": {
+        "commits": 14,
+        "oldest_subject": "codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring"
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_log git.git_status filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass git:\n    async def git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None) -> Any:\n        \"\"\"Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.\n        Args:\n          repo_path: The path to the Git repository.\n          max_count: Maximum number of commits to show. Must be at least 1.\n          start_timestamp: Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute date…\n          end_timestamp: Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dat…\n        \"\"\"\n\n    async def git_status(repo_path: str) -> Any:\n        \"\"\"Shows the working tree status\n        Args:\n          repo_path: The path to the Git repository.\n        \"\"\"\n\nclass filesystem:\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which d"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(\"Allowed dirs:\", dirs)\n"
+          },
+          "output": "Allowed dirs: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo_path = \"<repo>\"\nstatus = await git.git_status(repo_path=repo_path)\nprint(\"Status:\", status)\nlog = await git.git_log(repo_path=repo_path, max_count=100000)\nprint(\"Type:\", type(log))\nprint(\"Sample:\", str(log)[:1000])\n"
+          },
+          "output": "Status: Repository status:\nOn branch bench/gemini-4\nYour branch is up to date with '<git user>/main'.\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tbenchmarks/results/google-gemini-4-hydrogen-a.json\n\tbenchmarks/results/google-gemini-4-hydrogen-b.json\n\tbenchmarks/results/google-gemini-4-hydrogen-c.json\n\tbenchmarks/results/google-gemini-4-hydrogen-d.json\n\tbenchmarks/results/google-gemini-4-hydrogen-e.json\n\tbenchmarks/results/google-gemini-4-hydrogen-p1.json\n\tbenchmarks/results/google-gemini-4-hydrogen-p2.json\n\tbenchmarks/results/google-gemini-4-hydrogen-p3.json\n\tbenchmarks/results/google-gemini-4-hydrogen-p4.json\n\tbenchmarks/results/google-gemini-4-hydrogen-t-main-commit-sizes-codemode.json\n\tbenchmarks/results/google-gemini-4-hydrogen-t-main-git-history-codemode.json\n\tbenchmarks/results/google-gemini-4-hydrogen-t-main-grep-source-codemode.json\n\tbenchmarks/results/google-gemini-4-hydrogen-t-main-sql-top-customers-codemode.json\n\tbenchmarks/results/google-gemini-4-hydrogen-t-main-vip-cross-check-codemode.json\n\tbenchmarks/results/google-gemini-4-hydrogen-t-proxy-grep-source-proxy.json\n\tbenchmarks/results/google-gemini-4-hydrogen-t-proxy-sql-top-customers-proxy.json\n\tbenchmarks/results/google-gemini-4-hydrogen-t-proxy-vip-cross-check-proxy.json\n\tbenchmarks/results/google-gemini-4-hydrogen-t-unseen-biggest-file-codemode.json\n\tbenchmarks/results/google-gemini-4-hydrogen-t-unseen-biggest-file-proxy.json\n\tbenchmarks/results/google-gemini-4-hydrogen-"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import re\n\ncommits = re.findall(r'^Commit:\\s+([0-9a-f]{40})\\nAuthor:\\s+(.*?)\\nDate:\\s+(.*?)\\nMessage:\\s*(.*?)(?=\\nCommit:\\s+[0-9a-f]{40}\\n|\\Z)', log, flags=re.MULTILINE | re.DOTALL)\nprint(\"Total commits parsed:\", len(commits))\nprint(\"Last (oldest) commit:\")\nprint(\"  SHA:\", commits[-1][0])\nprint(\"  Author:\", commits[-1][1])\nprint(\"  Date:\", commits[-1][2])\nprint(\"  Message:\", repr(commits[-1][3]))\nprint(\"Tail of log string:\")\nprint(log[-600:])\n"
+          },
+          "output": "Total commits parsed: 14\nLast (oldest) commit:\n  SHA: cc985785f5f3b9d36247e30dd90b345be30aa111\n  Author: roy-shivam164\n  Date: 2026-12-04 15:30:15+05:30\n  Message: 'codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring\\n\\nSandboxed run_code/search_tools over any MCP servers, usage tracking + dashboard + benchmarks, OAuth, approvals, hybrid tools, resources/prompts, CI, Docker.\\n\\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\\n\\n'\nTail of log string:\ncf07703442fee169b4ace6c79f5c6\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:16+05:30\nMessage: Normalize line endings\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\n\n\nCommit: cc985785f5f3b9d36247e30dd90b345be30aa111\nAuthor: roy-shivam164\nDate: 2026-12-04 15:30:15+05:30\nMessage: codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring\n\nSandboxed run_code/search_tools over any MCP servers, usage tracking + dashboard + benchmarks, OAuth, approvals, hybrid tools, resources/prompts, CI, Docker.\n\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "lines = [line for line in log.splitlines() if line.startswith(\"Commit: \")]\nprint(\"Line count starting with 'Commit: ':\", len(lines))\nfor i, c in enumerate(commits, 1):\n    subj = c[3].splitlines()[0]\n    print(f\"{i}. {c[0][:7]} {c[2]} - {subj}\")\n"
+          },
+          "output": "Line count starting with 'Commit: ': 14\n1. ee571fb 2026-12-05 01:28:33+05:30 - Merge pull request #4 from <git user>/release/0.3.1\n2. 04d7f9a 2026-12-05 01:27:31+05:30 - Release 0.3.1: package metadata points at the project's current home\n3. 6d3c0b8 2026-12-05 01:25:57+05:30 - Merge pull request #3 from <git user>/update-author\n4. 9b4d49c 2026-12-05 01:25:09+05:30 - Name <git user> as the package author\n5. 16bdff3 2026-12-05 01:23:18+05:30 - Merge pull request #2 from <git user>/update-repo-links\n6. 4f24b54 2026-12-05 01:15:01+05:30 - Point repository links at <git user>/codemode-mcp\n7. 395817f 2026-12-05 01:13:11+05:30 - Merge pull request #1 from <git user>/release/0.3.0\n8. 76c589b 2026-12-05 01:07:46+05:30 - Release 0.3.0: make Code Mode work with small models, measure it, close safety gaps\n9. 96a4827 2026-12-04 15:33:54+05:30 - ruff: don't format code samples in docs\n10. 3ab6fbc 2026-12-04 15:30:45+05:30 - Add GitHub repository links and badges\n11. 6321f21 2026-12-04 15:30:18+05:30 - Release scripts: add per-user tool paths to PATH\n12. 227bffc 2026-12-04 15:30:17+05:30 - Docs site (MkDocs Material + Vercel), PyPI release tooling\n13. be824d3 2026-12-04 15:30:16+05:30 - Normalize line endings\n14. cc98578 2026-12-04 15:30:15+05:30 - codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring"
+        }
+      ],
+      "rep": 3
+    }
+  ],
+  "note": "Hydrogen was run at 4 repetitions per task and style to keep the whole run under $10, so each figure rests on 4 runs, not 20. One odd run moves a median of four a long way."
+}

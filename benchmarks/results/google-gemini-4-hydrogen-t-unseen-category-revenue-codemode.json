@@ -1,0 +1,234 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "unseen",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 3,
+  "completed_runs": 3,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "category-revenue",
+      "title": "Best-selling product category",
+      "shape": "a few calls; the database does the aggregation",
+      "expectation": "none",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 3,
+        "failed": 0,
+        "correct": 3,
+        "turns": 5,
+        "tool_calls": 4,
+        "input_tokens": 9680,
+        "cached_tokens": 0,
+        "output_tokens": 675,
+        "total_tokens": 10330,
+        "cost_usd": 0.019395,
+        "seconds": 25.36
+      },
+      "proxy": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "category-revenue",
+      "mode": "codemode",
+      "answer": "In the shop SQLite database, the **Chairs** category brought in the most revenue from paid orders (`status = 'paid'`), totaling **$1,178,848.28** (`1178848.28`).",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 9680,
+      "output_tokens": 650,
+      "seconds": 59.61,
+      "cached_tokens": 0,
+      "total_tokens": 10330,
+      "cost_usd": 0.019395,
+      "correct": true,
+      "truth": [
+        "Chairs",
+        1178848.28
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "sqlite.list_tables sqlite.describe_table sqlite.read_query"
+          },
+          "output": "```python\nclass sqlite:\n    async def list_tables() -> Any:\n        \"\"\"List all tables in the SQLite database\"\"\"\n\n    async def describe_table(table_name: str) -> Any:\n        \"\"\"Get the schema information for a specific table\n        Args:\n          table_name: Name of the table to describe\n        \"\"\"\n\n    async def read_query(query: str) -> Any:\n        \"\"\"Execute a SELECT query on the SQLite database\n        Args:\n          query: SELECT SQL query to execute\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nprint(\"Tables:\", tables)\nif isinstance(tables, list):\n    for t in tables:\n        name = t if isinstance(t, str) else t.get('name', str(t))\n        desc = await sqlite.describe_table(table_name=name)\n        print(f\"Schema for {name}:\", desc)\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'temp_vip'}]\nSchema for customers: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for products: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'category', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for orders: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for order_items: [{'cid': 0, 'name': 'order_id', 'typ"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await sqlite.read_query(query=\"\"\"\nSELECT p.category, SUM(oi.quantity * oi.unit_price) AS revenue\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.id\nJOIN products p ON oi.product_id = p.id\nWHERE o.status = 'paid'\nGROUP BY p.category\nORDER BY revenue DESC\n\"\"\")\nres"
+          },
+          "output": "[{\"category\": \"Chairs\", \"revenue\": 1178848.28}, {\"category\": \"Monitors\", \"revenue\": 1003988.91}, {\"category\": \"Desks\", \"revenue\": 896478.02}, {\"category\": \"Audio\", \"revenue\": 451135.77}, {\"category\": \"Storage\", \"revenue\": 307071.58}, {\"category\": \"Keyboards\", \"revenue\": 198083.88}, {\"category\": \"Lighting\", \"revenue\": 148271.46}, {\"category\": \"Cables\", \"revenue\": 39323.159999999996}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "from decimal import Decimal\nrows = await sqlite.read_query(query=\"\"\"\nSELECT p.category, oi.quantity, oi.unit_price\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.id\nJOIN products p ON oi.product_id = p.id\nWHERE o.status = 'paid' AND p.category = 'Chairs'\n\"\"\")\ntotal = sum(Decimal(str(r['quantity'])) * Decimal(str(r['unit_price'])) for r in rows)\nprint(\"Exact Chairs total:\", total, \"Count:\", len(rows))\n"
+          },
+          "output": "Exact Chairs total: 1178848.28 Count: 906"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "category-revenue",
+      "mode": "codemode",
+      "answer": "In the shop SQLite database, the **Chairs** category brought in the most revenue from paid orders, with a total of **$1,178,848.28** (or `1178848.28`).\n\n### Revenue Breakdown by Category (`status = 'paid'`)\n1. **Chairs**: `1,178,848.28`\n2. **Monitors**: `1,003,988.91`\n3. **Desks**: `896,478.02`\n4. **Audio**: `451,135.77`\n5. **Storage**: `307,071.58`\n6. **Keyboards**: `198,083.88`\n7. **Lighting**: `148,271.46`\n8. **Cables**: `39,323.16`",
+      "turns": 4,
+      "tool_calls": 3,
+      "input_tokens": 6875,
+      "output_tokens": 675,
+      "seconds": 25.36,
+      "cached_tokens": 0,
+      "total_tokens": 7550,
+      "cost_usd": 0.015375,
+      "correct": true,
+      "truth": [
+        "Chairs",
+        1178848.28
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "sqlite.list_tables sqlite.describe_table sqlite.read_query"
+          },
+          "output": "```python\nclass sqlite:\n    async def list_tables() -> Any:\n        \"\"\"List all tables in the SQLite database\"\"\"\n\n    async def describe_table(table_name: str) -> Any:\n        \"\"\"Get the schema information for a specific table\n        Args:\n          table_name: Name of the table to describe\n        \"\"\"\n\n    async def read_query(query: str) -> Any:\n        \"\"\"Execute a SELECT query on the SQLite database\n        Args:\n          query: SELECT SQL query to execute\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nprint(\"Tables:\", tables)\nfor t in (tables if isinstance(tables, list) else []):\n    name = t[\"name\"] if isinstance(t, dict) and \"name\" in t else str(t)\n    schema = await sqlite.describe_table(table_name=name)\n    print(f\"Schema for {name}:\", schema)\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'temp_vip'}]\nSchema for customers: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for products: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'category', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for orders: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for order_items: [{'cid': 0, 'name': 'order_id', 'typ"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "statuses = await sqlite.read_query(query=\"SELECT DISTINCT status FROM orders\")\nrevenues = await sqlite.read_query(query=\"\"\"\nSELECT p.category, SUM(oi.quantity * oi.unit_price) AS revenue\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.id\nJOIN products p ON oi.product_id = p.id\nWHERE o.status = 'paid'\nGROUP BY p.category\nORDER BY revenue DESC\n\"\"\")\n{\"statuses\": statuses, \"revenues\": revenues}\n"
+          },
+          "output": "{\"statuses\": [{\"status\": \"paid\"}, {\"status\": \"cancelled\"}, {\"status\": \"pending\"}, {\"status\": \"refunded\"}], \"revenues\": [{\"category\": \"Chairs\", \"revenue\": 1178848.28}, {\"category\": \"Monitors\", \"revenue\": 1003988.91}, {\"category\": \"Desks\", \"revenue\": 896478.02}, {\"category\": \"Audio\", \"revenue\": 451135.77}, {\"category\": \"Storage\", \"revenue\": 307071.58}, {\"category\": \"Keyboards\", \"revenue\": 198083.88}, {\"category\": \"Lighting\", \"revenue\": 148271.46}, {\"category\": \"Cables\", \"revenue\": 39323.159999999996}]}"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "category-revenue",
+      "mode": "codemode",
+      "answer": "In the shop SQLite database, the **Chairs** category brought in the most revenue from paid orders (`orders.status = 'paid'`), generating **$1,178,848.28** (`1178848.28`).\n\n### Revenue Breakdown by Category (Paid Orders)\n| Category | Revenue |\n|---|---:|\n| **Chairs** | **1,178,848.28** |\n| Monitors | 1,003,988.91 |\n| Desks | 896,478.02 |\n| Audio | 451,135.77 |\n| Storage | 307,071.58 |\n| Keyboards | 198,083.88 |\n| Lighting | 148,271.46 |\n| Cables | 39,323.16 |",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 10155,
+      "output_tokens": 850,
+      "seconds": 16.0,
+      "cached_tokens": 0,
+      "total_tokens": 11005,
+      "cost_usd": 0.0216075,
+      "correct": true,
+      "truth": [
+        "Chairs",
+        1178848.28
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "sqlite.list_tables sqlite.describe_table sqlite.read_query"
+          },
+          "output": "```python\nclass sqlite:\n    async def list_tables() -> Any:\n        \"\"\"List all tables in the SQLite database\"\"\"\n\n    async def describe_table(table_name: str) -> Any:\n        \"\"\"Get the schema information for a specific table\n        Args:\n          table_name: Name of the table to describe\n        \"\"\"\n\n    async def read_query(query: str) -> Any:\n        \"\"\"Execute a SELECT query on the SQLite database\n        Args:\n          query: SELECT SQL query to execute\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nprint(\"Tables:\", tables)\nfor t in tables:\n    if isinstance(t, dict) and 'name' in t:\n        t_name = t['name']\n    else:\n        t_name = str(t)\n    desc = await sqlite.describe_table(table_name=t_name)\n    print(f\"Schema for {t_name}:\", desc)\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'temp_vip'}]\nSchema for customers: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for products: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'category', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for orders: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for order_items: [{'cid': 0, 'name': 'order_id', 'typ"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "query = \"\"\"\nSELECT p.category,\n       SUM(oi.quantity * oi.unit_price) AS revenue,\n       ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue_rounded,\n       COUNT(*) AS item_count\nFROM order_items oi\nJOIN orders o ON oi.order_id = o.id\nJOIN products p ON oi.product_id = p.id\nWHERE o.status = 'paid'\nGROUP BY p.category\nORDER BY revenue DESC;\n\"\"\"\nres = await sqlite.read_query(query=query)\nres\n"
+          },
+          "output": "[{\"category\": \"Chairs\", \"revenue\": 1178848.28, \"revenue_rounded\": 1178848.28, \"item_count\": 906}, {\"category\": \"Monitors\", \"revenue\": 1003988.91, \"revenue_rounded\": 1003988.91, \"item_count\": 906}, {\"category\": \"Desks\", \"revenue\": 896478.02, \"revenue_rounded\": 896478.02, \"item_count\": 960}, {\"category\": \"Audio\", \"revenue\": 451135.77, \"revenue_rounded\": 451135.77, \"item_count\": 944}, {\"category\": \"Storage\", \"revenue\": 307071.58, \"revenue_rounded\": 307071.58, \"item_count\": 919}, {\"category\": \"Keyboards\", \"revenue\": 198083.88, \"revenue_rounded\": 198083.88, \"item_count\": 921}, {\"category\": \"Lighting\", \"revenue\": 148271.46, \"revenue_rounded\": 148271.46, \"item_count\": 925}, {\"category\": \"Cables\", \"revenue\": 39323.159999999996, \"revenue_rounded\": 39323.16, \"item_count\": 920}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "statuses = await sqlite.read_query(query=\"SELECT status, COUNT(*) as cnt FROM orders GROUP BY status\")\nunmatched_items = await sqlite.read_query(query=\"SELECT COUNT(*) as cnt FROM order_items oi LEFT JOIN orders o ON oi.order_id = o.id LEFT JOIN products p ON oi.product_id = p.id WHERE o.id IS NULL OR p.id IS NULL\")\nprint(\"Statuses:\", statuses)\nprint(\"Unmatched items:\", unmatched_items)\n"
+          },
+          "output": "Statuses: [{'status': 'cancelled', 'cnt': 431}, {'status': 'paid', 'cnt': 2954}, {'status': 'pending', 'cnt': 408}, {'status': 'refunded', 'cnt': 407}]\nUnmatched items: [{'cnt': 0}]"
+        }
+      ],
+      "rep": 3
+    }
+  ]
+}

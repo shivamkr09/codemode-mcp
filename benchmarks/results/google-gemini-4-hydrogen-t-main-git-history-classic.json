@@ -1,0 +1,112 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "main",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 1,
+  "completed_runs": 1,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "git-history",
+      "title": "Commit count and first commit",
+      "shape": "1 tool call, small result",
+      "expectation": "none",
+      "classic": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 4,
+        "tool_calls": 4,
+        "input_tokens": 313975,
+        "cached_tokens": 12209,
+        "output_tokens": 1390,
+        "total_tokens": 315365,
+        "cost_usd": 0.46398967500000005,
+        "seconds": 93.31
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "git-history",
+      "mode": "classic",
+      "answer": "On the current branch (`bench/gemini-4`), there are **14** commits in total.\n\nThe subject line of the very first (oldest) commit (`cc985785f5f3b9d36247e30dd90b345be30aa111`) is:\n\n```\ncodemode-mcp 0.2.0: Code Mode for MCP with savings monitoring\n```",
+      "turns": 4,
+      "tool_calls": 4,
+      "input_tokens": 313975,
+      "output_tokens": 1390,
+      "seconds": 93.31,
+      "cached_tokens": 12209,
+      "total_tokens": 315365,
+      "cost_usd": 0.46398967500000005,
+      "correct": true,
+      "truth": {
+        "commits": 14,
+        "oldest_subject": "codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring"
+      },
+      "error": null,
+      "rep": 1
+    }
+  ],
+  "note": "Hydrogen was run at 4 repetitions per task and style to keep the whole run under $10, so each figure rests on 4 runs, not 20. One odd run moves a median of four a long way."
+}

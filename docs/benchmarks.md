@@ -78,9 +78,13 @@ The exact prompts, ground truths and answer checks are in `benchmarks/scenarios.
     were never tuned on**: 238 of 240 Code Mode runs right against 108 of 120 for classic,
     with 38% to 65% fewer tokens.
 
-    Two things it does not show. On the smaller model Code Mode costs 10% to 20% *more* in
+    A smaller check on **Gemini 4 Hydrogen** (4 repetitions per task, to keep the run under
+    $10) points the same way: every one of 120 runs right in every style, with 84% fewer
+    tokens and 74% lower cost on the six tasks, and 71% fewer tokens on the four later ones.
+
+    Two things it does not show. On the smallest model Code Mode costs 10% to 20% *more* in
     dollars despite the token saving, and on the simplest one-call git question it still
-    uses more tokens than classic. Both are explained below.
+    uses more tokens than classic with that model. Both are explained below.
 
 !!! warning "Version 0.2.0 did not do this"
     The first measurement, on 0.2.0 and two small OpenAI models, was a failure: Code Mode was
@@ -90,7 +94,7 @@ The exact prompts, ground truths and answer checks are in `benchmarks/scenarios.
 
 <!-- benchmarks:start -->
 
-### Version 0.3.0
+### Version 0.3
 
 #### `google/gemini-3.5-flash-lite`
 
@@ -126,6 +130,24 @@ Tool definitions sent with every request: **5,975** tokens for classic MCP (46 t
 | Which recent commit changed the most files?<br><small>1 call per commit, each returning a full diff</small> | large saving | 20/20 → 20/20 | 522,506 | 48,126 | **-91%** | $0.2014 | $0.0428 | **-79%** | 10 → 13 |
 | **All runs, total** | | **119/120 → 120/120** | **32,027,248** | **3,029,314** | **-91%** | **$12.85** | **$2.79** | **-78%** | |
 
+#### `google/gemini-4-hydrogen`
+
+Run on 2026-12-08 through `aiplatform.googleapis.com`, codemode-mcp 0.3.1 (commit `ee571fb`). 4 repetitions per task and style, 48 runs in all. Figures are medians.
+
+Tool definitions sent with every request: **6,328** tokens for classic MCP (46 tools from 5 servers) against **746** for Code Mode.
+
+| Task | We expected | Right answers<br><small>classic → Code Mode</small> | Classic tokens | Code Mode tokens | Tokens | Classic cost | Code Mode cost | Cost | LLM turns |
+|---|---|:---:|---:|---:|---:|---:|---:|---:|:---:|
+| What time is it in Tokyo?<br><small>1 tool call, tiny result</small> | no saving | 4/4 → 4/4 | 12,384 | 3,584 | **-71%** | $0.0135 | $0.0064 | **-53%** | 2 → 3 |
+| Commit count and first commit<br><small>1 tool call, small result</small> | no saving | 4/4 → 4/4 | 314,701 | 12,485 | **-96%** | $0.2520 | $0.0219 | **-91%** | 4 → 6 |
+| Top 5 customers by paid order value<br><small>a few calls; the database does the aggregation</small> | some saving | 4/4 → 4/4 | 43,636 | 11,962 | **-73%** | $0.0371 | $0.0226 | **-39%** | 6 → 5 |
+| Join a file against the database<br><small>2 servers; a 40-line file joined with SQL results</small> | some saving | 4/4 → 4/4 | 57,330 | 13,432 | **-77%** | $0.0619 | $0.0268 | **-57%** | 6 → 5 |
+| Find which source files use an API<br><small>read ~15 files (about 3,500 lines), keep a short list</small> | large saving | 4/4 → 4/4 | 74,885 | 7,228 | **-90%** | $0.1029 | $0.0143 | **-86%** | 4 → 4 |
+| Which recent commit changed the most files?<br><small>1 call per commit, each returning a full diff</small> | large saving | 4/4 → 4/4 | 46,230 | 29,637 | **-36%** | $0.0499 | $0.0442 | **-11%** | 5 → 8 |
+| **All runs, total** | | **24/24 → 24/24** | **1,911,983** | **308,140** | **-84%** | **$2.08** | **$0.54** | **-74%** | |
+
+<small>Hydrogen was run at 4 repetitions per task and style to keep the whole run under $10, so each figure rests on 4 runs, not 20. One odd run moves a median of four a long way.</small>
+
 ### Through the MCP proxy
 
 Most people will not write an agent loop. They will point Claude Desktop, Cursor or VS Code at `codemode-mcp serve`. These runs do the same: a new proxy is started for every run and the model gets only the proxy's tool definitions, with no system prompt. The tasks are the six above. Because the number of runs differs between rows, tokens and cost are averages per run.
@@ -147,6 +169,14 @@ Most people will not write an agent loop. They will point Claude Desktop, Cursor
 | Code Mode, Python agent loop | 120/120 | 25,244 | **-91%** | $0.0232 | **-78%** | 9 |
 | Code Mode, MCP proxy | 60/60 | 26,170 | **-90%** | $0.0233 | **-78%** | 9 |
 | Code Mode, MCP proxy with `persistent_state` | 60/60 | 26,304 | **-90%** | $0.0227 | **-79%** | 9 |
+
+#### `google/gemini-4-hydrogen`
+
+| How the model reaches the tools | Right answers | Tokens per run | vs classic | Cost per run | vs classic | LLM turns |
+|---|:---:|---:|---:|---:|---:|:---:|
+| Classic tool calling | 24/24 | 79,666 |  | $0.0865 |  | 4 |
+| Code Mode, Python agent loop | 24/24 | 12,839 | **-84%** | $0.0225 | **-74%** | 5 |
+| Code Mode, MCP proxy | 24/24 | 13,701 | **-83%** | $0.0252 | **-71%** | 5 |
 
 ### Tasks the fixes were not tuned on
 
@@ -182,6 +212,20 @@ Run on 2026-12-05 through `aiplatform.googleapis.com`. 10 repetitions per task a
 | **All runs, total** | | **40/40 / 40/40 / 40/40** | **942,251** | **377,890** | **330,905** | **-60%** | **-65%** |
 
 Cost of all runs: classic $0.76, agent loop $0.38, proxy $0.34.
+
+#### `google/gemini-4-hydrogen`
+
+Run on 2026-12-08 through `aiplatform.googleapis.com`. 4 repetitions per task and style, 48 runs in all.
+
+| Task | We expected | Right answers<br><small>classic / agent loop / proxy</small> | Tokens<br><small>classic</small> | Tokens<br><small>agent loop</small> | Tokens<br><small>proxy</small> | Agent loop<br><small>vs classic</small> | Proxy<br><small>vs classic</small> |
+|---|---|:---:|---:|---:|---:|---:|---:|
+| Convert a time between two cities<br><small>1 tool call, tiny result</small> | no saving | 4/4 / 4/4 / 4/4 | 12,522 | 4,382 | 4,184 | **-65%** | **-67%** |
+| Best-selling product category<br><small>a few calls; the database does the aggregation</small> | no saving | 4/4 / 4/4 / 4/4 | 34,208 | 8,940 | 9,922 | **-74%** | **-71%** |
+| Find the largest file in a folder<br><small>1 call if the right tool is found, otherwise 1 per file</small> | no saving | 4/4 / 4/4 / 4/4 | 19,002 | 4,183 | 3,992 | **-78%** | **-79%** |
+| Count function definitions per file<br><small>read 4 files (about 440 lines) and count matching lines</small> | large saving | 4/4 / 4/4 / 4/4 | 31,656 | 10,804 | 9,263 | **-66%** | **-71%** |
+| **All runs, total** | | **16/16 / 16/16 / 16/16** | **389,690** | **114,071** | **107,192** | **-71%** | **-72%** |
+
+Cost of all runs: classic $0.38, agent loop $0.23, proxy $0.22.
 
 ??? note "Earlier: After the instructions fix"
 
@@ -298,6 +342,12 @@ input): $0.30 / $2.50 / $0.03 for `gemini-3.5-flash-lite` and $0.75 / $3.75 / $0
 - **The cost pattern repeats.** On the later tasks the smaller model again cost more with
   Code Mode ($0.23 and $0.24 against $0.20 for classic), and the larger model half as much
   ($0.38 and $0.34 against $0.76).
+- **Gemini 4 Hydrogen agrees, on fewer runs.** All 120 runs were right, in every style, so
+  this model separates the two on cost alone. Code Mode used 84% fewer tokens and cost 74%
+  less on the six tasks, and 71% fewer tokens on the four later ones. Through the proxy the
+  saving was the same. The one task where it saved little was the commit-size question
+  (36% fewer tokens), where Code Mode took more turns than classic. With 4 runs per row
+  these are indications, not settled figures.
 - **One-call tasks are still not its strength.** For "how many commits are there", the
   smaller model used 23% more tokens in Code Mode and got one run of twenty wrong, counting
   seven commits instead of six while parsing the log text. This is the kind of task we
@@ -359,6 +409,13 @@ comes from the second change and from the correction messages, not from keeping 
 - **Fewer repetitions on the larger model for the newer runs.** The proxy and later-task
   runs used 10 repetitions on `gemini-3.8-flash` and 20 on `gemini-3.5-flash-lite`. The
   proxy table shows averages per run so that rows with different run counts compare.
+- **The Hydrogen rows rest on 4 runs each.** The run was capped at $10 in total, so it used
+  4 repetitions per task and style instead of 20. A first launch at 20 repetitions was
+  stopped for cost, its completed runs were kept, and two surplus runs of the Tokyo-time
+  task were dropped so that every row has exactly four. Both dropped runs were right in
+  their style. The classic definitions for that run count 6,328 tokens rather than 5,975
+  because the reference servers, fetched fresh each time, had longer tool descriptions by
+  then.
 - **One Code Mode run crashed.** The provider returned a reply with no message and the
   agent loop raised an error. It is counted as a wrong answer. The loop now asks again in
   that case; the run was not repeated.
@@ -421,9 +478,10 @@ on this page are generated from those files and are not edited by hand.
 
 ## What these numbers do not tell you
 
-- **Other models.** Two Gemini models have been measured with the fixed version. Larger
-  models, and other families, have not. In particular the two small OpenAI models that
-  failed on 0.2.0 have not been run again.
+- **Other models.** Three Gemini models have been measured with the fixed version, one of
+  them only lightly. Gemini 4 Neon and Carbon were not: Vertex AI refused them for the
+  billing account used here. Other families have not been measured either; in particular
+  the two small OpenAI models that failed on 0.2.0 have not been run again.
 - **Clients that load tools on demand.** The classic runs send every tool definition on
   every request. A client that defers definitions until they are needed already avoids
   part of that cost, so the gap on small tasks narrows.

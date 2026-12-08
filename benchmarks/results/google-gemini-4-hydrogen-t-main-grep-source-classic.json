@@ -1,0 +1,180 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "main",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 4,
+  "completed_runs": 4,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "grep-source",
+      "title": "Find which source files use an API",
+      "shape": "read ~15 files (about 3,500 lines), keep a short list",
+      "expectation": "large",
+      "classic": {
+        "runs": 4,
+        "failed": 0,
+        "correct": 4,
+        "turns": 4.0,
+        "tool_calls": 3.0,
+        "input_tokens": 73638.5,
+        "cached_tokens": 9153.5,
+        "output_tokens": 1246.5,
+        "total_tokens": 74885.0,
+        "cost_usd": 0.1029053625,
+        "seconds": 109.935
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "grep-source",
+      "mode": "classic",
+      "answer": "- `cli.py`\n- `oauth.py`\n- `sandbox.py`\n- `upstream.py`",
+      "turns": 4,
+      "tool_calls": 3,
+      "input_tokens": 73761,
+      "output_tokens": 1321,
+      "seconds": 98.18,
+      "cached_tokens": 10197,
+      "total_tokens": 75082,
+      "cost_usd": 0.106018275,
+      "correct": true,
+      "truth": [
+        "cli.py",
+        "oauth.py",
+        "sandbox.py",
+        "upstream.py"
+      ],
+      "error": null,
+      "rep": 1
+    },
+    {
+      "scenario": "grep-source",
+      "mode": "classic",
+      "answer": "- `cli.py`\n- `oauth.py`\n- `sandbox.py`\n- `upstream.py`",
+      "turns": 3,
+      "tool_calls": 3,
+      "input_tokens": 66759,
+      "output_tokens": 715,
+      "seconds": 46.43,
+      "cached_tokens": 4006,
+      "total_tokens": 67474,
+      "cost_usd": 0.09979245,
+      "correct": true,
+      "truth": [
+        "cli.py",
+        "oauth.py",
+        "sandbox.py",
+        "upstream.py"
+      ],
+      "error": null,
+      "rep": 2
+    },
+    {
+      "scenario": "grep-source",
+      "mode": "classic",
+      "answer": "- `cli.py`\n- `oauth.py`\n- `sandbox.py`\n- `upstream.py`",
+      "turns": 4,
+      "tool_calls": 3,
+      "input_tokens": 73516,
+      "output_tokens": 1172,
+      "seconds": 121.69,
+      "cached_tokens": 14476,
+      "total_tokens": 74688,
+      "cost_usd": 0.0984357,
+      "correct": true,
+      "truth": [
+        "cli.py",
+        "oauth.py",
+        "sandbox.py",
+        "upstream.py"
+      ],
+      "error": null,
+      "rep": 3
+    },
+    {
+      "scenario": "grep-source",
+      "mode": "classic",
+      "answer": "- cli.py\n- oauth.py\n- sandbox.py\n- upstream.py",
+      "turns": 4,
+      "tool_calls": 3,
+      "input_tokens": 73762,
+      "output_tokens": 1357,
+      "seconds": 328.01,
+      "cached_tokens": 8110,
+      "total_tokens": 75119,
+      "cost_usd": 0.10926375,
+      "correct": true,
+      "truth": [
+        "cli.py",
+        "oauth.py",
+        "sandbox.py",
+        "upstream.py"
+      ],
+      "error": null,
+      "rep": 4
+    }
+  ],
+  "note": "Hydrogen was run at 4 repetitions per task and style to keep the whole run under $10, so each figure rests on 4 runs, not 20. One odd run moves a median of four a long way."
+}

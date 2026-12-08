@@ -1,0 +1,240 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "proxy",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 3,
+  "completed_runs": 3,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "grep-source",
+      "title": "Find which source files use an API",
+      "shape": "read ~15 files (about 3,500 lines), keep a short list",
+      "expectation": "large",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 3,
+        "failed": 0,
+        "correct": 3,
+        "turns": 5,
+        "tool_calls": 4,
+        "input_tokens": 7777,
+        "cached_tokens": 0,
+        "output_tokens": 795,
+        "total_tokens": 8572,
+        "cost_usd": 0.017628,
+        "seconds": 27.32
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "grep-source",
+      "mode": "proxy",
+      "answer": "- `cli.py`\n- `oauth.py`\n- `sandbox.py`\n- `upstream.py`",
+      "turns": 4,
+      "tool_calls": 3,
+      "input_tokens": 5956,
+      "output_tokens": 531,
+      "seconds": 27.32,
+      "cached_tokens": 0,
+      "total_tokens": 6487,
+      "cost_usd": 0.012916500000000001,
+      "correct": true,
+      "truth": [
+        "cli.py",
+        "oauth.py",
+        "sandbox.py",
+        "upstream.py"
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory filesystem.read_text_file filesystem.read_multiple_files filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n\n    async def read_multiple_files(paths: list[str]) -> {content: str}:\n        \"\"\"Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual file"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "allowed = await filesystem.list_allowed_directories()\nprint(\"allowed:\", allowed)\nlisting = await filesystem.list_directory(path=\"src/codemode_mcp\")\nprint(\"listing:\", listing)\n"
+          },
+          "output": "allowed: {'content': 'Allowed directories:\\n<repo>'}\nlisting: {'content': '[FILE] __init__.py\\n[FILE] __main__.py\\n[DIR] __pycache__\\n[FILE] agent.py\\n[FILE] benchmark.py\\n[FILE] catalog.py\\n[FILE] cli.py\\n[FILE] clients.py\\n[FILE] config.py\\n[FILE] core.py\\n[FILE] dashboard.py\\n[FILE] httpauth.py\\n[FILE] oauth.py\\n[FILE] py.typed\\n[FILE] sandbox.py\\n[FILE] sandbox_runner.ts\\n[FILE] server.py\\n[FILE] upstream.py\\n[FILE] usage.py'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nlisting = await filesystem.list_directory(path=\"src/codemode_mcp\")\nfiles = []\nfor line in listing[\"content\"].splitlines():\n    if line.startswith(\"[FILE] \"):\n        name = line[len(\"[FILE] \"):].strip()\n        if name.endswith(\".py\"):\n            files.append(name)\n\nasync def check(name):\n    res = await filesystem.read_text_file(path=f\"src/codemode_mcp/{name}\")\n    content = res[\"content\"]\n    return name, (\"contextlib.suppress\" in content)\n\nresults = await asyncio.gather(*(check(f) for f in files))\nmatches = [name for name, found in results if found]\nmatches\n"
+          },
+          "output": "[\"cli.py\", \"oauth.py\", \"sandbox.py\", \"upstream.py\"]"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "grep-source",
+      "mode": "proxy",
+      "answer": "cli.py\noauth.py\nsandbox.py\nupstream.py",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 7777,
+      "output_tokens": 795,
+      "seconds": 17.29,
+      "cached_tokens": 0,
+      "total_tokens": 8572,
+      "cost_usd": 0.017628,
+      "correct": true,
+      "truth": [
+        "cli.py",
+        "oauth.py",
+        "sandbox.py",
+        "upstream.py"
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory filesystem.read_multiple_files filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n\n    async def read_multiple_files(paths: list[str]) -> {content: str}:\n        \"\"\"Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories.\n        Args:\n          paths: Array of file paths to read. Each path must be a string pointing to a valid file within allowed directories.\n        \"\"\"\n\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "allowed = await filesystem.list_allowed_directories()\nprint(\"Allowed:\", allowed)\nentries = await filesystem.list_directory(path=\"src/codemode_mcp\")\nprint(\"Entries:\", entries)\n"
+          },
+          "output": "Allowed: {'content': 'Allowed directories:\\n<repo>'}\nEntries: {'content': '[FILE] __init__.py\\n[FILE] __main__.py\\n[DIR] __pycache__\\n[FILE] agent.py\\n[FILE] benchmark.py\\n[FILE] catalog.py\\n[FILE] cli.py\\n[FILE] clients.py\\n[FILE] config.py\\n[FILE] core.py\\n[FILE] dashboard.py\\n[FILE] httpauth.py\\n[FILE] oauth.py\\n[FILE] py.typed\\n[FILE] sandbox.py\\n[FILE] sandbox_runner.ts\\n[FILE] server.py\\n[FILE] upstream.py\\n[FILE] usage.py'}"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.read_text_file"
+          },
+          "output": "```python\nclass filesystem:\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nentries_res = await filesystem.list_directory(path=\"src/codemode_mcp\")\nlines = entries_res[\"content\"].splitlines()\npy_files = [\n    line[len(\"[FILE] \"):].strip()\n    for line in lines\n    if line.startswith(\"[FILE] \") and line.strip().endswith(\".py\")\n]\n\nasync def check_file(fname):\n    res = await filesystem.read_text_file(path=f\"src/codemode_mcp/{fname}\")\n    text = res[\"content\"]\n    return fname, (\"contextlib.suppress\" in text)\n\nresults = await asyncio.gather(*(check_file(f) for f in py_files))\nmatching = [fname for fname, matched in results if matched]\nprint(\"All checked:\", len(py_files))\nmatching\n"
+          },
+          "output": "All checked: 16\n[\"cli.py\", \"oauth.py\", \"sandbox.py\", \"upstream.py\"]"
+        }
+      ],
+      "rep": 2
+    },
+    {
+      "scenario": "grep-source",
+      "mode": "proxy",
+      "answer": "- cli.py\n- oauth.py\n- sandbox.py\n- upstream.py",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 8023,
+      "output_tokens": 933,
+      "seconds": 50.25,
+      "cached_tokens": 0,
+      "total_tokens": 8956,
+      "cost_usd": 0.019032,
+      "correct": true,
+      "truth": [
+        "cli.py",
+        "oauth.py",
+        "sandbox.py",
+        "upstream.py"
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory filesystem.read_multiple_files filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n\n    async def read_multiple_files(paths: list[str]) -> {content: str}:\n        \"\"\"Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories.\n        Args:\n          paths: Array of file paths to read. Each path must be a string pointing to a valid file within allowed directories.\n        \"\"\"\n\n    async def list_allowed_directories() -> {content: str}:\n        \"\"\"Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import os\n\nallowed = await filesystem.list_allowed_directories()\nprint(\"Allowed:\", allowed)\n\n# Let's try listing src/codemode_mcp (or relative/absolute based on allowed)\n# First inspect allowed\nallowed_str = allowed['content'] if isinstance(allowed, dict) else str(allowed)\nlines = [l.strip() for l in allowed_str.splitlines() if l.strip().startswith('/')]\nbase = lines[0] if lines else '.'\ntarget = f\"{base.rstrip('/')}/src/codemode_mcp\"\n\nlisting = await filesystem.list_directory(path=target)\nprint(\"Listing:\", listing)\n"
+          },
+          "output": "Allowed: {'content': 'Allowed directories:\\n<repo>'}\nListing: {'content': '[FILE] __init__.py\\n[FILE] __main__.py\\n[DIR] __pycache__\\n[FILE] agent.py\\n[FILE] benchmark.py\\n[FILE] catalog.py\\n[FILE] cli.py\\n[FILE] clients.py\\n[FILE] config.py\\n[FILE] core.py\\n[FILE] dashboard.py\\n[FILE] httpauth.py\\n[FILE] oauth.py\\n[FILE] py.typed\\n[FILE] sandbox.py\\n[FILE] sandbox_runner.ts\\n[FILE] server.py\\n[FILE] upstream.py\\n[FILE] usage.py'}"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.read_text_file"
+          },
+          "output": "```python\nclass filesystem:\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\ntarget = \"<repo>/src/codemode_mcp\"\nlisting = await filesystem.list_directory(path=target)\ncontent_str = listing[\"content\"]\n\npy_files = []\nfor line in content_str.splitlines():\n    line = line.strip()\n    if line.startswith(\"[FILE] \"):\n        name = line[len(\"[FILE] \"):].strip()\n        if name.endswith(\".py\"):\n            py_files.append(name)\n\nresults = await asyncio.gather(\n    *[filesystem.read_text_file(path=f\"{target}/{name}\") for name in py_files]\n)\n\nmatches = []\nfor name, res in zip(py_files, results):\n    text = res[\"content\"] if isinstance(res, dict) else str(res)\n    if \"contextlib.suppress\" in text:\n        matches.append(name)\n\nsorted(matches)\n"
+          },
+          "output": "[\"cli.py\", \"oauth.py\", \"sandbox.py\", \"upstream.py\"]"
+        }
+      ],
+      "rep": 3
+    }
+  ]
+}

@@ -1,0 +1,582 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "proxy",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 5,
+  "completed_runs": 5,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "time-lookup",
+      "title": "What time is it in Tokyo?",
+      "shape": "1 tool call, tiny result",
+      "expectation": "none",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 3,
+        "tool_calls": 2,
+        "input_tokens": 3069,
+        "cached_tokens": 0,
+        "output_tokens": 175,
+        "total_tokens": 3244,
+        "cost_usd": 0.005916,
+        "seconds": 11.52
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    },
+    {
+      "scenario": "git-history",
+      "title": "Commit count and first commit",
+      "shape": "1 tool call, small result",
+      "expectation": "none",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 7,
+        "tool_calls": 6,
+        "input_tokens": 17840,
+        "cached_tokens": 3345,
+        "output_tokens": 1152,
+        "total_tokens": 18992,
+        "cost_usd": 0.030633375000000004,
+        "seconds": 41.92
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    },
+    {
+      "scenario": "sql-top-customers",
+      "title": "Top 5 customers by paid order value",
+      "shape": "a few calls; the database does the aggregation",
+      "expectation": "some",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 5,
+        "tool_calls": 4,
+        "input_tokens": 10362,
+        "cached_tokens": 0,
+        "output_tokens": 792,
+        "total_tokens": 11154,
+        "cost_usd": 0.021483000000000002,
+        "seconds": 29.2
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    },
+    {
+      "scenario": "vip-cross-check",
+      "title": "Join a file against the database",
+      "shape": "2 servers; a 40-line file joined with SQL results",
+      "expectation": "some",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 4,
+        "tool_calls": 3,
+        "input_tokens": 7926,
+        "cached_tokens": 0,
+        "output_tokens": 1490,
+        "total_tokens": 9416,
+        "cost_usd": 0.023064,
+        "seconds": 29.48
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    },
+    {
+      "scenario": "grep-source",
+      "title": "Find which source files use an API",
+      "shape": "read ~15 files (about 3,500 lines), keep a short list",
+      "expectation": "large",
+      "classic": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 4,
+        "tool_calls": 3,
+        "input_tokens": 5944,
+        "cached_tokens": 0,
+        "output_tokens": 611,
+        "total_tokens": 6555,
+        "cost_usd": 0.0134985,
+        "seconds": 12.81
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "time-lookup",
+      "mode": "proxy",
+      "answer": "02:23",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3069,
+      "output_tokens": 175,
+      "seconds": 11.52,
+      "cached_tokens": 0,
+      "total_tokens": 3244,
+      "cost_usd": 0.005916,
+      "correct": true,
+      "truth": "02:24",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "time.get_current_time"
+          },
+          "output": "```python\nclass time:\n    async def get_current_time(*, timezone: str = 'Asia/Kolkata') -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}:\n        \"\"\"Get current time in a specific timezone\n        Args:\n          timezone: IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await time.get_current_time(timezone=\"Asia/Tokyo\")\nres\n"
+          },
+          "output": "{\"timezone\": \"Asia/Tokyo\", \"datetime\": \"2026-12-09T02:23:59+09:00\", \"day_of_week\": \"Wednesday\", \"is_dst\": false}"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "git-history",
+      "mode": "proxy",
+      "answer": "On the current branch (`bench/gemini-4`), there are **14** commits in total.\n\nThe subject line of the very first (oldest) commit (`cc985785f5f3b9d36247e30dd90b345be30aa111`) is:\n`codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring`",
+      "turns": 7,
+      "tool_calls": 6,
+      "input_tokens": 17840,
+      "output_tokens": 1152,
+      "seconds": 41.92,
+      "cached_tokens": 3345,
+      "total_tokens": 18992,
+      "cost_usd": 0.030633375000000004,
+      "correct": true,
+      "truth": {
+        "commits": 14,
+        "oldest_subject": "codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring"
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_log git.git_status git.git_branch filesystem.list_allowed_directories"
+          },
+          "output": "```python\nclass git:\n    async def git_log(repo_path: str, *, max_count: int = 10, start_timestamp: str | None = None, end_timestamp: str | None = None) -> Any:\n        \"\"\"Shows the commit log, newest commit first. For the latest commits, pass only repo_path (and optionally max_count). start_timestamp and end_timestamp are optional filters for a date range: omit them unless a specific period is asked for, because a range that holds no commits returns none.\n        Args:\n          repo_path: The path to the Git repository.\n          max_count: Maximum number of commits to show. Must be at least 1.\n          start_timestamp: Optional: only show commits at or after this time. Omit for no lower bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute date…\n          end_timestamp: Optional: only show commits at or before this time. Omit for no upper bound. Accepts: ISO 8601 format (e.g., '2024-01-15T14:30:25'), relative dates (e.g., '2 weeks ago', 'yesterday'), or absolute dat…\n        \"\"\"\n\n    async def git_status(repo_path: str) -> Any:\n        \"\"\"Shows the working tree status\n        Args:\n          repo_path: The path to the Git repository.\n        \"\"\"\n\n    async def git_branch(repo_path: str, branch_type: str, *, contains: str | None = None, not_contains: str | None = None) -> Any:\n        \"\"\"List Git branches\n        Args:\n          repo_path: The path to the Git repository.\n          branch_type: Whether "
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "dirs = await filesystem.list_allowed_directories()\nprint(\"Allowed dirs:\", dirs)\n"
+          },
+          "output": "Allowed dirs: {'content': 'Allowed directories:\\n<repo>'}"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "repo = '<repo>'\nstatus = await git.git_status(repo_path=repo)\nlog = await git.git_log(repo_path=repo, max_count=10000)\nprint(\"Status:\", repr(status)[:500])\nprint(\"Log type:\", type(log))\nprint(\"Log sample:\", repr(log)[:1000])\n"
+          },
+          "output": "Status: 'Repository status:\\nOn branch bench/gemini-4\\nYour branch is up to date with \\'<git user>/main\\'.\\n\\nUntracked files:\\n  (use \"git add <file>...\" to include in what will be committed)\\n\\tbenchmarks/results/google-gemini-4-hydrogen-b.json\\n\\tbenchmarks/results/google-gemini-4-hydrogen-c.json\\n\\tbenchmarks/results/google-gemini-4-hydrogen-d.json\\n\\tbenchmarks/results/google-gemini-4-hydrogen-p1.json\\n\\tbenchmarks/results/google-gemini-4-hydrogen-p4.json\\n\\tbenchmarks/results/google-gemini-4-hydro\nLog type: <class 'str'>\nLog sample: 'Commit history:\\nCommit: ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\\nAuthor: SHIVAM KUMAR RAI\\nDate: 2026-12-05 01:28:33+05:30\\nMessage: Merge pull request #4 from <git user>/release/0.3.1\\n\\nRelease 0.3.1\\n\\nCommit: 04d7f9a4f086ee1c1165510476fdbe62c4cc7ece\\nAuthor: <git user>\\nDate: 2026-12-05 01:27:31+05:30\\nMessage: Release 0.3.1: package metadata points at the project\\'s current home\\n\\nNo code changes. 0.3.0 was published with repository and issue links, and an\\nauthor name, from the repository this one was copied from. PyPI does not allow\\na version to be uploaded twice, so the corrected metadata goes out as 0.3.1.\\n\\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\\n\\n\\nCommit: 6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e\\nAuthor: SHIVAM KUMAR RAI\\nDate: 2026-12-05 01:25:57+05:30\\nMessage: Merge pull request #3 from <git user>/update-author\\n\\nName <git user> as the package author\\n\\nCommit: 9b4d49c61bd421f2b1cf9a934c5bcd9f16071880"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import re\nrepo = '<repo>'\nlog = await git.git_log(repo_path=repo, max_count=100000)\ncommits = re.split(r'\\n(?=Commit: [0-9a-f]{40}\\n)', log.removeprefix('Commit history:\\n'))\nprint(\"Count:\", len(commits))\nprint(\"First (newest):\", repr(commits[0][:200]))\nprint(\"Last (oldest):\", repr(commits[-1]))\n"
+          },
+          "output": "Count: 14\nFirst (newest): 'Commit: ee571fb3b86e4c19ebfc185c9824cfefeea5ba82\\nAuthor: SHIVAM KUMAR RAI\\nDate: 2026-12-05 01:28:33+05:30\\nMessage: Merge pull request #4 from <git user>/release/0.3.1\\n\\nRelease 0.3.1\\n'\nLast (oldest): 'Commit: cc985785f5f3b9d36247e30dd90b345be30aa111\\nAuthor: roy-shivam164\\nDate: 2026-12-04 15:30:15+05:30\\nMessage: codemode-mcp 0.2.0: Code Mode for MCP with savings monitoring\\n\\nSandboxed run_code/search_tools over any MCP servers, usage tracking + dashboard + benchmarks, OAuth, approvals, hybrid tools, resources/prompts, CI, Docker.\\n\\nCo-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>\\n\\n'"
+        },
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "git.git_show"
+          },
+          "output": "```python\nclass git:\n    async def git_show(repo_path: str, revision: str) -> Any:\n        \"\"\"Shows the contents of a commit, or of a file or directory given as <revision>:<path>\n        Args:\n          repo_path: The path to the Git repository.\n          revision: The commit to show: a branch, tag, commit SHA or relative revision (HEAD~1). <revision>:<path> shows a file's contents or a directory's listing at that revision\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import re\nrepo = '<repo>'\nlog = await git.git_log(repo_path=repo, max_count=100)\ncommits = re.split(r'\\n(?=Commit: [0-9a-f]{40}\\n)', log.removeprefix('Commit history:\\n'))\nfor i, c in enumerate(commits):\n    lines = c.splitlines()\n    print(f\"{i+1}: {lines[0]} | {lines[2]} | {lines[3]}\")\n"
+          },
+          "output": "1: Commit: ee571fb3b86e4c19ebfc185c9824cfefeea5ba82 | Date: 2026-12-05 01:28:33+05:30 | Message: Merge pull request #4 from <git user>/release/0.3.1\n2: Commit: 04d7f9a4f086ee1c1165510476fdbe62c4cc7ece | Date: 2026-12-05 01:27:31+05:30 | Message: Release 0.3.1: package metadata points at the project's current home\n3: Commit: 6d3c0b84faf4fecc8fa00fe3facfcb8dffdead3e | Date: 2026-12-05 01:25:57+05:30 | Message: Merge pull request #3 from <git user>/update-author\n4: Commit: 9b4d49c61bd421f2b1cf9a934c5bcd9f16071880 | Date: 2026-12-05 01:25:09+05:30 | Message: Name <git user> as the package author\n5: Commit: 16bdff336aa0f7a85e27cf45f7f8a4ae0ade7b03 | Date: 2026-12-05 01:23:18+05:30 | Message: Merge pull request #2 from <git user>/update-repo-links\n6: Commit: 4f24b54fe89fa850f8e41fa7542759dab7110ad0 | Date: 2026-12-05 01:15:01+05:30 | Message: Point repository links at <git user>/codemode-mcp\n7: Commit: 395817fa528357783823cbbba8eeb947b4cf21f5 | Date: 2026-12-05 01:13:11+05:30 | Message: Merge pull request #1 from <git user>/release/0.3.0\n8: Commit: 76c589b711ba91b7319f484d72056990ce95441d | Date: 2026-12-05 01:07:46+05:30 | Message: Release 0.3.0: make Code Mode work with small models, measure it, close safety gaps\n9: Commit: 96a4827f89282b2422b61fcf9ec754ae5729e810 | Date: 2026-12-04 15:33:54+05:30 | Message: ruff: don't format code samples in docs\n10: Commit: 3ab6fbccb04348ab2efc90a773e443245075d398 | Date: 2026-12-04 15:30:45+05:30 | Message: Add GitHub repository links and badg"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "sql-top-customers",
+      "mode": "proxy",
+      "answer": "The 5 customers with the highest total value of paid orders placed in 2025 are:\n\n1. **Jonas Jensen** — 20,022.44\n2. **Arjun Conti** — 18,030.45\n3. **Arjun Garcia** — 17,669.63\n4. **Ethan Lindqvist** — 14,178.62\n5. **Zoe Suzuki** — 13,381.58",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 10362,
+      "output_tokens": 792,
+      "seconds": 29.2,
+      "cached_tokens": 0,
+      "total_tokens": 11154,
+      "cost_usd": 0.021483000000000002,
+      "correct": true,
+      "truth": [
+        [
+          "Jonas Jensen",
+          20022.44
+        ],
+        [
+          "Arjun Conti",
+          18030.45
+        ],
+        [
+          "Arjun Garcia",
+          17669.63
+        ],
+        [
+          "Ethan Lindqvist",
+          14178.62
+        ],
+        [
+          "Zoe Suzuki",
+          13381.58
+        ]
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "sqlite.list_tables sqlite.describe_table sqlite.read_query"
+          },
+          "output": "```python\nclass sqlite:\n    async def list_tables() -> Any:\n        \"\"\"List all tables in the SQLite database\"\"\"\n\n    async def describe_table(table_name: str) -> Any:\n        \"\"\"Get the schema information for a specific table\n        Args:\n          table_name: Name of the table to describe\n        \"\"\"\n\n    async def read_query(query: str) -> Any:\n        \"\"\"Execute a SELECT query on the SQLite database\n        Args:\n          query: SELECT SQL query to execute\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "tables = await sqlite.list_tables()\nprint(\"Tables:\", tables)\nfor t in tables:\n    name = t[\"name\"] if isinstance(t, dict) else t\n    desc = await sqlite.describe_table(table_name=name)\n    print(f\"Schema for {name}:\", desc)\n"
+          },
+          "output": "Tables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'temp_vip'}]\nSchema for customers: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for products: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'category', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for orders: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nSchema for order_items: [{'cid': 0, 'name': 'order_id', 'typ"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "statuses = await sqlite.read_query(query=\"SELECT DISTINCT status FROM orders\")\ndates = await sqlite.read_query(query=\"SELECT MIN(created_at) AS min_d, MAX(created_at) AS max_d FROM orders\")\nsample_dates = await sqlite.read_query(query=\"SELECT created_at FROM orders LIMIT 5\")\ntop_customers = await sqlite.read_query(query=\"\"\"\nSELECT c.id, c.name, ROUND(SUM(oi.quantity * oi.unit_price), 2) AS total_value, SUM(oi.quantity * oi.unit_price) AS exact_total\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nJOIN order_items oi ON oi.order_id = o.id\nWHERE o.status = 'paid'\n  AND o.created_at >= '2025-01-01'\n  AND o.created_at < '2026-01-01'\nGROUP BY c.id, c.name\nORDER BY exact_total DESC\nLIMIT 10\n\"\"\")\nprint(\"Statuses:\", statuses)\nprint(\"Dates range:\", dates)\nprint(\"Sample dates:\", sample_dates)\nprint(\"Top 10 customers:\", top_customers)\n"
+          },
+          "output": "Statuses: [{'status': 'paid'}, {'status': 'cancelled'}, {'status': 'pending'}, {'status': 'refunded'}]\nDates range: [{'min_d': '2024-01-01T00:37', 'max_d': '2025-12-30T17:36'}]\nSample dates: [{'created_at': '2024-09-10T18:38'}, {'created_at': '2025-07-29T10:29'}, {'created_at': '2024-10-24T09:12'}, {'created_at': '2025-08-08T22:42'}, {'created_at': '2024-02-20T07:59'}]\nTop 10 customers: [{'id': 238, 'name': 'Jonas Jensen', 'total_value': 20022.44, 'exact_total': 20022.440000000002}, {'id': 390, 'name': 'Arjun Conti', 'total_value': 18030.45, 'exact_total': 18030.45}, {'id': 398, 'name': 'Arjun Garcia', 'total_value': 17669.63, 'exact_total': 17669.63}, {'id': 379, 'name': 'Ethan Lindqvist', 'total_value': 14178.62, 'exact_total': 14178.62}, {'id': 459, 'name': 'Zoe Suzuki', 'total_value': 13381.58, 'exact_total': 13381.580000000002}, {'id': 293, 'name': 'Felix Suzuki', 'total_value': 13263.6, 'exact_total': 13263.6}, {'id': 68, 'name': 'Vikram Lopez', 'total_value': 12698.6, 'exact_total': 12698.6}, {'id': 267, 'name': 'Layla Novak', 'total_value': 12098.57, 'exact_total': 12098.57}, {'id': 185, 'name': 'Rohan Sato', 'total_value': 11492.7, 'exact_total': 11492.7}, {'id': 72, 'name': 'Yuki Lopez', 'total_value': 11034.63, 'exact_total': 11034.630000000001}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "weird = await sqlite.read_query(query=\"SELECT COUNT(*) AS cnt FROM orders WHERE created_at NOT GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*'\")\nprint(\"Non-ISO date count:\", weird)\n"
+          },
+          "output": "Non-ISO date count: [{'cnt': 0}]"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "vip-cross-check",
+      "mode": "proxy",
+      "answer": "From `benchmarks/data/vip_emails.txt` (40 email addresses) and the shop SQLite database:\n\n1. **Combined total value of all paid orders:** **280,453.03** (across 209 `paid` orders and 513 order items belonging to the 35 matched customers).\n\n2. **Emails with no customer record in `customers`** (5 emails):\n   - `emma.garcia11@example.org`\n   - `liam.kowalski69@example.org`\n   - `emma.rossi56@example.org`\n   - `yuki.sato85@example.org`\n   - `dev.haddad29@example.org`",
+      "turns": 4,
+      "tool_calls": 3,
+      "input_tokens": 7926,
+      "output_tokens": 1490,
+      "seconds": 29.48,
+      "cached_tokens": 0,
+      "total_tokens": 9416,
+      "cost_usd": 0.023064,
+      "correct": true,
+      "truth": {
+        "total": 280453.03,
+        "missing": [
+          "dev.haddad29@example.org",
+          "emma.garcia11@example.org",
+          "emma.rossi56@example.org",
+          "liam.kowalski69@example.org",
+          "yuki.sato85@example.org"
+        ]
+      },
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.read_text_file sqlite.list_tables sqlite.describe_table sqlite.read_query"
+          },
+          "output": "```python\nclass filesystem:\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n\nclass sqlite:\n    async def list_tables() -> Any:\n        \"\"\"List all tables in the SQLite database\"\"\"\n\n    async def describe_table(table_name: str) -> Any:\n        \"\"\"Get the schema information for a specific table\n        Args:\n          table_name: Name of the table to describe\n        \"\"\"\n\n    async def read_query(query: str) -> Any:\n        \"\"\"Execute a SELECT query on the SQLite database\n        Args:\n          query: SELECT SQL query to execute\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nvip_res, tables_res = await asyncio.gather(\n    filesystem.read_text_file(path=\"benchmarks/data/vip_emails.txt\"),\n    sqlite.list_tables()\n)\n\nprint(\"VIP file result type:\", type(vip_res))\nprint(\"VIP content:\\n\", vip_res)\nprint(\"Tables:\", tables_res)\n"
+          },
+          "output": "VIP file result type: <class 'dict'>\nVIP content:\n {'content': 'rohan.novak@example.com\\nvikram.fischer@example.com\\nolivia.khalil@example.com\\nkenji.garcia@example.com\\nsofia.khalil@example.com\\nlayla.torres@example.com\\nlucas.tanaka@example.com\\nemma.garcia11@example.org\\nyuki.conti@example.com\\nclara.brown@example.com\\nethan.tanaka@example.com\\nisha.fischer@example.com\\ndev.gupta@example.com\\nliam.kowalski69@example.org\\namir.torres@example.com\\nzoe.haddad@example.com\\nemma.rossi56@example.org\\nsofia.novak@example.com\\nchloe.gupta@example.com\\nemma.gupta@example.com\\nyuki.sato85@example.org\\nananya.wilson@example.com\\nmeera.gupta@example.com\\naarav.taylor@example.com\\nzoe.wilson@example.com\\ndev.haddad29@example.org\\ndiego.martin@example.com\\ndiego.kowalski@example.com\\nvikram.garcia@example.com\\nsakura.fischer@example.com\\narjun.novak@example.com\\nhugo.reddy@example.com\\nzoe.suzuki@example.com\\nrohan.iyer@example.com\\nhiro.rossi@example.com\\nhugo.wilson@example.com\\nkavya.taylor@example.com\\nhugo.torres@example.com\\nlena.smith@example.com\\npriya.khalil@example.com\\n'}\nTables: [{'name': 'customers'}, {'name': 'products'}, {'name': 'orders'}, {'name': 'order_items'}, {'name': 'temp_vip'}]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nvip_res, desc_cust, desc_orders, desc_items = await asyncio.gather(\n    filesystem.read_text_file(path=\"benchmarks/data/vip_emails.txt\"),\n    sqlite.describe_table(table_name=\"customers\"),\n    sqlite.describe_table(table_name=\"orders\"),\n    sqlite.describe_table(table_name=\"order_items\"),\n)\n\nprint(\"customers schema:\", desc_cust)\nprint(\"orders schema:\", desc_orders)\nprint(\"order_items schema:\", desc_items)\n\nemails = [line.strip() for line in vip_res[\"content\"].splitlines() if line.strip()]\nprint(\"Total non-empty emails in file:\", len(emails), \"Unique:\", len(set(emails)), \"Lowercase unique:\", len(set(e.lower() for e in emails)))\n\n# Query all customers, paid orders, statuses\nstatuses, all_custs = await asyncio.gather(\n    sqlite.read_query(query=\"SELECT DISTINCT status FROM orders\"),\n    sqlite.read_query(query=\"SELECT * FROM customers\")\n)\nprint(\"Distinct order statuses:\", statuses)\nprint(\"Total customers:\", len(all_custs))\n\n# Check matching customers\ncust_by_email = {c[\"email\"]: c for c in all_custs}\ncust_by_email_lower = {c[\"email\"].lower(): c for c in all_custs}\n\nmissing_exact = [e for e in emails if e not in cust_by_email]\nmissing_lower = [e for e in emails if e.lower() not in cust_by_email_lower]\nprint(\"Missing (exact):\", missing_exact)\nprint(\"Missing (case-insensitive):\", missing_lower)\n\n# Compute combined total value of all paid orders for the customers on that list via SQL and via Python\nplaceholders = \", \".join(f\"'{e}'\" for e in emails)\nsql_total = await sqlite.read_query(query=f\"\"\"\nSELECT\n    SUM(oi.quantity * oi.unit_price) AS total_value,\n    COUNT(DISTINCT o.id) AS paid_order_count,\n    COUNT(DISTINCT c.id) AS customer_count_with_paid_orders\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nJOIN order_items oi ON oi.order_id = o.id\nWHERE c.email IN ({placeholders})\n  AND o.status = 'paid'\n\"\"\")\nprint(\"SQL total:\", sql_total)\n\n# Let's also check per-customer or exact numeric types in order_items\nsample_items = await sqlite.read_query(query=f\"\"\"\nSELECT c.email, o.id AS order_id, o.status, oi.quantity, oi.unit_price\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nJOIN order_items oi ON oi.order_id = o.id\nWHERE c.email IN ({placeholders})\n  AND o.status = 'paid'\n\"\"\")\nfrom decimal import Decimal\npy_total = sum(Decimal(str(r[\"quantity\"])) * Decimal(str(r[\"unit_price\"])) for r in sample_items)\nprint(\"Python Decimal total:\", py_total)\nprint(\"Number of paid order items:\", len(sample_items))\n"
+          },
+          "output": "customers schema: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'name', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'email', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'country', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 4, 'name': 'tier', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 5, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\norders schema: [{'cid': 0, 'name': 'id', 'type': 'INTEGER', 'notnull': 0, 'dflt_value': None, 'pk': 1}, {'cid': 1, 'name': 'customer_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'status', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'created_at', 'type': 'TEXT', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\norder_items schema: [{'cid': 0, 'name': 'order_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 1, 'name': 'product_id', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 2, 'name': 'quantity', 'type': 'INTEGER', 'notnull': 1, 'dflt_value': None, 'pk': 0}, {'cid': 3, 'name': 'unit_price', 'type': 'REAL', 'notnull': 1, 'dflt_value': None, 'pk': 0}]\nTotal non-empty emails in file: 40 Unique: 40 Lowercase unique: 40\nDistinct order statuses: [{'status': 'paid'}, {'status': 'cancelled'}, {'status': 'pending'}, {'stat"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "grep-source",
+      "mode": "proxy",
+      "answer": "- `cli.py`\n- `oauth.py`\n- `sandbox.py`\n- `upstream.py`",
+      "turns": 4,
+      "tool_calls": 3,
+      "input_tokens": 5944,
+      "output_tokens": 611,
+      "seconds": 12.81,
+      "cached_tokens": 0,
+      "total_tokens": 6555,
+      "cost_usd": 0.0134985,
+      "correct": true,
+      "truth": [
+        "cli.py",
+        "oauth.py",
+        "sandbox.py",
+        "upstream.py"
+      ],
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "filesystem.list_directory filesystem.read_text_file filesystem.read_multiple_files"
+          },
+          "output": "```python\nclass filesystem:\n    async def list_directory(path: str) -> {content: str}:\n        \"\"\"Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\"\"\"\n\n    async def read_text_file(path: str, *, tail: float | None = None, head: float | None = None) -> {content: str}:\n        \"\"\"Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\n        Args:\n          tail: If provided, returns only the last N lines of the file\n          head: If provided, returns only the first N lines of the file\n        \"\"\"\n\n    async def read_multiple_files(paths: list[str]) -> {content: str}:\n        \"\"\"Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual file"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "import asyncio\n\nlisting = await filesystem.list_directory(path=\"src/codemode_mcp\")\ntext = listing[\"content\"] if isinstance(listing, dict) else str(listing)\n\npy_files = []\nfor line in text.splitlines():\n    line = line.strip()\n    if line.startswith(\"[FILE]\") and line.endswith(\".py\"):\n        name = line[len(\"[FILE]\"):].strip()\n        py_files.append(name)\n\nasync def check_file(name):\n    res = await filesystem.read_text_file(path=f\"src/codemode_mcp/{name}\")\n    content = res[\"content\"] if isinstance(res, dict) else str(res)\n    return name if \"contextlib.suppress\" in content else None\n\nresults = await asyncio.gather(*(check_file(f) for f in py_files))\nmatching = sorted([r for r in results if r is not None])\nmatching\n"
+          },
+          "output": "[\"cli.py\", \"oauth.py\", \"sandbox.py\", \"upstream.py\"]"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "listing = await filesystem.list_directory(path=\"src/codemode_mcp\")\nlisting\n"
+          },
+          "output": "{\"content\": \"[FILE] __init__.py\\n[FILE] __main__.py\\n[DIR] __pycache__\\n[FILE] agent.py\\n[FILE] benchmark.py\\n[FILE] catalog.py\\n[FILE] cli.py\\n[FILE] clients.py\\n[FILE] config.py\\n[FILE] core.py\\n[FILE] dashboard.py\\n[FILE] httpauth.py\\n[FILE] oauth.py\\n[FILE] py.typed\\n[FILE] sandbox.py\\n[FILE] sandbox_runner.ts\\n[FILE] server.py\\n[FILE] upstream.py\\n[FILE] usage.py\"}"
+        }
+      ],
+      "rep": 1
+    }
+  ]
+}

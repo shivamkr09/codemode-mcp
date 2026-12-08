@@ -1,0 +1,252 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "unseen",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 4,
+  "completed_runs": 4,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "time-convert",
+      "title": "Convert a time between two cities",
+      "shape": "1 tool call, tiny result",
+      "expectation": "none",
+      "classic": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 2,
+        "tool_calls": 1,
+        "input_tokens": 12368,
+        "cached_tokens": 8024,
+        "output_tokens": 189,
+        "total_tokens": 12557,
+        "cost_usd": 0.008535300000000001,
+        "seconds": 73.74
+      },
+      "codemode": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 3,
+        "tool_calls": 2,
+        "input_tokens": 4085,
+        "cached_tokens": 0,
+        "output_tokens": 304,
+        "total_tokens": 4389,
+        "cost_usd": 0.0084075,
+        "seconds": 40.17
+      },
+      "proxy": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 3,
+        "tool_calls": 2,
+        "input_tokens": 3907,
+        "cached_tokens": 0,
+        "output_tokens": 361,
+        "total_tokens": 4268,
+        "cost_usd": 0.008568000000000001,
+        "seconds": 32.59
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    },
+    {
+      "scenario": "category-revenue",
+      "title": "Best-selling product category",
+      "shape": "a few calls; the database does the aggregation",
+      "expectation": "none",
+      "classic": {
+        "runs": 1,
+        "failed": 0,
+        "correct": 1,
+        "turns": 5,
+        "tool_calls": 6,
+        "input_tokens": 33455,
+        "cached_tokens": 13094,
+        "output_tokens": 648,
+        "total_tokens": 34103,
+        "cost_usd": 0.03638355,
+        "seconds": 48.13
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "time-convert",
+      "mode": "classic",
+      "answer": "20:00",
+      "turns": 2,
+      "tool_calls": 1,
+      "input_tokens": 12368,
+      "output_tokens": 189,
+      "seconds": 73.74,
+      "cached_tokens": 8024,
+      "total_tokens": 12557,
+      "cost_usd": 0.008535300000000001,
+      "correct": true,
+      "truth": "20:00",
+      "error": null,
+      "rep": 1
+    },
+    {
+      "scenario": "time-convert",
+      "mode": "codemode",
+      "answer": "20:00",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 4085,
+      "output_tokens": 304,
+      "seconds": 40.17,
+      "cached_tokens": 0,
+      "total_tokens": 4389,
+      "cost_usd": 0.0084075,
+      "correct": true,
+      "truth": "20:00",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "time.convert_time time.get_current_time"
+          },
+          "output": "```python\nclass time:\n    async def convert_time(time: str, *, source_timezone: str = 'Asia/Kolkata', target_timezone: str = 'Asia/Kolkata') -> {source: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, target: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, time_difference: str, later_occurrence?: dict | None}:\n        \"\"\"Convert time between timezones\n        Args:\n          time: Time to convert in 24-hour format (HH:MM)\n          source_timezone: Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n          target_timezone: Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n\n    async def get_current_time(*, timezone: str = 'Asia/Kolkata') -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}:\n        \"\"\"Get current time in a specific timezone\n        Args:\n          timezone: IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "result = await time.convert_time(time=\"09:30\", source_timezone=\"America/New_York\", target_timezone=\"Asia/Kolkata\")\nresult"
+          },
+          "output": "{\"source\": {\"timezone\": \"America/New_York\", \"datetime\": \"2026-12-08T09:30:00-05:00\", \"day_of_week\": \"Tuesday\", \"is_dst\": false}, \"target\": {\"timezone\": \"Asia/Kolkata\", \"datetime\": \"2026-12-08T20:00:00+05:30\", \"day_of_week\": \"Tuesday\", \"is_dst\": false}, \"time_difference\": \"+10.5h\", \"later_occurrence\": null}"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "time-convert",
+      "mode": "proxy",
+      "answer": "20:00",
+      "turns": 3,
+      "tool_calls": 2,
+      "input_tokens": 3907,
+      "output_tokens": 361,
+      "seconds": 32.59,
+      "cached_tokens": 0,
+      "total_tokens": 4268,
+      "cost_usd": 0.008568000000000001,
+      "correct": true,
+      "truth": "20:00",
+      "error": null,
+      "steps": [
+        {
+          "tool": "search_tools",
+          "arguments": {
+            "query": "time.get_current_time time.convert_time"
+          },
+          "output": "```python\nclass time:\n    async def get_current_time(*, timezone: str = 'Asia/Kolkata') -> {timezone: str, datetime: str, day_of_week: str, is_dst: bool}:\n        \"\"\"Get current time in a specific timezone\n        Args:\n          timezone: IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n\n    async def convert_time(time: str, *, source_timezone: str = 'Asia/Kolkata', target_timezone: str = 'Asia/Kolkata') -> {source: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, target: {timezone: str, datetime: str, day_of_week: str, is_dst: bool}, time_difference: str, later_occurrence?: dict | None}:\n        \"\"\"Convert time between timezones\n        Args:\n          time: Time to convert in 24-hour format (HH:MM)\n          source_timezone: Source IANA timezone name (e.g., 'America/New_York', 'Europe/London'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n          target_timezone: Target IANA timezone name (e.g., 'Asia/Tokyo', 'America/San_Francisco'). Optional: defaults to the server's local timezone, 'Asia/Kolkata', when omitted.\n        \"\"\"\n```"
+        },
+        {
+          "tool": "run_code",
+          "arguments": {
+            "code": "res = await time.convert_time(time=\"09:30\", source_timezone=\"America/New_York\", target_timezone=\"Asia/Kolkata\")\ncur = await time.get_current_time(timezone=\"America/New_York\")\n{\"convert\": res, \"current_ny\": cur}"
+          },
+          "output": "{\"convert\": {\"source\": {\"timezone\": \"America/New_York\", \"datetime\": \"2026-12-08T09:30:00-05:00\", \"day_of_week\": \"Tuesday\", \"is_dst\": false}, \"target\": {\"timezone\": \"Asia/Kolkata\", \"datetime\": \"2026-12-08T20:00:00+05:30\", \"day_of_week\": \"Tuesday\", \"is_dst\": false}, \"time_difference\": \"+10.5h\", \"later_occurrence\": null}, \"current_ny\": {\"timezone\": \"America/New_York\", \"datetime\": \"2026-12-08T12:26:13-05:00\", \"day_of_week\": \"Tuesday\", \"is_dst\": false}}"
+        }
+      ],
+      "rep": 1
+    },
+    {
+      "scenario": "category-revenue",
+      "mode": "classic",
+      "answer": "The product category that brought in the most revenue from paid orders is **Chairs**, with a total revenue of **$1,178,848.28**.\n\nHere is the breakdown across all categories (where `orders.status = 'paid'`):\n\n| Category | Revenue |\n| :--- | ---: |\n| **Chairs** | **1,178,848.28** |\n| Monitors | 1,003,988.91 |\n| Desks | 896,478.02 |\n| Audio | 451,135.77 |\n| Storage | 307,071.58 |\n| Keyboards | 198,083.88 |\n| Lighting | 148,271.46 |\n| Cables | 39,323.16 |",
+      "turns": 5,
+      "tool_calls": 6,
+      "input_tokens": 33455,
+      "output_tokens": 648,
+      "seconds": 48.13,
+      "cached_tokens": 13094,
+      "total_tokens": 34103,
+      "cost_usd": 0.03638355,
+      "correct": true,
+      "truth": [
+        "Chairs",
+        1178848.28
+      ],
+      "error": null,
+      "rep": 1
+    }
+  ]
+}

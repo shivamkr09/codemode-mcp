@@ -1,0 +1,171 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "endpoint": "aiplatform.googleapis.com",
+  "date": "2026-12-08",
+  "codemode_mcp_version": "0.3.1",
+  "commit": "ee571fb",
+  "repetitions": 4,
+  "pricing_per_token": {
+    "input": 1.5e-06,
+    "output": 7.5e-06,
+    "cached_input": 7.5e-08
+  },
+  "pricing_source": "command line",
+  "label": "Current version",
+  "suite": "unseen",
+  "definitions": {
+    "servers": 5,
+    "tools": 46,
+    "classic_mcp_tokens": 6328,
+    "codemode_tokens": 746,
+    "mode": "search",
+    "direct_tools": 0,
+    "saved_pct": 88.2,
+    "tokenizer": "tiktoken:o200k_base"
+  },
+  "planned_runs": 4,
+  "completed_runs": 4,
+  "stopped_early": false,
+  "summary": [
+    {
+      "scenario": "count-functions",
+      "title": "Count function definitions per file",
+      "shape": "read 4 files (about 440 lines) and count matching lines",
+      "expectation": "large",
+      "classic": {
+        "runs": 4,
+        "failed": 0,
+        "correct": 4,
+        "turns": 4.0,
+        "tool_calls": 3.5,
+        "input_tokens": 30090.0,
+        "cached_tokens": 16303.5,
+        "output_tokens": 1515.5,
+        "total_tokens": 31656.5,
+        "cost_usd": 0.035333100000000006,
+        "seconds": 46.980000000000004
+      },
+      "codemode": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      },
+      "proxy-state": {
+        "runs": 0,
+        "failed": 0,
+        "correct": 0,
+        "turns": null,
+        "tool_calls": null,
+        "input_tokens": null,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "total_tokens": null,
+        "cost_usd": null,
+        "seconds": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "count-functions",
+      "mode": "classic",
+      "answer": "Among the Python files directly inside `examples/`, **`examples/oauth_server.py`** contains the most function definitions, with **14** (`def ` or `async def ` lines, ignoring leading spaces).\n\n### Counts by file\n- **`examples/oauth_server.py`**: **14** (`__init__`, `get_client`, `register_client`, `authorize`, `load_authorization_code`, `_issue`, `exchange_authorization_code`, `load_refresh_token`, `exchange_refresh_token`, `load_access_token`, `revoke_token`, `exchange_identity_assertion`, `build`, `secret_note`)\n- **`examples/demo_server.py`**: **8** (`list_customers`, `get_orders`, `get_product`, `send_email`, `sent_email_count`, `delete_customer`, `refund_policy`, `customer_report`)\n- **`examples/big_server.py`**: **3** (`make_tool`, `tool`, `build`)\n- **`examples/benchmark.py`**: **2** (`replay`, `main`)",
+      "turns": 4,
+      "tool_calls": 4,
+      "input_tokens": 30325,
+      "output_tokens": 1601,
+      "seconds": 43.46,
+      "cached_tokens": 14179,
+      "total_tokens": 31926,
+      "cost_usd": 0.037289925,
+      "correct": true,
+      "truth": [
+        "oauth_server.py",
+        14
+      ],
+      "error": null,
+      "rep": 1
+    },
+    {
+      "scenario": "count-functions",
+      "mode": "classic",
+      "answer": "Among the Python files directly inside `examples/`, **`examples/oauth_server.py`** contains the most function definitions, with **14** lines starting with `def ` or `async def ` (ignoring leading spaces).\n\nBreakdown across all Python files in `examples/`:\n- **`examples/oauth_server.py`**: **14** (`__init__`, `get_client`, `register_client`, `authorize`, `load_authorization_code`, `_issue`, `exchange_authorization_code`, `load_refresh_token`, `exchange_refresh_token`, `load_access_token`, `revoke_token`, `exchange_identity_assertion`, `build`, `secret_note`)\n- **`examples/demo_server.py`**: 8 (`list_customers`, `get_orders`, `get_product`, `send_email`, `sent_email_count`, `delete_customer`, `refund_policy`, `customer_report`)\n- **`examples/big_server.py`**: 3 (`make_tool`, `tool`, `build`)\n- **`examples/benchmark.py`**: 2 (`replay`, `main`)",
+      "turns": 4,
+      "tool_calls": 3,
+      "input_tokens": 29855,
+      "output_tokens": 1532,
+      "seconds": 83.01,
+      "cached_tokens": 8036,
+      "total_tokens": 31387,
+      "cost_usd": 0.0448212,
+      "correct": true,
+      "truth": [
+        "oauth_server.py",
+        14
+      ],
+      "error": null,
+      "rep": 2
+    },
+    {
+      "scenario": "count-functions",
+      "mode": "classic",
+      "answer": "Among the Python files directly inside `examples/`, **`examples/oauth_server.py`** contains the most function definitions, with **14** (lines starting with `def ` or `async def `, ignoring leading spaces).\n\nFor comparison across all four Python files in `examples/`:\n- **`examples/oauth_server.py`**: 14 (`__init__`, `get_client`, `register_client`, `authorize`, `load_authorization_code`, `_issue`, `exchange_authorization_code`, `load_refresh_token`, `exchange_refresh_token`, `load_access_token`, `revoke_token`, `exchange_identity_assertion`, `build`, `secret_note`)\n- **`examples/demo_server.py`**: 8\n- **`examples/big_server.py`**: 3\n- **`examples/benchmark.py`**: 2",
+      "turns": 4,
+      "tool_calls": 3,
+      "input_tokens": 29802,
+      "output_tokens": 1478,
+      "seconds": 50.5,
+      "cached_tokens": 18428,
+      "total_tokens": 31280,
+      "cost_usd": 0.0295281,
+      "correct": true,
+      "truth": [
+        "oauth_server.py",
+        14
+      ],
+      "error": null,
+      "rep": 3
+    },
+    {
+      "scenario": "count-functions",
+      "mode": "classic",
+      "answer": "Among the Python files directly inside `examples/`, **`examples/oauth_server.py`** contains the most function definitions, with **14** (`def ` or `async def `, ignoring leading spaces):\n\n- **`examples/oauth_server.py`**: 14 (`__init__`, `get_client`, `register_client`, `authorize`, `load_authorization_code`, `_issue`, `exchange_authorization_code`, `load_refresh_token`, `exchange_refresh_token`, `load_access_token`, `revoke_token`, `exchange_identity_assertion`, `build`, `secret_note`)\n- **`examples/demo_server.py`**: 8 (`list_customers`, `get_orders`, `get_product`, `send_email`, `sent_email_count`, `delete_customer`, `refund_policy`, `customer_report`)\n- **`examples/big_server.py`**: 3 (`make_tool`, `tool`, `build`)\n- **`examples/benchmark.py`**: 2 (`replay`, `main`)",
+      "turns": 5,
+      "tool_calls": 4,
+      "input_tokens": 36774,
+      "output_tokens": 1499,
+      "seconds": 17.48,
+      "cached_tokens": 23177,
+      "total_tokens": 38273,
+      "cost_usd": 0.033376275000000004,
+      "correct": true,
+      "truth": [
+        "oauth_server.py",
+        14
+      ],
+      "error": null,
+      "rep": 4
+    }
+  ]
+}
