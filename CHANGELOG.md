@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+
+No code changes. The package description now includes benchmark results for Gemini 4
+Hydrogen: all 120 runs right in every style, with Code Mode using 84% fewer tokens and
+costing 74% less on the six original tasks. That model was run at 4 repetitions per task.
+
 ## 0.3.1
 
 No code changes. The package metadata now points at the project's current home:
